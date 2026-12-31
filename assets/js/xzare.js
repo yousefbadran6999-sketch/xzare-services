@@ -121,12 +121,35 @@
     lbl_brief: "ملخص المشروع والأهداف",
     btn_submit_brief: "إرسال الملخص الهندسي عبر البريد",
     btn_copy_brief: "نسخ الملخص المنظم",
-    btn_download_brief: "تحميل كملف نصي"
+    btn_download_brief: "تحميل كملف نصي",
+    link_gh_repo: "استعراض المستودع على GitHub",
+    link_gh_videos: "مشاهدة إصدارات الفيديو المنشورة",
+    opt_s1: "هندسة الأنظمة والبرمجيات والمنصات",
+    opt_s2: "أتمتة الأعمال والوكلاء الأذكياء (AI)",
+    opt_s3: "إنتاج الفيديو التجاري والموشن جرافيك",
+    opt_s4: "موقع شركة أو صفحة هبوط احترافية",
+    opt_s5: "نشر تجريبي مخصص لنظام Xzare-POS",
+    opt_s6: "منتج رقمي أو ترخيص تجاري",
+    opt_b1: "من 7,500 إلى 20,000 جنيه (150–400 دولار)",
+    opt_b2: "من 20,000 إلى 50,000 جنيه (400–1,000 دولار)",
+    opt_b3: "أكثر من 50,000 جنيه (1,000–3,000+ دولار)",
+    opt_b4: "يُحدّد بعد مراجعة النطاق الفني",
+    opt_t1: "خلال أسبوع إلى أسبوعين",
+    opt_t2: "خلال 3 إلى 4 أسابيع",
+    opt_t3: "شهر إلى شهرين (مراحل متعددة)",
+    opt_t4: "مرن / قيد الاستكشاف",
+    ph_name: "مثال: أحمد منصور / شركة أطلس",
+    ph_email: "name@company.com",
+    ph_brief: "اشرح ما تريد بناءه، الأنظمة المطلوب ربطها، اللغات المطلوبة (عربي/إنجليزي)، ومعايير النجاح..."
   };
 
   const EN_CACHE = {};
   document.querySelectorAll("[data-i18n]").forEach((el) => {
     EN_CACHE[el.dataset.i18n] = el.textContent;
+  });
+  const EN_PH_CACHE = {};
+  document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
+    EN_PH_CACHE[el.dataset.i18nPlaceholder] = el.getAttribute("placeholder") || "";
   });
 
   function applyLang(lang) {
@@ -138,6 +161,10 @@
     document.querySelectorAll("[data-i18n]").forEach((el) => {
       const k = el.dataset.i18n;
       el.textContent = isAr ? (AR[k] || EN_CACHE[k]) : EN_CACHE[k];
+    });
+    document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
+      const k = el.dataset.i18nPlaceholder;
+      el.setAttribute("placeholder", isAr ? (AR[k] || EN_PH_CACHE[k]) : EN_PH_CACHE[k]);
     });
 
     const toggle = document.getElementById("langToggle");
