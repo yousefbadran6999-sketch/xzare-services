@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>الكتالوج — النور للأثاث المعدني والاستانلس</title>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header solid">
+    <div class="wrap hdr-in">
+      <a href="index.html"><span class="brand-t">النور للأثاث المعدني</span><span class="brand-s">استانلس ستيل · دمياط الجديدة</span></a>
+      <nav class="nav">
+        <a href="index.html">الرئيسية</a>
+        <a href="catalog.html" aria-current="page">الكتالوج</a>
+        <a href="quote.html">طلب تصنيع مخصص</a>
+      </nav>
+      <a class="nav-cta" href="quote.html">اطلب عرض سعر</a>
+    </div>
+  </header>
+  <main class="wrap" style="padding:126px 32px 96px">
+    <span class="kicker">كتالوج الإنتاج المعماري</span>
+    <h1 style="font-size:clamp(2.2rem,4vw,3.4rem);margin-bottom:24px">اختر خط الإنتاج والموديل</h1>
+    <div class="pills" style="margin-bottom:40px">
+      <button class="pill active" onclick="f('all',this)">الكل</button>
+      <button class="pill" onclick="f('dining',this)">سفرة وكونسولات</button>
+      <button class="pill" onclick="f('hotel',this)">فنادق وكافيهات</button>
+    </div>
+    <div class="gallery" id="g">
+      <article class="piece" data-c="dining"><div class="piece-img"><img src="img/hero-showroom.jpg" alt="سفرة استانلس" /><span class="piece-tag">304 Stainless</span></div><h3>طاولة سفرة استانلس ذهبي مطفي</h3><p>مقاسات قابلة للتعديل حتى <bdi dir="ltr">300 cm</bdi> مع رخام طبيعي أو كوارتز.</p><a class="piece-link" href="quote.html">طلب تسعير لهذا الموديل</a></article>
+      <article class="piece" data-c="dining"><div class="piece-img"><img src="img/console.jpg" alt="كونسول مدخل" /><span class="piece-tag">Brushed Bronze</span></div><h3>كونسول مدخل معماري بترافرتين</h3><p>قاعدة معدنية هندسية بتشطيب أسود حراري أو برونز مطفي.</p><a class="piece-link" href="quote.html">طلب تسعير لهذا الموديل</a></article>
+      <article class="piece" data-c="hotel"><div class="piece-img"><img src="img/hotel-tables.jpg" alt="طاولات كافيهات وفنادق" /><span class="piece-tag">Commercial Grade</span></div><h3>أطقم طاولات كافيهات ولوبي فندقي</h3><p>هياكل استانلس أو حديد مجلفن شديد التحمل لتوريد الكميات.</p><a class="piece-link" href="quote.html">طلب تسعير كميات</a></article>
+    </div>
+  </main>
+  <div class="concept-pill"><i></i><span>نموذج معاينة مقترح من XZARE · غير رسمي</span></div>
+  <script>
+    function f(c, b){ document.querySelectorAll('.pill').forEach(x=>x.classList.remove('active')); b.classList.add('active'); document.querySelectorAll('#g article').forEach(a=>a.style.display=(c==='all'||a.dataset.c===c)?'flex':'none'); }
+  </script>
+</body>
+</html>

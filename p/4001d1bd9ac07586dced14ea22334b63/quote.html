@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>طلب تصنيع مخصص — النور للأثاث المعدني والاستانلس</title>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header solid">
+    <div class="wrap hdr-in">
+      <a href="index.html"><span class="brand-t">النور للأثاث المعدني</span><span class="brand-s">استانلس ستيل · دمياط الجديدة</span></a>
+      <nav class="nav">
+        <a href="index.html">الرئيسية</a>
+        <a href="catalog.html">الكتالوج</a>
+        <a href="quote.html" aria-current="page">طلب تصنيع مخصص</a>
+      </nav>
+      <a class="nav-cta" href="catalog.html">الكتالوج</a>
+    </div>
+  </header>
+  <main class="rfq-split">
+    <aside class="rfq-visual">
+      <img src="img/console.jpg" alt="النور للأثاث المعدني والاستانلس" />
+      <div class="spec-sheet">
+        <span class="kicker" style="margin-bottom:6px">بطاقة المواصفات الفنية المباشرة</span>
+        <div class="serif" style="font-size:28px">مصنع النور · دمياط الجديدة</div>
+        <div class="spec-grid">
+          <div><span>نوع المشروع</span><strong id="sProj">تجهيز منزل / فيلا</strong></div>
+          <div><span>خامة التصنيع</span><strong id="sMat">استانلس ستيل 304</strong></div>
+          <div><span>التشطيب</span><strong id="sFin">ذهبي مطفي (Brushed)</strong></div>
+          <div><span>الموقع</span><strong>المنطقة الصناعية</strong></div>
+        </div>
+      </div>
+    </aside>
+    <section class="rfq-form">
+      <span class="kicker">مكتب التسعير والتصنيع المخصص</span>
+      <h1 style="font-size:clamp(2rem,3.4vw,3rem);margin-bottom:10px">اطلب عرض سعر بمقاساتك</h1>
+      <p style="color:var(--ink-soft);margin-bottom:34px">اختر الخامة والتشطيب وتتحدث بطاقة المواصفات تلقائياً لإرسالها مباشرة لمهندسي المصنع.</p>
+      <form onsubmit="event.preventDefault(); document.getElementById('rfqOk').style.display='block';">
+        <div class="c-block">
+          <span class="c-label">01 · نوع الطلب</span>
+          <div class="pills">
+            <button type="button" class="pill active" onclick="pick('sProj','تجهيز منزل / فيلا',this)">منزل / فيلا</button>
+            <button type="button" class="pill" onclick="pick('sProj','تجهيز فندق / كافيه (كميات)',this)">فندق / كافيه</button>
+            <button type="button" class="pill" onclick="pick('sProj','تصنيع لمكتب ديكور (B2B)',this)">مكتب ديكور / مهندس</button>
+          </div>
+        </div>
+        <div class="c-block">
+          <span class="c-label">02 · الخامة والتشطيب</span>
+          <div class="pills" style="margin-bottom:12px">
+            <button type="button" class="pill active" onclick="pick('sMat','استانلس ستيل 304',this)">استانلس 304</button>
+            <button type="button" class="pill" onclick="pick('sMat','استانلس ستيل 201',this)">استانلس 201</button>
+            <button type="button" class="pill" onclick="pick('sMat','حديد دهان إلكتروستاتيك',this)">حديد حراري</button>
+          </div>
+          <div class="pills">
+            <button type="button" class="pill active" onclick="pick('sFin','ذهبي مطفي (Brushed)',this)">ذهبي مطفي</button>
+            <button type="button" class="pill" onclick="pick('sFin','أسود حراري مطفي',this)">أسود مطفي</button>
+            <button type="button" class="pill" onclick="pick('sFin','فضي لامع (Chrome)',this)">فضي كروم</button>
+          </div>
+        </div>
+        <div class="fields">
+          <div class="field"><label>الاسم أو اسم الشركة</label><input required placeholder="مثال: م. طارق حسن" /></div>
+          <div class="field"><label>رقم الموبايل / واتساب</label><input required dir="ltr" placeholder="01x xxxx xxxx" /></div>
+        </div>
+        <div class="field"><label>المقاسات والكمية ومحافظة الشحن</label><textarea rows="3" required placeholder="مثال: طاولة سفرة 240×110 سم + كونسول 140 سم، التوصيل للقاهرة..."></textarea></div>
+        <button class="btn btn-dark" type="submit" style="width:100%;margin-top:10px">إرسال طلب التسعير الفني</button>
+        <div id="rfqOk" style="display:none;margin-top:18px;background:var(--deep);color:#f5f3ef;border:1px solid var(--brass);padding:18px">تم تسجيل طلب المواصفات بنجاح — في النسخة الإنتاجية يصل فوراً لواتساب وإدارة مصنع النور بدمياط الجديدة.</div>
+      </form>
+    </section>
+  </main>
+  <div class="concept-pill"><i></i><span>نموذج معاينة مقترح من XZARE · غير رسمي</span></div>
+  <script>
+    function pick(id, val, btn){
+      btn.parentElement.querySelectorAll('.pill').forEach(x=>x.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById(id).textContent = val;
+    }
+  </script>
+</body>
+</html>

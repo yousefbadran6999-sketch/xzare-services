@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>عيادة لوميير للأسنان — شارع 13، دمياط الجديدة</title>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap hdr-in">
+      <a href="index.html">
+        <span class="brand-t" data-en="LUMIERE DENTAL">عيادة لوميير للأسنان</span>
+        <span class="brand-s" data-en="STREET 13 · NEW DAMIETTA">شارع 13 — أبو الخير · دمياط الجديدة</span>
+      </a>
+      <nav class="nav">
+        <a href="index.html" aria-current="page" data-en="Clinic">الرئيسية</a>
+        <a href="treatments.html" data-en="Treatments">التخصصات والعلاجات</a>
+        <a href="booking.html" data-en="Book Visit">حجز موعد</a>
+      </nav>
+      <div class="hdr-act">
+        <button class="ghost" id="langBtn" type="button">EN</button>
+        <a class="btn btn-teal" href="booking.html" style="padding:9px 20px" data-en="Book Consultation">احجز استشارتك</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap hero-split">
+        <div>
+          <span class="kicker" data-en="SWISS CLINICAL PRECISION · NEW DAMIETTA">شارع 13 (أبو الخير) — بجوار مكتبة الإمام · دمياط الجديدة</span>
+          <h1 data-en="Calm, Modern Cosmetic &amp; Preventive Dentistry.">رعاية أسنان تجميلية وعلاجية هادئة — بمعايير دقيقة في دمياط الجديدة.</h1>
+          <p class="hero-p" data-en="Experience painless preventive care, digital smile aesthetics, and restorative dentistry in a serene clinical setting. Reserve your preferred slot online in seconds.">من التنظيف الوقائي وتبييض الأسنان إلى التركيبات التجميلية وعلاج الجذور، في بيئة طبية هادئة ومعقمة مع نظام حجز مواعيد مباشر من الموبايل بدون انتظار.</p>
+          <div style="display:flex;gap:12px;flex-wrap:wrap">
+            <a class="btn btn-teal" href="booking.html" data-en="Reserve Appointment">احجز موعدك أونلاين</a>
+            <a class="btn btn-line" href="treatments.html" data-en="Explore Treatments">استعرض التخصصات</a>
+          </div>
+        </div>
+        <div class="hero-photo">
+          <img src="img/hero-clinic.jpg" alt="استقبال عيادة لوميير للأسنان بدمياط الجديدة" />
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-soft">
+      <div class="wrap grid2">
+        <div class="hero-photo">
+          <img src="img/suite-dental.jpg" alt="غرفة علاج وتجميل الأسنان الرقمية" loading="lazy" />
+        </div>
+        <div>
+          <span class="kicker" data-en="CLINICAL EXPERIENCE">التجهيز والتعقيم الرقمي</span>
+          <h2 style="font-size:clamp(1.9rem,3.2vw,2.8rem);line-height:1.2;margin-bottom:16px" data-en="Designed Around Patient Comfort &amp; Transparency.">مصممة لراحة المريض ووضوح خطة العلاج من أول زيارة.</h2>
+          <p style="color:var(--ink-soft);margin-bottom:24px" data-en="Every consultation includes a clear step-by-step explanation, gentle clinical protocols, and scheduled follow-ups tailored to your goals.">تبدأ كل زيارة بتشخيص دقيق وخطة علاج واضحة للتكلفة وعدد الجلسات، مع الالتزام الكامل ببروتوكولات التعقيم الحديثة.</p>
+          <a class="btn btn-teal" href="treatments.html" data-en="View Clinical Specialties">تصفح الخدمات العلاجية</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px">
+      <span>عيادة لوميير للأسنان — شارع 13 (أبو الخير)، تقاطع البشبيشي، بجوار مكتبة الإمام، دمياط الجديدة</span>
+      <span>نموذج معاينة مقترح من XZARE — غير رسمي</span>
+    </div>
+  </footer>
+
+  <div class="concept-pill"><i></i><span>نموذج معاينة مقترح من XZARE · غير رسمي</span></div>
+  <script>
+    const btn = document.getElementById('langBtn'), ar = [];
+    document.querySelectorAll('[data-en]').forEach(el => ar.push({ el, ar: el.innerHTML, en: el.dataset.en }));
+    function setL(l){ document.documentElement.lang=l; document.documentElement.dir=l==='ar'?'rtl':'ltr'; btn.textContent=l==='ar'?'EN':'العربية'; ar.forEach(x=>x.el.innerHTML=l==='ar'?x.ar:x.en); }
+    btn.onclick = () => setL(document.documentElement.lang==='ar'?'en':'ar');
+  </script>
+</body>
+</html>

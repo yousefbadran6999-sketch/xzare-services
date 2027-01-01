@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>حجز موعد — عيادة لوميير للأسنان</title>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap hdr-in">
+      <a href="index.html"><span class="brand-t">عيادة لوميير للأسنان</span><span class="brand-s">شارع 13 — دمياط الجديدة</span></a>
+      <nav class="nav"><a href="index.html">الرئيسية</a><a href="treatments.html">التخصصات والعلاجات</a><a href="booking.html" aria-current="page">حجز موعد</a></nav>
+      <a class="btn btn-line" href="treatments.html" style="padding:8px 18px">التخصصات</a>
+    </div>
+  </header>
+  <main class="book-split">
+    <aside class="book-visual">
+      <img src="img/suite-dental.jpg" alt="عيادة لوميير للأسنان" />
+      <div class="appt-card">
+        <span class="kicker" style="color:#5eead4;margin-bottom:6px">بطاقة الموعد المباشرة</span>
+        <div class="serif" style="font-size:28px">عيادة لوميير · دمياط الجديدة</div>
+        <div class="appt-grid">
+          <div><span>نوع الزيارة</span><strong id="aType">كشف واستشارة</strong></div>
+          <div><span>الفترة</span><strong id="aSlot">6:00 – 8:00 م</strong></div>
+          <div><span>التاريخ</span><strong id="aDate" dir="ltr">—</strong></div>
+          <div><span>العنوان</span><strong>شارع 13 · أبو الخير</strong></div>
+        </div>
+      </div>
+    </aside>
+    <section class="book-form">
+      <span class="kicker">الحجز الإلكتروني المباشر</span>
+      <h1 style="font-size:clamp(2rem,3.4vw,3rem);margin-bottom:10px">احجز موعدك في العيادة</h1>
+      <p style="color:var(--ink-soft);margin-bottom:32px">اختر الخدمة والفترة المناسبة وتتحدث بطاقة موعدك تلقائياً للتأكيد السريع من الاستقبال.</p>
+      <form onsubmit="event.preventDefault(); document.getElementById('bkOk').style.display='block';">
+        <div class="c-block">
+          <span class="c-label">01 · نوع الزيارة</span>
+          <div class="pills">
+            <button type="button" class="pill active" onclick="p('aType','كشف واستشارة',this)">كشف واستشارة</button>
+            <button type="button" class="pill" onclick="p('aType','تجميل وتبييض الأسنان',this)">تبييض وتجميل</button>
+            <button type="button" class="pill" onclick="p('aType','تنظيف وإزالة جير',this)">تنظيف وقائي</button>
+            <button type="button" class="pill" onclick="p('aType','حشوات / تركيبات',this)">حشوات أو تركيبات</button>
+          </div>
+        </div>
+        <div class="c-block">
+          <span class="c-label">02 · التاريخ والفترة المناسبة</span>
+          <div class="field" style="max-width:260px;margin-bottom:16px"><label>اختر التاريخ</label><input id="dIn" type="date" required /></div>
+          <div class="pills">
+            <button type="button" class="pill" onclick="p('aSlot','2:00 – 4:00 م',this)">2:00 – 4:00 م</button>
+            <button type="button" class="pill" onclick="p('aSlot','4:00 – 6:00 م',this)">4:00 – 6:00 م</button>
+            <button type="button" class="pill active" onclick="p('aSlot','6:00 – 8:00 م',this)">6:00 – 8:00 م</button>
+            <button type="button" class="pill" onclick="p('aSlot','8:00 – 10:00 م',this)">8:00 – 10:00 م</button>
+          </div>
+        </div>
+        <div class="fields">
+          <div class="field"><label>اسم المريض</label><input required placeholder="الاسم بالكامل" /></div>
+          <div class="field"><label>رقم الموبايل / واتساب</label><input required dir="ltr" placeholder="01x xxxx xxxx" /></div>
+        </div>
+        <div class="field"><label>ملاحظات إضافية (اختياري)</label><textarea rows="2" placeholder="أي تفاصيل تود إبلاغ الطبيب بها قبل الموعد..."></textarea></div>
+        <button class="btn btn-teal" type="submit" style="width:100%;margin-top:8px">تأكيد طلب الموعد</button>
+        <div id="bkOk" style="display:none;margin-top:18px;background:var(--teal-deep);color:#eef7f6;padding:18px;border-radius:12px">تم استلام طلب الموعد بنجاح — في النسخة الإنتاجية يصل فوراً لاستقبال عيادة لوميير مع رسالة تأكيد عبر الواتساب.</div>
+      </form>
+    </section>
+  </main>
+  <div class="concept-pill"><i></i><span>نموذج معاينة مقترح من XZARE · غير رسمي</span></div>
+  <script>
+    const dIn = document.getElementById('dIn');
+    dIn.value = new Date().toISOString().slice(0,10); dIn.min = dIn.value;
+    document.getElementById('aDate').textContent = dIn.value;
+    dIn.onchange = () => document.getElementById('aDate').textContent = dIn.value;
+    function p(id, v, b){ b.parentElement.querySelectorAll('.pill').forEach(x=>x.classList.remove('active')); b.classList.add('active'); document.getElementById(id).textContent = v; }
+  </script>
+</body>
+</html>
