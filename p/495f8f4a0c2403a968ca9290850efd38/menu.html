@@ -1,0 +1,93 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>قائمة الطعام — الكيلاني | دمياط الجديدة</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header solid" id="siteHeader">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-name" data-en="AL KELANY">الكيلاني</span>
+        <span class="brand-sub" data-en="NEW DAMIETTA · CHARCOAL &amp; CLAY">دمياط الجديدة · مشويات وطواجن</span>
+      </a>
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html" data-en="House">الرئيسية</a>
+        <a href="menu.html" aria-current="page" data-en="Menu">قائمة الطعام</a>
+        <a href="reserve.html" data-en="Reservations">الحجز والعزومات</a>
+      </nav>
+      <div class="header-actions">
+        <button class="ghost-action" id="langToggle" type="button">EN</button>
+        <button class="ghost-action" type="button" onclick="klOpenDrawer()">
+          <span data-en="Tray">الطلب</span>
+          <span class="cart-badge">0</span>
+        </button>
+        <a class="nav-reserve-btn" href="reserve.html" data-en="Reserve">احجز طاولتك</a>
+        <button class="ghost-action menu-toggle" id="menuToggle" type="button" aria-label="Menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-top-spacer">
+      <div class="container">
+        <span class="eyebrow-gold" data-en="THE KITCHEN MENU">قائمة المطبخ</span>
+        <h1 data-en="Charcoal Grills, Clay Tagines &amp; Family Feasts">المشويات، الطواجن، وصواني العزومات</h1>
+        <p style="color:var(--ink-soft);max-width:600px;font-size:16px" data-en="Select any dishes to build your dining tray, then attach them seamlessly to a table reservation, pickup, or direct delivery.">اختر أصنافك المفضلة لإضافتها لسلة الطلبات، ثم أرفقها مباشرة بحجز طاولة أو استلام عزومة أو توصيل مباشر.</p>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:56px">
+      <div class="container">
+        <div class="menu-controls">
+          <div class="tab-line">
+            <button class="tab-link active" type="button" data-cat="all" data-en="All">الكل</button>
+            <button class="tab-link" type="button" data-cat="grills" data-en="Charcoal Grills">مشويات على الفحم</button>
+            <button class="tab-link" type="button" data-cat="trays" data-en="Family Trays">صواني العزومات</button>
+            <button class="tab-link" type="button" data-cat="tagines" data-en="Clay Tagines">طواجن الفرن</button>
+            <button class="tab-link" type="button" data-cat="sides" data-en="Mezze">المقبلات والسلطات</button>
+          </div>
+          <input class="search-minimal" id="menuSearch" type="search" placeholder="ابحث في المنيو (كباب، عكاوي، صينية...)" />
+        </div>
+        <div class="showcase-grid" id="fullMenuGrid" data-cat="all"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="padding-top:0">
+        <span data-en="Al Kelany — Central District, New Damietta · Concept Preview by XZARE">الكيلاني — الحي المركزي، دمياط الجديدة · نموذج معاينة مقترح من XZARE</span>
+        <span><a href="index.html" data-en="House">الرئيسية</a> · <a href="reserve.html" data-en="Reservations">الحجز والعزومات</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="concept-pill"><i></i><span data-en="XZARE Concept Preview · Not Official">نموذج معاينة مقترح من XZARE · غير رسمي</span></div>
+
+  <div class="drawer-backdrop" id="drawerBackdrop" onclick="klCloseDrawer()"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Order Tray">
+    <div class="drawer-head">
+      <strong class="serif" style="font-size:22px" data-en="Your Tray">سلة الطلبات</strong>
+      <button class="ghost-action" type="button" onclick="klCloseDrawer()">✕</button>
+    </div>
+    <div class="drawer-body" id="drawerBody"></div>
+    <div class="drawer-foot">
+      <div style="display:flex;justify-content:space-between;font-weight:700;margin-bottom:16px">
+        <span data-en="Estimated Subtotal">الإجمالي التقديري</span>
+        <span id="drawerTotal" style="color:var(--ember)">0 ج.م</span>
+      </div>
+      <a class="btn btn-dark" href="reserve.html" style="width:100%" data-en="Attach to Reservation / Order">إتمام الطلب أو إرفاقه بحجز</a>
+    </div>
+  </aside>
+
+  <script src="app.js"></script>
+</body>
+</html>
+

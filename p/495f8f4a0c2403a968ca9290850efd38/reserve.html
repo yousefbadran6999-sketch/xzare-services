@@ -1,0 +1,163 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>الحجز والعزومات — الكيلاني | دمياط الجديدة</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header solid" id="siteHeader">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-name" data-en="AL KELANY">الكيلاني</span>
+        <span class="brand-sub" data-en="NEW DAMIETTA · CHARCOAL &amp; CLAY">دمياط الجديدة · مشويات وطواجن</span>
+      </a>
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html" data-en="House">الرئيسية</a>
+        <a href="menu.html" data-en="Menu">قائمة الطعام</a>
+        <a href="reserve.html" aria-current="page" data-en="Reservations">الحجز والعزومات</a>
+      </nav>
+      <div class="header-actions">
+        <button class="ghost-action" id="langToggle" type="button">EN</button>
+        <button class="ghost-action" type="button" onclick="klOpenDrawer()">
+          <span data-en="Tray">الطلب</span>
+          <span class="cart-badge">0</span>
+        </button>
+        <button class="ghost-action menu-toggle" id="menuToggle" type="button" aria-label="Menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="concierge-split">
+    <aside class="concierge-visual">
+      <img src="img/interior-dining.jpg" alt="صالة ضيافة مطعم الكيلاني في دمياط الجديدة" />
+      <div class="concierge-pass">
+        <span class="eyebrow-gold" style="margin-bottom:8px" data-en="LIVE RESERVATION PASS">تذكرة الحجز المباشرة</span>
+        <div class="pass-title" data-en="Al Kelany · New Damietta">الكيلاني · دمياط الجديدة</div>
+        <div class="pass-grid">
+          <div class="pass-cell"><span data-en="Experience">نوع التجربة</span><strong id="pMode">طاولة عائلية</strong></div>
+          <div class="pass-cell"><span data-en="Guests">الضيوف</span><strong id="pGuests">4 ضيوف</strong></div>
+          <div class="pass-cell"><span data-en="Date">التاريخ</span><strong id="pDate" dir="ltr">—</strong></div>
+          <div class="pass-cell"><span data-en="Time">الموعد</span><strong id="pTime">7:00 م</strong></div>
+          <div class="pass-cell"><span data-en="Seating">الجلسة</span><strong id="pSeating">صالة العائلات</strong></div>
+          <div class="pass-cell"><span data-en="Hours">المواعيد</span><strong dir="ltr">1:00 PM – 1:00 AM</strong></div>
+        </div>
+        <div class="pass-cart">
+          <div style="display:flex;justify-content:space-between;margin-bottom:6px">
+            <span style="color:var(--gold);font-size:12px;font-weight:600" data-en="ATTACHED MENU TRAY">الأصناف المرفقة</span>
+            <a href="menu.html" style="font-size:12px;text-decoration:underline" data-en="+ Browse Menu">+ أضف من المنيو</a>
+          </div>
+          <div id="passCart"></div>
+        </div>
+      </div>
+    </aside>
+
+    <section class="concierge-form-pane">
+      <span class="eyebrow-gold" data-en="CONCIERGE DESK">مكتب الضيافة والحجوزات</span>
+      <h1 data-en="Reserve Your Table or Feast">احجز طاولتك أو جهّز عزومتك</h1>
+      <p class="concierge-sub" data-en="Choose your experience, date, and preferred seating. Your live pass updates automatically on the side.">اختر تفاصيل ضيافتك أدناه، وتتحدث تذكرة الحجز تلقائياً مع أي أصناف اخترتها من قائمة الطعام.</p>
+
+      <form id="reserveForm">
+        <div class="c-block">
+          <span class="c-label" data-en="01 · Experience">01 · نوع التجربة</span>
+          <div class="c-modes">
+            <button class="c-mode active" type="button" data-mode="طاولة عائلية">
+              <strong data-en="Dine-In Table">طاولة عائلية</strong>
+              <small data-en="Central New Damietta hall">في صالة فرع دمياط الجديدة</small>
+            </button>
+            <button class="c-mode" type="button" data-mode="استلام صينية عزومة">
+              <strong data-en="Feast Pickup">استلام صينية عزومة</strong>
+              <small data-en="Hot &amp; ready on arrival">تجهيز ساخن في موعدك</small>
+            </button>
+            <button class="c-mode" type="button" data-mode="توصيل مباشر">
+              <strong data-en="Direct Delivery">توصيل مباشر</strong>
+              <small data-en="Zero aggregator fees">داخل دمياط الجديدة</small>
+            </button>
+          </div>
+        </div>
+
+        <div class="c-block">
+          <span class="c-label" data-en="02 · Party Size &amp; Seating">02 · عدد الضيوف والجلسة</span>
+          <div class="c-pills" style="margin-bottom:16px">
+            <button class="c-pill" type="button" data-guests="2 ضيوف">2</button>
+            <button class="c-pill active" type="button" data-guests="4 ضيوف">4</button>
+            <button class="c-pill" type="button" data-guests="6 ضيوف">6</button>
+            <button class="c-pill" type="button" data-guests="8 ضيوف">8</button>
+            <button class="c-pill" type="button" data-guests="12 ضيف">10–12</button>
+            <button class="c-pill" type="button" data-guests="عزومة +15">+15</button>
+          </div>
+          <div class="c-pills">
+            <button class="c-pill active" type="button" data-seating="صالة العائلات" data-en="Family Dining Room">صالة العائلات</button>
+            <button class="c-pill" type="button" data-seating="جلسة هادئة" data-en="Quiet Corner">جلسة هادئة</button>
+            <button class="c-pill" type="button" data-seating="التراس الخارجي" data-en="Terrace">التراس الخارجي</button>
+          </div>
+        </div>
+
+        <div class="c-block">
+          <span class="c-label" data-en="03 · Date &amp; Preferred Time">03 · التاريخ والموعد</span>
+          <div class="c-fields" style="margin-bottom:16px">
+            <div class="c-field">
+              <label for="resDate" data-en="Select Date">اختر التاريخ</label>
+              <input id="resDate" type="date" required />
+            </div>
+          </div>
+          <div class="c-pills">
+            <button class="c-pill" type="button" data-time="2:00 م">2:00 م</button>
+            <button class="c-pill" type="button" data-time="4:00 م">4:00 م</button>
+            <button class="c-pill active" type="button" data-time="7:00 م">7:00 م</button>
+            <button class="c-pill" type="button" data-time="9:00 م">9:00 م</button>
+            <button class="c-pill" type="button" data-time="10:30 م">10:30 م</button>
+          </div>
+        </div>
+
+        <div class="c-block">
+          <span class="c-label" data-en="04 · Guest Details">04 · بيانات الضيف</span>
+          <div class="c-fields">
+            <div class="c-field">
+              <label for="resName" data-en="Full Name">الاسم بالكامل</label>
+              <input id="resName" required placeholder="مثال: محمود السيد" />
+            </div>
+            <div class="c-field">
+              <label for="resPhone" data-en="Mobile / WhatsApp">رقم الموبايل / واتساب</label>
+              <input id="resPhone" type="tel" dir="ltr" required placeholder="010 xxxx xxxx" />
+            </div>
+          </div>
+          <div class="c-field">
+            <label for="resNotes" data-en="Special Notes or Occasion (Optional)">ملاحظات خاصة أو مناسبة (اختياري)</label>
+            <textarea id="resNotes" rows="2" placeholder="مثال: تجهيز طاجن عكاوي قبل الوصول بربع ساعة..."></textarea>
+          </div>
+        </div>
+
+        <button class="btn btn-dark" type="submit" style="width:100%" data-en="Confirm Reservation Pass">إصدار تذكرة الحجز</button>
+        <div class="confirm-ticket" id="confirmTicket"></div>
+      </form>
+    </section>
+  </main>
+
+  <div class="concept-pill"><i></i><span data-en="XZARE Concept Preview · Not Official">نموذج معاينة مقترح من XZARE · غير رسمي</span></div>
+
+  <div class="drawer-backdrop" id="drawerBackdrop" onclick="klCloseDrawer()"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Order Tray">
+    <div class="drawer-head">
+      <strong class="serif" style="font-size:22px" data-en="Your Tray">سلة الطلبات</strong>
+      <button class="ghost-action" type="button" onclick="klCloseDrawer()">✕</button>
+    </div>
+    <div class="drawer-body" id="drawerBody"></div>
+    <div class="drawer-foot">
+      <div style="display:flex;justify-content:space-between;font-weight:700;margin-bottom:16px">
+        <span data-en="Estimated Subtotal">الإجمالي التقديري</span>
+        <span id="drawerTotal" style="color:var(--ember)">0 ج.م</span>
+      </div>
+      <button class="btn btn-dark" type="button" onclick="klCloseDrawer()" style="width:100%" data-en="Continue to Reservation">العودة لتأكيد الحجز</button>
+    </div>
+  </aside>
+
+  <script src="app.js"></script>
+</body>
+</html>
+
