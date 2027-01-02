@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>أسماك الدمياطي — شارع الجلاء، المنصورة</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root { --navy:#0b2239; --white:#ffffff; --sand:#f7f5f0; --ink:#102030; --muted:#566676; --coral:#c84b31; --line:#e3e7ec; --ease:cubic-bezier(0.22,1,0.36,1); }
+    * { box-sizing:border-box; }
+    html,body { margin:0; padding:0; width:100%; overflow-x:clip; background:var(--white); color:var(--ink); font-family:"Cairo",system-ui,sans-serif; font-size:16px; line-height:1.75; }
+    a { color:inherit; text-decoration:none; }
+    img { max-width:100%; display:block; }
+    button { font:inherit; }
+
+    header { position:fixed; top:0; inset-inline:0; z-index:30; color:var(--white); transition:all .35s var(--ease); border-bottom:1px solid transparent; }
+    header.solid { background:rgba(255,255,255,0.96); color:var(--navy); border-bottom-color:var(--line); backdrop-filter:blur(10px); }
+    .nav { max-width:1300px; margin-inline:auto; padding:18px 28px; display:flex; justify-content:space-between; align-items:center; }
+    .brand { font-family:"Amiri",serif; font-size:28px; font-weight:700; line-height:1.1; }
+    .nav-r { display:flex; gap:24px; align-items:center; font-size:14px; font-weight:600; }
+    @media (max-width:720px){ .nav{padding:14px 18px;} .nav-r a.hm{display:none;} }
+
+    .hero { position:relative; height:94vh; min-height:600px; background:var(--navy); color:var(--white); display:flex; align-items:flex-end; overflow:hidden; }
+    .hero-bg { position:absolute; inset:-6% 0; width:100%; height:112%; object-fit:cover; will-change:transform; }
+    .hero-shade { position:absolute; inset:0; background:linear-gradient(to top, rgba(11,34,57,0.92) 4%, rgba(11,34,57,0.3) 55%, rgba(11,34,57,0.45) 100%); }
+    .hero-in { position:relative; z-index:2; max-width:1300px; width:100%; margin-inline:auto; padding:0 28px 68px; display:flex; justify-content:space-between; align-items:flex-end; gap:28px; flex-wrap:wrap; }
+    h1 { font-family:"Amiri",serif; font-size:clamp(38px,5.6vw,68px); line-height:1.3; margin:0 0 16px; max-width:16ch; }
+    .hero p { font-size:17px; line-height:1.8; color:rgba(255,255,255,0.85); max-width:46ch; margin:0 0 28px; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; min-height:46px; padding:11px 28px; border-radius:999px; font-weight:700; font-size:14px; border:1px solid var(--white); background:var(--white); color:var(--navy); cursor:pointer; transition:all .2s ease; }
+    .btn:hover { background:var(--sand); transform:translateY(-2px); }
+    .btn-coral { background:var(--coral); border-color:var(--coral); color:var(--white); }
+    .btn-coral:hover { background:#a93c25; border-color:#a93c25; color:var(--white); }
+
+    .section { max-width:1300px; margin-inline:auto; padding:84px 28px; border-bottom:1px solid var(--line); }
+    @media (max-width:720px){ .section{padding:52px 18px;} .hero-in{padding:0 18px 44px;} }
+    h2 { font-family:"Amiri",serif; font-size:clamp(28px,3.6vw,44px); line-height:1.32; color:var(--navy); margin:0 0 12px; }
+    .sub { color:var(--muted); max-width:54ch; margin:0 0 36px; }
+
+    /* Interactive Seafood Weight & Cooking Counter */
+    .counter-grid { display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,0.85fr); gap:44px; align-items:start; }
+    @media (max-width:860px){ .counter-grid{grid-template-columns:1fr;} }
+    .grp { margin-bottom:24px; }
+    .grp-lbl { display:block; font-size:14px; font-weight:700; color:var(--navy); margin-bottom:10px; }
+    .pills { display:flex; flex-wrap:wrap; gap:8px; }
+    .pill { min-height:44px; padding:8px 18px; border-radius:999px; border:1px solid var(--line); background:var(--white); color:var(--ink); font-size:14px; font-weight:600; cursor:pointer; transition:all .18s ease; }
+    .pill.active { background:var(--navy); border-color:var(--navy); color:var(--white); }
+    .order-card { background:var(--sand); border:1px solid var(--line); padding:32px 26px; border-radius:12px; }
+    .o-row { display:flex; justify-content:space-between; padding:12px 0; border-bottom:1px solid var(--line); font-size:15px; }
+
+    .meals { display:grid; grid-template-columns:repeat(auto-fit, minmax(260px,1fr)); gap:24px; }
+    .meal { padding:24px; border:1px solid var(--line); border-radius:10px; background:var(--white); display:flex; flex-direction:column; }
+    .meal h3 { font-family:"Amiri",serif; font-size:24px; margin:0 0 8px; color:var(--navy); }
+    .meal p { font-size:14px; color:var(--muted); margin:0 0 18px; flex:1; }
+
+    footer { max-width:1300px; margin-inline:auto; padding:28px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; font-size:13px; color:var(--muted); }
+  </style>
+</head>
+<body>
+  <header id="hdr">
+    <div class="nav">
+      <a class="brand" href="#top">أسماك الدمياطي</a>
+      <div class="nav-r">
+        <a class="hm" href="#counter">اطلب بالكيلو</a>
+        <a class="hm" href="#meals">الطواجن والوجبات</a>
+        <a class="btn" href="#counter" style="padding:8px 18px;min-height:40px;">اطلب واتساب</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <img class="hero-bg" src="./seafood_hero.jpg" width="1440" height="960" fetchpriority="high" alt="مشويات بحرية دمياطية طازجة وجمبري مشوي" />
+      <div class="hero-shade"></div>
+      <div class="hero-in">
+        <div>
+          <h1>المأكولات البحرية الدمياطية على أصولها في المنصورة.</h1>
+          <p>أسماك بحر طازجة يومياً، طواجن بطارخ وسي فود، وجمبري مشوي بالتتبيلة الدمياطية — اختار الوزن وطريقة التسوية واطلب مباشرة من فرع شارع الجلاء.</p>
+          <a class="btn" href="#counter">جهّز طلبك الآن</a>
+        </div>
+        <div style="font-size:13px;color:rgba(255,255,255,0.72);">
+          شارع الجلاء، بجوار بنزينة الغاز — المنصورة<br />
+          نموذج مقترح من Xzare، مش الموقع الرسمي
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="counter">
+      <h2 class="js-up">اختار السمك بالكيلو وطريقة التسوية</h2>
+      <p class="sub js-up">جهّز طلبك بدقة (النوع + الوزن + التسوية) وابعته فوراً على واتساب أسماك الدمياطي لتأكيد سعر اليوم ووقت التوصيل.</p>
+      <div class="counter-grid">
+        <div class="js-up">
+          <div class="grp">
+            <span class="grp-lbl">1. نوع الصنف</span>
+            <div class="pills" data-k="fish">
+              <button class="pill active" type="button" data-v="جمبري جامبو بحر">جمبري جامبو</button>
+              <button class="pill" type="button" data-v="سمك قاروص بحر">قاروص بحر</button>
+              <button class="pill" type="button" data-v="سمك بوري دمياطي">بوري دمياطي</button>
+              <button class="pill" type="button" data-v="سبيط بلدي">سبيط بلدي</button>
+            </div>
+          </div>
+          <div class="grp">
+            <span class="grp-lbl">2. طريقة التسوية</span>
+            <div class="pills" data-k="style">
+              <button class="pill active" type="button" data-v="بترفلاي مشوي بالزبدة والليمون">بترفلاي / زيت وليمون</button>
+              <button class="pill" type="button" data-v="مشوي ردة على الفحم">مشوي ردة</button>
+              <button class="pill" type="button" data-v="سنجاري بالخلطة الدمياطية">سنجاري</button>
+              <button class="pill" type="button" data-v="طاجن فرن بالصوص الأحمر أو الأبيض">طاجن فرن</button>
+            </div>
+          </div>
+          <div class="grp">
+            <span class="grp-lbl">3. الوزن المطلوب</span>
+            <div class="pills" data-k="wt">
+              <button class="pill active" type="button" data-v="نصف كيلو">نصف كيلو</button>
+              <button class="pill" type="button" data-v="1 كيلو">1 كيلو</button>
+              <button class="pill" type="button" data-v="2 كيلو (عائلي)">2 كيلو (عائلي)</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="order-card js-up">
+          <strong style="font-family:'Amiri',serif;font-size:26px;color:var(--navy);display:block;margin-bottom:14px;">ملخص طلبك</strong>
+          <div class="o-row"><span>الصنف</span><strong id="oFish">جمبري جامبو بحر</strong></div>
+          <div class="o-row"><span>التسوية</span><strong id="oStyle">بترفلاي مشوي بالزبدة والليمون</strong></div>
+          <div class="o-row"><span>الوزن</span><strong id="oWt">نصف كيلو</strong></div>
+          <div class="o-row"><span>سعر اليوم</span><span>[يتأكد عبر واتساب المطعم]</span></div>
+          <button class="btn btn-coral" id="waBtn" type="button" style="width:100%;margin-top:22px;">إرسال الطلب على واتساب الدمياطي</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="meals">
+      <h2 class="js-up">أشهر وجبات وطواجن الدمياطي</h2>
+      <p class="sub js-up">أصناف جاهزة للطلب السريع من فرع شارع الجلاء، المنصورة.</p>
+      <div class="meals">
+        <article class="meal js-up"><h3>شوربة سي فود وبطارخ</h3><p>شوربة كريمة غنية بالجمبري والسبيط والفيليه والبطارخ.</p><button class="btn" style="border-color:var(--navy);" data-quick="شوربة سي فود وبطارخ" type="button">اطلب واتساب</button></article>
+        <article class="meal js-up"><h3>وجبة الدمياطي المميزة</h3><p>تشكيلة بحرية متكاملة مع أرز صيادية دمياطي وسلطات.</p><button class="btn" style="border-color:var(--navy);" data-quick="وجبة الدمياطي المميزة" type="button">اطلب واتساب</button></article>
+        <article class="meal js-up"><h3>وجبة الـ VIP العائلية</h3><p>تشكيلة جمبري وسبيط وفيليه وأرز صيادية تكفي الأسرة.</p><button class="btn" style="border-color:var(--navy);" data-quick="وجبة الـ VIP العائلية" type="button">اطلب واتساب</button></article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>مطعم الدمياطي للمأكولات البحرية — شارع الجلاء، المنصورة · <bdi>01004130025</bdi></span>
+    <a href="https://xzare.pages.dev/" target="_blank" rel="noopener">نموذج مقترح من Xzare (<bdi>xzare.pages.dev</bdi>)</a>
+  </footer>
+
+  <script>
+    window.addEventListener("scroll", () => { document.getElementById("hdr").classList.toggle("solid", window.scrollY > 60); }, { passive: true });
+    const st = { fish: "جمبري جامبو بحر", style: "بترفلاي مشوي بالزبدة والليمون", wt: "نصف كيلو" };
+    document.querySelectorAll(".pills").forEach(g => {
+      const k = g.dataset.k;
+      g.querySelectorAll(".pill").forEach(b => b.addEventListener("click", () => {
+        g.querySelectorAll(".pill").forEach(x => x.classList.remove("active"));
+        b.classList.add("active"); st[k] = b.dataset.v;
+        document.getElementById("oFish").textContent = st.fish;
+        document.getElementById("oStyle").textContent = st.style;
+        document.getElementById("oWt").textContent = st.wt;
+      }));
+    });
+    document.getElementById("waBtn").addEventListener("click", () => {
+      const m = `السلام عليكم، طلب من أسماك الدمياطي (شارع الجلاء):\n- الصنف: ${st.fish}\n- التسوية: ${st.style}\n- الوزن: ${st.wt}`;
+      window.open("https://wa.me/201004130025?text=" + encodeURIComponent(m), "_blank", "noopener");
+    });
+    document.querySelectorAll("[data-quick]").forEach(b => b.addEventListener("click", () => {
+      window.open("https://wa.me/201004130025?text=" + encodeURIComponent("السلام عليكم، أرغب في طلب: " + b.dataset.quick), "_blank", "noopener");
+    }));
+    window.addEventListener("DOMContentLoaded", () => {
+      if (!window.gsap || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      gsap.registerPlugin(ScrollTrigger);
+      gsap.to(".hero-bg", { yPercent: 14, scale: 1.1, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
+      gsap.utils.toArray(".js-up").forEach(el => gsap.from(el, { y: 28, opacity: 0, duration: 0.8, ease: "expo.out", scrollTrigger: { trigger: el, start: "top 86%", once: true } }));
+    });
+  </script>
+</body>
+</html>
