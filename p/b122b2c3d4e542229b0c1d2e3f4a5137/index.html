@@ -1,136 +1,16 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>مطابع الحضرة — الإسكندرية — الإسكندرية</title>
-  <meta name="description" content="طباعة أوفست، تكسير علب كرتون، دفاتر تجارية، وشنط ورقية للشركات والمصانع والمحلات في الإسكندرية.">
-  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
-  <style>
-    :root { --bg:#F6F7FA; --surface:#FFFFFF; --ink:#141A26; --muted:#58647A; --accent:#1D4ED8; --border:rgba(20,26,38,0.10); --btn-ink:#FFFFFF; }
-    * { box-sizing:border-box; margin:0; padding:0; } html { scroll-behavior:smooth; }
-    body { background:var(--bg); color:var(--ink); font-family:'IBM Plex Sans Arabic',system-ui,sans-serif; line-height:1.85; overflow-x:hidden; }
-    .wrap { width:min(1180px,92vw); margin-inline:auto; }
-    nav { position:sticky; top:0; z-index:40; background:rgba(255,255,255,0.90); backdrop-filter:blur(12px); border-bottom:1px solid var(--border); }
-    .nav-inner { display:flex; align-items:center; justify-content:space-between; padding:16px 0; gap:16px; }
-    .brand { font-family:'Alexandria',serif; font-size:clamp(1.2rem,2vw,1.55rem); font-weight:700; color:var(--ink); text-decoration:none; line-height:1.4; }
-    .nav-links { display:flex; align-items:center; gap:22px; }
-    .nav-links a { color:var(--muted); text-decoration:none; font-size:0.95rem; }
-    .nav-cta { background:var(--accent); color:var(--btn-ink)!important; padding:9px 18px; border-radius:999px; font-weight:700; }
-    .hero { padding:clamp(44px,6vw,84px) 0 clamp(40px,5vw,72px); }
-    .hero-grid { display:grid; grid-template-columns:1.1fr 0.9fr; gap:clamp(28px,4vw,56px); align-items:center; }
-    .hero-top-grid { display:grid; grid-template-columns:1.25fr 0.85fr; gap:clamp(24px,4vw,48px); align-items:end; margin-bottom:34px; }
-    .eyebrow { display:inline-block; color:var(--accent); font-weight:700; font-size:0.92rem; margin-bottom:14px; }
-    h1 { font-family:'Alexandria',serif; font-size:clamp(2rem,4vw,3.3rem); line-height:1.38; font-weight:800; margin-bottom:18px; }
-    h2 { font-family:'Alexandria',serif; font-size:clamp(1.6rem,2.8vw,2.3rem); line-height:1.4; font-weight:700; margin-bottom:12px; }
-    h3 { font-family:'Alexandria',serif; font-size:1.22rem; line-height:1.45; margin-bottom:8px; }
-    .sub { color:var(--muted); font-size:1.04rem; max-width:56ch; margin-bottom:24px; }
-    .cta-row { display:flex; flex-wrap:wrap; gap:12px; margin-bottom:22px; }
-    .btn-primary,.btn-ghost { display:inline-flex; align-items:center; justify-content:center; padding:13px 24px; border-radius:12px; font-weight:700; text-decoration:none; cursor:pointer; border:none; font-family:inherit; font-size:0.97rem; transition:transform .2s ease; }
-    .btn-primary { background:var(--accent); color:var(--btn-ink); }
-    .btn-ghost { background:transparent; color:var(--ink); border:1px solid var(--border); }
-    .btn-primary:hover,.btn-ghost:hover { transform:translateY(-2px); }
-    .meta-strip { display:flex; flex-wrap:wrap; gap:18px; padding-top:18px; border-top:1px solid var(--border); color:var(--muted); font-size:0.92rem; }
-    .meta-strip strong { color:var(--ink); }
-    .hero-frame,.hero-wide-frame { border-radius:20px; overflow:hidden; border:1px solid var(--border); background:var(--surface); }
-    .hero-frame img { width:100%; aspect-ratio:4/3; object-fit:cover; display:block; }
-    .hero-wide-frame img { width:100%; aspect-ratio:21/9; object-fit:cover; display:block; }
-    section { padding:clamp(48px,6vw,84px) 0; border-top:1px solid var(--border); }
-    .feats-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:22px; margin-top:32px; }
-    .feat-card { background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:28px 24px; }
-    .feat-num { color:var(--accent); font-weight:800; font-size:0.95rem; margin-bottom:12px; }
-    .feat-card p { color:var(--muted); font-size:0.96rem; }
-    .tool-box { background:var(--surface); border:1px solid var(--border); border-radius:22px; padding:clamp(24px,4vw,44px); }
-    .picks-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:14px; margin:26px 0; }
-    .pick-card { text-align:right; background:var(--bg); color:var(--ink); border:1px solid var(--border); border-radius:14px; padding:18px; cursor:pointer; font-family:inherit; display:flex; flex-direction:column; gap:8px; transition:border-color .2s ease,transform .2s ease; }
-    .pick-card:hover { border-color:var(--accent); transform:translateY(-2px); }
-    .pick-card.active { border-color:var(--accent); box-shadow:0 0 0 2px var(--accent); }
-    .pick-cat { font-size:0.8rem; color:var(--accent); font-weight:700; }
-    .pick-title { font-size:1rem; font-weight:700; line-height:1.5; }
-    .pick-state { font-size:0.84rem; color:var(--muted); margin-top:auto; }
-    .pick-card.active .pick-state { color:var(--accent); font-weight:700; }
-    .tool-bar { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:16px; padding-top:20px; border-top:1px solid var(--border); }
-    .tool-input { flex:1; min-width:220px; padding:12px 16px; border-radius:10px; border:1px solid var(--border); background:var(--bg); color:var(--ink); font-family:inherit; font-size:0.96rem; }
-    footer { padding:36px 0; border-top:1px solid var(--border); color:var(--muted); font-size:0.9rem; }
-    .foot-flex { display:flex; flex-wrap:wrap; justify-content:space-between; gap:14px; }
-    .demo-note { margin-top:14px; font-size:0.82rem; opacity:0.8; }
-    @media (max-width:860px) { .hero-grid,.hero-top-grid,.feats-grid { grid-template-columns:1fr; } .nav-links a:not(.nav-cta) { display:none; } .hero-wide-frame img { aspect-ratio:16/10; } }
-  </style>
-</head>
-<body>
-  <nav><div class="wrap nav-inner"><a href="#" class="brand">مطابع الحضرة — الإسكندرية</a><div class="nav-links"><a href="#features">لماذا نحن</a><a href="#interactive-tool">اطلب الآن</a><a href="https://wa.me/201285597037" target="_blank" rel="noopener" class="nav-cta">واتساب مباشر</a></div></div></nav>
-  
-  <header class="hero">
-    <div class="wrap">
-      <div class="hero-top-grid">
-        <div><p class="eyebrow">57 شارع جلال الدسوقي • الحضرة • الإسكندرية</p><h1>مطبوعات تجارية وصناعية وعلب تعبئة بكميات منتظمة وجودة ثابتة</h1></div>
-        <div><p class="sub">طباعة أوفست، تكسير علب كرتون، دفاتر تجارية، وشنط ورقية للشركات والمصانع والمحلات في الإسكندرية.</p><div class="cta-row"><a href="#interactive-tool" class="btn-primary">ابدأ طلبك الآن</a><a href="https://wa.me/201285597037" target="_blank" rel="noopener" class="btn-ghost">واتساب: 01285597037</a></div></div>
-      </div>
-      <div class="hero-wide-frame"><img src="./hero.jpg" alt="مطابع الحضرة — الإسكندرية" loading="eager"></div>
-    </div>
-  </header>
-  <section id="features"><div class="wrap"><p class="eyebrow">ما يميز مطابع الحضرة — الإسكندرية</p><h2>جودة فعلية تفرق معاك من أول تعامل</h2><div class="feats-grid">
-        <article class="feat-card reveal-up">
-          <div class="feat-num">01</div>
-          <h3>خبرة طويلة في الطباعة التجارية بالحضرة</h3>
-          <p>التزام بمواعيد التسليم للكميات الصغيرة والكبيرة.</p>
-        </article>
-        <article class="feat-card reveal-up">
-          <div class="feat-num">02</div>
-          <h3>تنوع خامات الورق والكرتون</h3>
-          <p>كوشيه، دوبلكس، كرافت، وكرتون مضلع حسب طبيعة المنتج.</p>
-        </article>
-        <article class="feat-card reveal-up">
-          <div class="feat-num">03</div>
-          <h3>تواصل مباشر مع المطبعة</h3>
-          <p>استعلام فوري عن التسعير والمدة عبر واتساب.</p>
-        </article></div></div></section>
-  <section id="interactive-tool"><div class="wrap"><div class="tool-box reveal-up"><p class="eyebrow">تواصل سريع ومباشر</p><h2>حدد نوع المطبوعات والكمية لطلب تسعير</h2><p class="sub">اختر بندًا واحدًا أو أكثر وسيتم تجهيز رسالة واتساب منظمة ومباشرة إلى مطابع الحضرة — الإسكندرية.</p><div class="picks-grid">
-        <button type="button" class="pick-card" data-label="طباعة وتكسير علب كرتون ودوبلكس للمنتجات" onclick="togglePick(this)">
-          <span class="pick-cat">علب وتغليف</span>
-          <span class="pick-title">طباعة وتكسير علب كرتون ودوبلكس للمنتجات</span>
-          <span class="pick-state">اختيار +</span>
-        </button>
-        <button type="button" class="pick-card" data-label="شنط ورقية مطبوعة باللوجو للمحلات والمعارض" onclick="togglePick(this)">
-          <span class="pick-cat">شنط ورقية</span>
-          <span class="pick-title">شنط ورقية مطبوعة باللوجو للمحلات والمعارض</span>
-          <span class="pick-state">اختيار +</span>
-        </button>
-        <button type="button" class="pick-card" data-label="فواتير، إيصالات، ودفاتر إدارية مرقمة" onclick="togglePick(this)">
-          <span class="pick-cat">دفاتر تجارية</span>
-          <span class="pick-title">فواتير، إيصالات، ودفاتر إدارية مرقمة</span>
-          <span class="pick-state">اختيار +</span>
-        </button>
-        <button type="button" class="pick-card" data-label="بروشورات وفلايرات ومنشورات دعاية" onclick="togglePick(this)">
-          <span class="pick-cat">دعاية وطباعة</span>
-          <span class="pick-title">بروشورات وفلايرات ومنشورات دعاية</span>
-          <span class="pick-state">اختيار +</span>
-        </button></div><div class="tool-bar"><input id="clientNote" class="tool-input" type="text" placeholder="أضف ملاحظة أو موعد مناسب (اختياري)..."><button type="button" class="btn-primary" onclick="sendToWhatsApp()">إرسال الطلب عبر واتساب</button></div></div></div></section>
-  <footer><div class="wrap"><div class="foot-flex"><div><strong>مطابع الحضرة — الإسكندرية</strong> — 57 شارع جلال الدسوقي، الحضرة، الإسكندرية</div><div>هاتف / واتساب: <a href="https://wa.me/201285597037" style="color:var(--accent);text-decoration:none;">01285597037</a></div></div><p class="demo-note">نموذج عرض أولي مُصمم خصيصًا لـ مطابع الحضرة — الإسكندرية — جميع البيانات والصور قابلة للتحديث بمحتوى النشاط الرسمي عند الاعتماد.</p></div></footer>
-  <script>
-    const selected = new Set();
-    function togglePick(el) {
-      const lbl = el.dataset.label;
-      if (selected.has(lbl)) { selected.delete(lbl); el.classList.remove('active'); el.querySelector('.pick-state').textContent = 'اختيار +'; }
-      else { selected.add(lbl); el.classList.add('active'); el.querySelector('.pick-state').textContent = 'تم الاختيار ✓'; }
-    }
-    function sendToWhatsApp() {
-      const note = (document.getElementById('clientNote').value || '').trim();
-      const chosen = selected.size ? Array.from(selected).join(' + ') : 'استفسار عام عن الخدمات المتاحة';
-      const txt = `السلام عليكم مطابع الحضرة — الإسكندرية، مهتم بـ: ${chosen}${note ? ' — ملاحظة: ' + note : ''}`;
-      window.open('https://wa.me/201285597037?text=' + encodeURIComponent(txt), '_blank', 'noopener');
-    }
-    window.addEventListener('DOMContentLoaded', () => {
-      if (window.gsap && window.ScrollTrigger) {
-        gsap.registerPlugin(ScrollTrigger);
-        gsap.from('.hero-frame, .hero-wide-frame', { y: 18, duration: 0.7, ease: 'power2.out' });
-        gsap.utils.toArray('.reveal-up').forEach((el) => {
-          gsap.from(el, { y: 26, opacity: 0, duration: 0.65, ease: 'power2.out', scrollTrigger: { trigger: el, start: 'top 86%', once: true } });
-        });
-      }
-    });
-  </script>
-</body>
-</html>
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><title>مطابع الحضرة — الإسكندرية</title><link href="https://fonts.googleapis.com/css2?family=Kufam:wght@300;600;800&display=swap" rel="stylesheet"><style>*{box-sizing:border-box;margin:0}html{overflow-x:clip;scroll-behavior:smooth}body{overflow-x:clip;-webkit-font-smoothing:antialiased}a{color:inherit;text-decoration:none}button,input,select{font:inherit;color:inherit;border-radius:0}button{background:none;border:0;cursor:pointer}img{display:block;max-width:100%}:focus-visible{outline:2px solid currentColor;outline-offset:4px}:root{--px:clamp(20px,5vw,84px)}
+body{font:300 17px/1.9 Kufam,sans-serif;background:#17443a;color:#f6e7d0}h1,h2{font-weight:800;line-height:1.4}footer{padding:24px var(--px);display:flex;flex-wrap:wrap;gap:4px 40px;justify-content:space-between;font-size:14px}.fm label{flex:1 1 200px}.fm select,.fm input{display:block;width:100%;min-height:54px;border:0;border-bottom:1.5px solid;background:none}.go{transition:.2s;text-align:center;display:inline-block} .fm{display:flex;flex-wrap:wrap;gap:28px;align-items:end;padding:clamp(46px,5.6vw,90px) var(--px)}
+.h{min-height:100svh;display:grid;grid-template-columns:1.35fr 1fr;grid-template-rows:auto 1fr;padding:20px var(--px) 4vh;gap:0 3vw;overflow:hidden}.h header{grid-column:1/-1;display:flex;justify-content:space-between;font-weight:600;font-size:21px}.h header a{font-size:16px;border-bottom:1px solid}.sc{order:2;position:relative;display:grid;place-items:center;perspective:1500px;min-height:50svh;cursor:pointer}.w{transform-style:preserve-3d;position:relative;width:0;height:0}.w div{position:absolute;transform-style:preserve-3d}.f{background:url(kraft.webp) center/700px;box-shadow:inset 0 0 0 1px #6d482455,inset 0 0 40px #6d482433}.f:after{content:"";position:absolute;inset:0;background:#2a1505;opacity:var(--s,0)}.sd{background:radial-gradient(closest-side,#061a15b3,#061a1500)}.nm{position:absolute;inset:0;display:grid;place-items:center;font-weight:800;color:#4a2a10;z-index:2;transform:rotate(180deg)}
+.cp{align-self:center;order:1}.cp h1{font-size:clamp(36px,4.3vw,80px)}.cp p{font-size:clamp(17px,1.3vw,21px);max-width:36ch;margin-top:10px}.cp label{display:grid;grid-template-columns:1fr auto;font-weight:600;margin-top:14px}.cp input{grid-column:1/-1;width:100%;accent-color:#e9a24e;height:34px}
+.s{display:flex;flex-wrap:wrap;background:#c9945a;color:#2a1505}.s button{flex:1 1 220px;padding:clamp(26px,3vw,50px) 24px;color:#2a1505;font-weight:600;font-size:clamp(20px,1.8vw,30px);transition:.25s}.s button:hover{background:#d9a870}.s [aria-pressed=true]{background:#f6e7d0}
+.go{background:#e9a24e;color:#2a1505;font-weight:600;padding:12px 42px}.go:hover{background:#fff}.fm input{color:#f6e7d0}
+@media(max-width:800px){.h{grid-template-columns:1fr;grid-template-rows:auto auto auto}.sc{order:1;min-height:46svh}.cp{order:2}.s button{flex:1 1 45%;padding:20px 12px}}
+</style></head><body><main><section class="h"><header><span>مطابع الحضرة</span><a href="#fm">اطلب تسعيرة</a></header><div class="cp"><h1>علبتك بتتقفل مظبوط</h1><p>غيّر المقاس، واضغط على العلبة تفردها وتقفلها.</p><label>الطول <output id="o0"></output><input type="range" id="r0" min="12" max="40" value="28"></label><label>العرض <output id="o1"></output><input type="range" id="r1" min="12" max="34" value="22"></label><label>الارتفاع <output id="o2"></output><input type="range" id="r2" min="4" max="24" value="11"></label></div><div class="sc" id="c" role="button" tabindex="0" aria-label="افرد أو اقفل العلبة"><div class="w" id="w"></div></div></section>
+<section class="s" id="s"></section><section class="fm" id="fm"><label>الكمية<input id="a"></label><label>الاسم<input id="n" autocomplete="name"></label><a class="go" target="_blank" rel="noopener">ابعت المقاس على واتساب</a></section></main><footer><span>57 شارع جلال الدسوقي، الحضرة، الإسكندرية</span><bdi dir="ltr">01285597037</bdi><span>نموذج مقترح من XZARE، وليس الموقع الرسمي. الصور توضيحية</span></footer>
+<script>const $=s=>document.querySelector(s),rm=matchMedia("(prefers-reduced-motion:reduce)").matches,v=s=>$(s).value||"—",cl=x=>Math.max(0,Math.min(1,x)),wa=(n,t)=>$(".go").href="https://wa.me/"+n+"?text="+encodeURIComponent(t),mk=(box,a,f)=>a.map((x,i)=>{const b=document.createElement("button");b.type="button";b.innerHTML=x;b.onclick=()=>f(i);$(box).append(b);return b}),pr=(B,i)=>B.forEach((b,j)=>b.setAttribute("aria-pressed",j===i));
+const K=['علب وتغليف','شنط ورقية باللوجو','دفاتر وفواتير مرقمة','بروشور وفلاير'],B=mk('#s',K,i=>{k=i;up()});let k=0,D=[28,22,11],C=[28,22,11];function up(){D=[0,1,2].map(i=>+$('#r'+i).value);D.forEach((x,i)=>$('#o'+i).textContent=x+' سم');pr(B,k);wa('201285597037','السلام عليكم مطابع الحضرة:\n- محتاج: '+K[k]+'\n- المقاس: '+D.join('×')+' سم\n- الكمية: '+v('#a')+'\n- الاسم: '+v('#n'))}document.addEventListener('input',up);up();
+$('#w').innerHTML='<div class="sd"></div><div class="f" id="bs"></div>'+['n','s','e','q'].map(i=>'<div id="'+i+'"><div class="f"></div></div>').join('')+'';const N=$('#n'+'').id?document.querySelector('.w #n'):0,S_=document.querySelector('.w #s'),E=$('.w #e'),Q=$('.w #q');N.insertAdjacentHTML('beforeend','<div id="ld"><div class="f"></div><div id="tk"><div class="f"></div></div></div>');const ld=$('#ld'),tk=$('#tk'),c=$('#c');let T=rm?1:0,p=T,l=0,X=0,x=0;const tg=()=>T=T>.5?0:1;c.onclick=tg;c.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tg()}};c.onpointermove=e=>X=(e.clientX/innerWidth-.35)*40;if(!rm)setTimeout(()=>T=1,900);
+const st=(e,w,h,x,y)=>{e.style.width=w+'px';e.style.height=h+'px';e.style.left=x+'px';e.style.top=y+'px'};(function f(t=0){const d=Math.min(200,t-l);l=t;p+=(T-p)*(rm?1:1-Math.exp(-d/620));C=C.map((q,i)=>q+(D[i]-q)*(rm?1:1-Math.exp(-d/160)));x+=(X-x)*.06;const a=cl(p*1.9)*90,b=cl((p-.45)/.5)*90,open=1-p,s=Math.min(c.offsetWidth/(C[0]+C[2]*2*open+14),c.offsetHeight/(C[1]+C[2]*(1+open)+C[1]*open+10))*1.2,W=C[0]*s,H=C[1]*s,Z=C[2]*s,F=e=>e.firstChild;
+st($('.sd'),W*1.5,H*1.5,-W*.75,-H*.75);$('.sd').style.transform='translateZ(-3px)';st($('#bs'),W,H,-W/2,-H/2);$('#bs').style.setProperty('--s',.25*p);
+const wall=(e,w,h,x,y,o,tr,sh)=>{st(e,w,h,x,y);e.style.transformOrigin=o;e.style.transform=tr;st(F(e),w,h,0,0);F(e).style.setProperty('--s',sh*p)};wall(N,W,Z,-W/2,-H/2-Z,'50% 100%','rotateX('+-a+'deg)',.16);wall(S_,W,Z,-W/2,H/2,'50% 0','rotateX('+a+'deg)',.1);wall(E,Z,H,W/2,-H/2,'0 50%','rotateY('+-a+'deg)',.3);wall(Q,Z,H,-W/2-Z,-H/2,'100% 50%','rotateY('+a+'deg)',.34);wall(ld,W,H,0,-H,'50% 100%','rotateX('+-b+'deg)',0);wall(tk,W,Z*.5,0,-Z*.5,'50% 100%','rotateX('+-b*.99+'deg)',.12);
+$('#w').style.transform='translateY('+((C[2]+C[1])*.5*open+C[2]*.35*p)*s*.5+'px) rotateX(56deg) rotateZ('+(-28*p+x*.6+(rm?0:Math.sin(t/3200)*4))+'deg)';requestAnimationFrame(f)})()</script></body></html>
