@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>شركة الهلالي للنظارات — المنصورة</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <style>
+    :root { --bg:#FFFFFF; --soft:#F4F5F7; --ink:#12151C; --blue:#2563EB; --muted:#5A6270; --line:#E2E6EC; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { background:var(--bg); color:var(--ink); font-family:'IBM Plex Sans Arabic',sans-serif; line-height:1.8; overflow-x:hidden; }
+    h1,h2,h3 { font-family:'Alexandria',sans-serif; }
+    .num { font-variant-numeric:tabular-nums; direction:ltr; unicode-bidi:embed; }
+    a { color:inherit; text-decoration:none; }
+    .bar { background:var(--soft); color:var(--muted); font-size:12px; text-align:center; padding:8px 16px; border-bottom:1px solid var(--line); }
+    header { background:#fff; border-bottom:1px solid var(--line); position:sticky; top:0; z-index:40; }
+    .nav { max-width:1200px; margin:0 auto; padding:16px 24px; display:flex; align-items:center; justify-content:space-between; }
+    .brand { font-family:'Alexandria',sans-serif; font-weight:800; font-size:20px; }
+    .brand span { color:var(--blue); }
+    .btn { background:var(--ink); color:#fff; padding:10px 22px; font-size:14px; font-weight:600; border:none; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; }
+    .btn:hover { background:var(--blue); }
+    .hero { max-width:1200px; margin:0 auto; padding:54px 24px 68px; display:grid; grid-template-columns:1.05fr 0.95fr; gap:44px; align-items:center; }
+    .eyebrow { color:var(--blue); font-size:13px; font-weight:700; margin-bottom:12px; }
+    .hero h1 { font-size:clamp(30px,4vw,46px); line-height:1.36; margin-bottom:18px; }
+    .hero p { color:var(--muted); margin-bottom:26px; }
+    .hero-img { background:var(--soft); border:1px solid var(--line); padding:10px; overflow:hidden; }
+    .hero-img img { width:100%; height:430px; object-fit:cover; display:block; }
+    .wrap { max-width:1200px; margin:0 auto; padding:70px 24px; border-top:1px solid var(--line); }
+    .box { background:var(--soft); border:1px solid var(--line); padding:34px; display:grid; grid-template-columns:1.15fr 0.85fr; gap:32px; margin-top:24px; }
+    .f-grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+    .field label { display:block; font-size:13px; font-weight:600; margin-bottom:6px; }
+    .field select { width:100%; padding:11px; border:1px solid var(--line); background:#fff; font-family:inherit; }
+    .out { background:var(--ink); color:#D5DCE5; padding:26px; display:flex; flex-direction:column; justify-content:space-between; gap:16px; }
+    footer { border-top:1px solid var(--line); padding:26px 24px; text-align:center; color:var(--muted); font-size:13px; }
+    @media (max-width:900px){ .hero,.box{grid-template-columns:1fr;} .f-grid{grid-template-columns:1fr;} }
+  </style>
+</head>
+<body>
+  <div class="bar">نموذج مقترح من Xzare — ليس الموقع الرسمي لشركة الهلالي للنظارات (المنصورة)</div>
+  <header><div class="nav"><div class="brand">الهلالي <span>للنظارات</span></div><a class="btn" href="#lens">اختر عدساتك وإطارك</a></div></header>
+  <section class="hero">
+    <div class="hero-copy">
+      <div class="eyebrow">13 شارع سيدي حالة، متفرع من شارع المدير (خلف النجدة) — المنصورة</div>
+      <h1>نظارات طبية وشمسية أصلية وعدسات عالية النقاء بتفصيل دقيق في المنصورة.</h1>
+      <p>مجموعة واسعة من الشنابر الطبية والشمسية وعدسات الحماية من الشاشات (Blue Cut) والفوتوكروميك مع تجهيز سريع للروشتة الطبية.</p>
+      <a href="#lens" class="btn">جهّز مواصفات نظارتك على واتساب</a>
+    </div>
+    <div class="hero-img"><img id="oImg" src="./hero.jpg" alt="نظارات طبية وشمسية — الهلالي للنظارات المنصورة" /></div>
+  </section>
+  <section class="wrap" id="lens">
+    <h2 style="font-size:30px;">محدد العدسة والشنبر المناسب</h2>
+    <div class="box">
+      <div class="f-grid">
+        <div class="field"><label for="t">نوع النظارة</label><select id="t"><option value="نظارة طبية + عدسات">نظارة طبية + عدسات</option><option value="نظارة شمسية بولارايزد">نظارة شمسية بولارايزد</option><option value="عدسات لاصقة طبية / ملونة">عدسات لاصقة طبية / ملونة</option></select></div>
+        <div class="field"><label for="c">طبقة الحماية</label><select id="c"><option value="Blue Cut للحماية من الشاشات">Blue Cut للحماية من الشاشات</option><option value="فوتوكروميك (تتغير في الشمس)">فوتوكروميك (تتغير في الشمس)</option><option value="مضغوطة للمقاسات العالية">مضغوطة للمقاسات العالية</option></select></div>
+      </div>
+      <div class="out">
+        <div><h3 style="color:#fff; margin-bottom:10px;">ملخص الطلب</h3><p id="oL" style="font-size:14px;"></p></div>
+        <a id="waO" href="#" target="_blank" rel="noopener" class="btn" style="background:var(--blue); width:100%;">ارسل الروشتة أو الاستفسار عبر واتساب</a>
+      </div>
+    </div>
+  </section>
+  <footer>شركة الهلالي للنظارات — 13 شارع سيدي حالة، خلف النجدة، المنصورة · ت: <span class="num">01016164333</span> · نموذج مقترح من Xzare</footer>
+  <script>
+    function sync(){
+      const t=document.getElementById('t').value, c=document.getElementById('c').value;
+      document.getElementById('oL').textContent=`${t} · ${c}`;
+      document.getElementById('waO').href=`https://wa.me/201016164333?text=${encodeURIComponent(`مساء الخير شركة الهلالي للنظارات بالمنصورة، أرغب في الاستفسار عن:\n- النوع: ${t}\n- العدسة: ${c}`)}`;
+    }
+    ['t','c'].forEach(id=>document.getElementById(id).addEventListener('change',sync)); sync();
+    window.addEventListener('load',()=>{ if(window.gsap&&window.ScrollTrigger){ gsap.registerPlugin(ScrollTrigger); gsap.from('.hero-copy > *',{y:14,duration:0.65,stagger:0.08}); gsap.to('#oImg',{scale:1.05,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}}); } });
+  </script>
+</body>
+</html>

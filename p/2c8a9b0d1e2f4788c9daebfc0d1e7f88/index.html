@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>شركة حسام للبصريات — شارع المحجوب، دمياط الجديدة</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <style>
+    :root { --bg:#FFFFFF; --soft:#F5F3F7; --ink:#1E1B24; --plum:#6D28D9; --muted:#615C6B; --line:#E5E0EC; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { background:var(--bg); color:var(--ink); font-family:'IBM Plex Sans Arabic',sans-serif; line-height:1.8; overflow-x:hidden; }
+    h1,h2,h3 { font-family:'Alexandria',sans-serif; }
+    .num { font-variant-numeric:tabular-nums; direction:ltr; unicode-bidi:embed; }
+    a { color:inherit; text-decoration:none; }
+    .bar { background:var(--ink); color:#D9D4E3; font-size:12px; text-align:center; padding:8px 16px; }
+    header { background:#fff; border-bottom:1px solid var(--line); position:sticky; top:0; z-index:40; }
+    .nav { max-width:1200px; margin:0 auto; padding:16px 24px; display:flex; align-items:center; justify-content:space-between; }
+    .brand { font-family:'Alexandria',sans-serif; font-weight:800; font-size:20px; }
+    .brand span { color:var(--plum); }
+    .btn { background:var(--plum); color:#fff; padding:10px 22px; font-size:14px; font-weight:600; border:none; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; }
+    .hero { max-width:1200px; margin:0 auto; padding:54px 24px 68px; display:grid; grid-template-columns:1.05fr 0.95fr; gap:44px; align-items:center; }
+    .eyebrow { color:var(--plum); font-size:13px; font-weight:700; margin-bottom:12px; }
+    .hero h1 { font-size:clamp(30px,4vw,46px); line-height:1.36; margin-bottom:18px; }
+    .hero p { color:var(--muted); margin-bottom:26px; }
+    .hero-img { background:var(--soft); border:1px solid var(--line); padding:10px; overflow:hidden; }
+    .hero-img img { width:100%; height:430px; object-fit:cover; display:block; }
+    .wrap { max-width:1200px; margin:0 auto; padding:70px 24px; border-top:1px solid var(--line); }
+    .cta { background:var(--soft); border:1px solid var(--line); padding:32px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:18px; }
+    footer { border-top:1px solid var(--line); padding:26px 24px; text-align:center; color:var(--muted); font-size:13px; }
+    @media (max-width:900px){ .hero{grid-template-columns:1fr;} }
+  </style>
+</head>
+<body>
+  <div class="bar">نموذج مقترح من Xzare — ليس الموقع الرسمي لشركة حسام للبصريات (دمياط الجديدة)</div>
+  <header><div class="nav"><div class="brand">حسام <span>للبصريات</span> — شارع المحجوب</div><a class="btn" href="https://wa.me/201200081319" target="_blank" rel="noopener">تواصل واتساب</a></div></header>
+  <section class="hero">
+    <div class="hero-copy">
+      <div class="eyebrow">منتصف شارع المحجوب — دمياط الجديدة</div>
+      <h1>نظارات طبية وشمسية وعدسات عالية الدقة في منتصف شارع المحجوب.</h1>
+      <p>تشكيلة متجددة من الشنابر الطبية والشمسية وعدسات الحماية من أشعة الشمس والشاشات بتجهيز دقيق وسريع في دمياط الجديدة.</p>
+      <a href="https://wa.me/201200081319?text=%D9%85%D8%B3%D8%A7%D8%A1%20%D8%A7%D9%84%D8%AE%D9%8A%D8%B1%20%D8%B4%D8%B1%D9%83%D8%A9%20%D8%AD%D8%B3%D8%A7%D9%85%20%D9%84%D9%84%D8%A8%D8%B5%D8%B1%D9%8A%D8%A7%D8%AA%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%A7%D9%84%D9%86%D8%B8%D8%A7%D8%B1%D8%A7%D8%AA" target="_blank" rel="noopener" class="btn">اسأل عن الموديلات والعدسات على واتساب</a>
+    </div>
+    <div class="hero-img"><img id="hsImg" src="./hero.jpg" alt="حسام للبصريات — شارع المحجوب دمياط الجديدة" /></div>
+  </section>
+  <section class="wrap">
+    <div class="cta">
+      <div><h2 style="font-size:26px; margin-bottom:6px;">تجهيز فوري لروشتة النظارة الطبية</h2><p style="color:var(--muted);">أرسل صورة الكشف الطبي وسنرشح لك أفضل عدسة وشنبر مناسب لمقاسك.</p></div>
+      <a class="btn" href="https://wa.me/201200081319?text=%D9%85%D8%B3%D8%A7%D8%A1%20%D8%A7%D9%84%D8%AE%D9%8A%D8%B1%D8%8C%20%D8%B9%D9%86%D8%AF%D9%8A%20%D9%83%D8%B4%D9%81%20%D9%86%D8%B8%D8%A7%D8%B1%D8%A9%20%D9%88%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%AA%D8%AC%D9%87%D9%8A%D8%B2%D9%87" target="_blank" rel="noopener">ارسل الكشف الطبي الآن</a>
+    </div>
+  </section>
+  <footer>شركة حسام للبصريات — منتصف شارع المحجوب، دمياط الجديدة · ت: <span class="num">01200081319</span> / <span class="num">01004672080</span> · نموذج مقترح من Xzare</footer>
+  <script>window.addEventListener('load',()=>{ if(window.gsap&&window.ScrollTrigger){ gsap.registerPlugin(ScrollTrigger); gsap.from('.hero-copy > *',{y:14,duration:0.65,stagger:0.08}); gsap.to('#hsImg',{scale:1.05,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}}); } });</script>
+</body>
+</html>
