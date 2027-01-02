@@ -1,88 +1,20 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>مركز تاج لصيانة السيارات — مدينة الزهراء، المنصورة</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet" />
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
-  <style>
-    :root { --bg:#F3F5F7; --paper:#FFFFFF; --ink:#1B2430; --gold:#C28E0E; --muted:#586575; --line:#DCE2E8; }
-    * { box-sizing:border-box; margin:0; padding:0; }
-    body { background:var(--bg); color:var(--ink); font-family:'IBM Plex Sans Arabic',sans-serif; line-height:1.8; overflow-x:hidden; }
-    h1,h2,h3 { font-family:'Cairo',sans-serif; }
-    .num { font-variant-numeric:tabular-nums; direction:ltr; unicode-bidi:embed; }
-    a { color:inherit; text-decoration:none; }
-    .bar { background:var(--ink); color:#CBD4DF; font-size:12px; text-align:center; padding:8px 16px; }
-    header { background:#fff; border-bottom:1px solid var(--line); position:sticky; top:0; z-index:40; }
-    .nav { max-width:1200px; margin:0 auto; padding:16px 24px; display:flex; align-items:center; justify-content:space-between; }
-    .brand { font-family:'Cairo',sans-serif; font-weight:800; font-size:21px; }
-    .brand span { color:var(--gold); }
-    .btn { background:var(--ink); color:#fff; padding:10px 22px; font-size:14px; font-weight:600; border:none; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; }
-    .btn:hover { background:var(--gold); }
-    .hero { max-width:1200px; margin:0 auto; padding:54px 24px 68px; display:grid; grid-template-columns:1.05fr 0.95fr; gap:44px; align-items:center; }
-    .eyebrow { color:var(--gold); font-size:13px; font-weight:700; margin-bottom:12px; }
-    .hero h1 { font-size:clamp(30px,4vw,48px); line-height:1.35; margin-bottom:18px; }
-    .hero p { color:var(--muted); margin-bottom:26px; }
-    .hero-img { background:#fff; border:1px solid var(--line); padding:10px; overflow:hidden; }
-    .hero-img img { width:100%; height:440px; object-fit:cover; display:block; }
-    .wrap { max-width:1200px; margin:0 auto; padding:70px 24px; border-top:1px solid var(--line); }
-    .box { background:#fff; border:1px solid var(--line); padding:34px; display:grid; grid-template-columns:1.15fr 0.85fr; gap:32px; margin-top:24px; }
-    .f-grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
-    .field label { display:block; font-size:13px; font-weight:600; margin-bottom:6px; }
-    .field input,.field select { width:100%; padding:11px; border:1px solid var(--line); background:var(--bg); font-family:inherit; }
-    .out { background:var(--ink); color:#D4DCE5; padding:26px; display:flex; flex-direction:column; justify-content:space-between; gap:16px; }
-    .row { display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px solid rgba(255,255,255,0.14); font-size:14px; }
-    .row strong { color:#fff; }
-    footer { border-top:1px solid var(--line); padding:26px 24px; text-align:center; color:var(--muted); font-size:13px; background:#fff; }
-    @media (max-width:900px){ .hero,.box{grid-template-columns:1fr;} .f-grid{grid-template-columns:1fr;} }
-  </style>
-</head>
-<body>
-  <div class="bar">نموذج مقترح من Xzare — ليس الموقع الرسمي لمركز تاج لصيانة السيارات (المنصورة)</div>
-  <header><div class="nav"><div class="brand">مركز <span>تاج</span> لصيانة السيارات</div><a class="btn" href="#book">احجز موعد صيانة</a></div></header>
-  <section class="hero">
-    <div class="hero-copy">
-      <div class="eyebrow">مدينة الزهراء (أمام المرور) — المنصورة</div>
-      <h1>صيانة شاملة وفحص دقيق بالكمبيوتر لجميع أنواع السيارات في المنصورة.</h1>
-      <p>كشف أعطال بالكمبيوتر، صيانة دورية، ميكانيكا وكهرباء وعفشة وتكييف في مركز مجهز أمام مرور المنصورة بدون انتظار طويل.</p>
-      <a href="#book" class="btn">احجز دورك في الصيانة الآن</a>
-    </div>
-    <div class="hero-img"><img id="tgImg" src="./hero.jpg" alt="مركز تاج لصيانة السيارات — المنصورة" /></div>
-  </section>
-  <section class="wrap" id="book">
-    <h2 style="font-size:30px;">حجز موعد صيانة وفحص كمبيوتر</h2>
-    <div class="box">
-      <div class="f-grid">
-        <div class="field"><label for="car">ماركة وموديل السيارة</label><input type="text" id="car" value="كيا سيراتو 2020" /></div>
-        <div class="field"><label for="srv">الخدمة المطلوبة</label><select id="srv"><option value="صيانة دورية (زيوت وفلاتر)">صيانة دورية (زيوت وفلاتر)</option><option value="فحص أعطال بالكمبيوتر">فحص أعطال بالكمبيوتر</option><option value="عفشة وميكانيكا">عفشة وميكانيكا</option><option value="كهرباء وتكييف">كهرباء وتكييف</option></select></div>
-        <div class="field"><label for="day">اليوم المناسب</label><input type="text" id="day" value="غداً صباحاً" /></div>
-        <div class="field"><label for="note">ملاحظة / عرض العطل (اختياري)</label><input type="text" id="note" placeholder="مثال: لمبة الأعطال مضيئة" /></div>
-      </div>
-      <div class="out">
-        <div>
-          <h3 style="color:#fff; margin-bottom:12px;">تذكرة حجز الصيانة</h3>
-          <div class="row"><span>السيارة</span><strong id="oCar">—</strong></div>
-          <div class="row"><span>الخدمة</span><strong id="oSrv">—</strong></div>
-          <div class="row"><span>الموعد</span><strong id="oDay">—</strong></div>
-        </div>
-        <a id="waTg" href="#" target="_blank" rel="noopener" class="btn" style="background:var(--gold); width:100%;">تأكيد حجز الصيانة على واتساب</a>
-      </div>
-    </div>
-  </section>
-  <footer>مركز تاج لصيانة السيارات — مدينة الزهراء أمام المرور، المنصورة · ت: <span class="num">01007469999</span> · نموذج مقترح من Xzare</footer>
-  <script>
-    function sync(){
-      const c=document.getElementById('car').value||'سيارة', s=document.getElementById('srv').value, d=document.getElementById('day').value||'قريباً', n=document.getElementById('note').value.trim();
-      document.getElementById('oCar').textContent=c; document.getElementById('oSrv').textContent=s; document.getElementById('oDay').textContent=d;
-      document.getElementById('waTg').href=`https://wa.me/201007469999?text=${encodeURIComponent(`مساء الخير مركز تاج لصيانة السيارات بالمنصورة، حجز موعد:\n- السيارة: ${c}\n- الخدمة: ${s}\n- الموعد: ${d}${n?'\n- ملاحظة: '+n:''}`)}`;
-    }
-    ['car','srv','day','note'].forEach(id=>{ document.getElementById(id).addEventListener('input',sync); document.getElementById(id).addEventListener('change',sync); });
-    sync();
-    window.addEventListener('load',()=>{ if(window.gsap&&window.ScrollTrigger){ gsap.registerPlugin(ScrollTrigger); gsap.from('.hero-copy > *',{y:14,duration:0.65,stagger:0.08}); gsap.to('#tgImg',{scale:1.05,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}}); } });
-  </script>
-</body>
-</html>
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><title>تاج لصيانة السيارات — المنصورة</title><link href="https://fonts.googleapis.com/css2?family=Changa:wght@300;500;700&display=swap" rel="stylesheet"><style>*{box-sizing:border-box;margin:0}html{overflow-x:clip;scroll-behavior:smooth}body{overflow-x:clip;-webkit-font-smoothing:antialiased}a{color:inherit;text-decoration:none}button,input,select{font:inherit;color:inherit;border-radius:0}button{background:none;border:0;cursor:pointer}img{display:block;max-width:100%}:focus-visible{outline:2px solid currentColor;outline-offset:4px}:root{--px:clamp(20px,5vw,84px)}
+body{font:300 18px/1.8 Changa,sans-serif;background:#e9ecee;color:#14181b}h1,h2{font-weight:700;line-height:1.25}
+.bay{position:relative;height:100svh;min-height:600px;overflow:hidden;background:#cfd4d7}.cam{position:absolute;inset:0;transition:transform 1.5s cubic-bezier(.65,0,.15,1);transform-origin:0 0}.cam img{width:100%;height:100%;object-fit:cover;object-position:60% 50%}
+.top{position:absolute;top:0;inset-inline:0;z-index:3;display:flex;justify-content:space-between;align-items:center;padding:20px var(--px)}.top b{font-size:25px;background:#fff;padding:6px 20px}.top a{background:#1746d1;color:#fff;padding:10px 26px;font-weight:500}
+.dk{position:absolute;bottom:0;inset-inline-start:var(--px);width:min(430px,calc(100% - 2*var(--px)));background:#fff;padding:26px 30px 8px;z-index:3}.dk h1{font-size:clamp(25px,2.3vw,36px);margin-bottom:10px}.dk button{display:block;width:100%;text-align:start;border-top:1px solid #14181b22;padding:12px 0;font-weight:500;font-size:19px}.dk button span{display:grid;grid-template-rows:0fr;font-weight:300;font-size:16.5px;transition:grid-template-rows .45s}.dk button span i{font-style:normal;overflow:hidden}.dk [aria-pressed=true]{color:#1746d1}.dk [aria-pressed=true] span{grid-template-rows:1fr;color:#14181b}
+.vf{position:absolute;left:30%;top:50%;width:210px;height:150px;transform:translate(-50%,-50%);pointer-events:none;opacity:0;transition:opacity .4s .9s;--b:3px solid #fff}.vf.on{opacity:1}.vf:before,.vf:after{content:"";position:absolute;width:34px;height:34px}.vf:before{top:0;left:0;border-top:var(--b);border-left:var(--b)}.vf:after{right:0;bottom:0;border-right:var(--b);border-bottom:var(--b)}
+.bk{display:grid;grid-template-columns:1fr 1.2fr;gap:40px 9vw;padding:clamp(70px,9vw,140px) var(--px)}.bk h2{font-size:clamp(34px,4.6vw,76px)}.bk form{display:grid;grid-template-columns:1fr 1fr;gap:24px}.bk input,.bk textarea{display:block;width:100%;border:0;background:#fff;padding:14px 18px;min-height:56px;font:inherit}.w{grid-column:1/-1}.go{grid-column:1/-1;background:#1746d1;color:#fff;text-align:center;padding:16px;font-weight:500;font-size:20px;transition:background .2s}.go:hover{background:#0f35a4}
+footer{background:#14181b;color:#d4d9dc;padding:28px var(--px);display:flex;gap:4px 40px;flex-wrap:wrap;justify-content:space-between;font-size:15px}
+@media(max-width:800px){.bay{height:auto;min-height:0;display:flex;flex-direction:column}.cam{position:relative;height:50svh;overflow:visible}.dk{position:relative;width:100%;inset:auto;padding-inline:var(--px)}.vf{left:50%;top:25svh;width:170px;height:120px}.bk,.bk form{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.cam{transition:none}}
+</style></head><body><main><section class="bay"><header class="top"><b>تاج</b><a href="#bk">احجز ميعاد</a></header><div class="cam"><img src="lift.webp" alt="سيارة مرفوعة في ورشة صيانة، صورة توضيحية"></div><div class="vf"></div><div class="dk"><h1>عربيتك فيها إيه؟</h1><div id="s"></div></div></section>
+<section class="bk" id="bk"><h2>احكي لنا العطل واحجز دورك</h2><form><label>نوع العربية<input id="c" placeholder="مثال: إلنترا"></label><label>الموديل<input id="y" inputmode="numeric" placeholder="2019"></label><label class="w">بتشتكي من إيه<textarea id="q" rows="3" placeholder="صوت في العفشة، لمبة مكينة..."></textarea></label><a class="go" target="_blank" rel="noopener">ابعت على واتساب</a></form></section></main>
+<footer><span>مدينة الزهراء، أمام المرور، المنصورة</span><bdi dir="ltr">01007469999</bdi><span>نموذج مقترح من XZARE، وليس الموقع الرسمي. الصورة توضيحية</span></footer>
+<script>
+const $=s=>document.querySelector(s),S=[['الصيانة الدورية','زيت وفلاتر وسيور، ومراجعة عامة قبل ما يظهر العطل.',.5,.5,1],['كشف كمبيوتر','قراءة الأعطال من كنترول العربية وتحديد السبب.',.66,.25,2.1],['عفشة وميكانيكا','مساعدين ومقصات وفرامل، والكشف والعربية مرفوعة.',.43,.48,2.6],['كهرباء وتكييف','كشافات وضفيرة وشحن تكييف وكشف تسريب.',.50,.215,2.9]];let a=0;
+S.forEach((x,i)=>{const b=document.createElement('button');b.type='button';b.innerHTML=`${x[0]}<span><i>${x[1]}</i></span>`;b.onclick=()=>{a=i;t=0;go()};$('#s').append(b)});
+function go(){const C=$('.cam'),W=C.offsetWidth,H=C.offsetHeight,x=S[a],im=$('.cam img'),r=im.naturalWidth/im.naturalHeight||1.79,iw=Math.max(W,H*r),ih=iw/r,ox=(W-iw)*.6,oy=(H-ih)*.5,z=x[4],m=innerWidth<800,fx=m?.5:.3,px=ox+x[2]*iw,py=oy+x[3]*ih;let tx=W*fx-px*z,ty=H*.5-py*z;if(z===1)tx=ty=0;tx=Math.min(0,Math.max(W-W*z,tx));ty=Math.min(0,Math.max(H-H*z,ty));C.style.transform=`translate(${tx}px,${ty}px) scale(${z})`;const v=$('.vf');v.classList.remove('on');if(z>1){v.style.left=px*z+tx+'px';v.style.top=py*z+ty+'px';requestAnimationFrame(()=>v.classList.add('on'))}[...$('#s').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===a));up()}
+function up(){$('.go').href='https://wa.me/201007469999?text='+encodeURIComponent(`السلام عليكم مركز تاج، عايز أحجز ميعاد:\n- الخدمة: ${S[a][0]}\n- العربية: ${$('#c').value||'—'} ${$('#y').value}\n- الشكوى: ${$('#q').value||'كشف عام'}`)}document.addEventListener('input',up);addEventListener('resize',go);addEventListener('load',go);go();
+let t=0;if(!matchMedia('(prefers-reduced-motion:reduce)').matches)setTimeout(()=>{if(!a){a=2;go()}},1600);
+</script></body></html>
