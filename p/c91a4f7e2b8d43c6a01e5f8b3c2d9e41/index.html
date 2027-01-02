@@ -126,7 +126,7 @@
       height: 112%;
       object-fit: cover;
       object-position: center 55%;
-      filter: brightness(0.68);
+      filter: brightness(0.84);
       transform: translateY(-4%);
     }
     .hero-scrim {
@@ -568,7 +568,7 @@
           ease: 'none',
           scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true }
         });
-        gsap.from('.hero-copy > *', { y: 24, opacity: 0, duration: 0.8, stagger: 0.1, ease: 'power2.out' });
+        gsap.from('.hero-copy > *', { y: 14, duration: 0.65, stagger: 0.08, ease: 'power2.out' });
         gsap.utils.toArray('.section').forEach(sec => {
           gsap.from(sec.querySelectorAll('.section-head, .car-card, .summary-box'), {
             y: 26, opacity: 0, duration: 0.65, stagger: 0.08, ease: 'power2.out',

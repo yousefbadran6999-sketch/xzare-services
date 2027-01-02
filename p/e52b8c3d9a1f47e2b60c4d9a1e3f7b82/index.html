@@ -423,7 +423,7 @@
     window.addEventListener('load', () => {
       if (window.gsap && window.ScrollTrigger) {
         gsap.registerPlugin(ScrollTrigger);
-        gsap.from('.hero-copy > *', { y: 20, opacity: 0, duration: 0.75, stagger: 0.1, ease: 'power2.out' });
+        gsap.from('.hero-copy > *', { y: 14, duration: 0.65, stagger: 0.08, ease: 'power2.out' });
         gsap.to('#facadeImg', {
           scale: 1.06, ease: 'none',
           scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true }

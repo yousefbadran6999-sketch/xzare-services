@@ -350,7 +350,7 @@
     window.addEventListener('load', () => {
       if (window.gsap && window.ScrollTrigger) {
         gsap.registerPlugin(ScrollTrigger);
-        gsap.from('.hero-top > *', { y: 20, opacity: 0, duration: 0.75, stagger: 0.12, ease: 'power2.out' });
+        gsap.from('.hero-top > *', { y: 14, duration: 0.65, stagger: 0.08, ease: 'power2.out' });
         gsap.to('#plastImg', {
           scale: 1.05, ease: 'none',
           scrollTrigger: { trigger: '.hero-media', start: 'top bottom', end: 'bottom top', scrub: true }
