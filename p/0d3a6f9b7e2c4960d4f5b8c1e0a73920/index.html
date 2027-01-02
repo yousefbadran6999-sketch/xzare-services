@@ -1,89 +1,18 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>مكتب الفتح للديكور والتشطيبات — المنصورة</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet" />
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
-  <style>
-    :root { --bg:#F3F6F6; --paper:#FFFFFF; --slate:#15252B; --teal:#0F766E; --muted:#56676D; --line:#D9E2E5; }
-    * { box-sizing:border-box; margin:0; padding:0; }
-    body { background:var(--bg); color:var(--slate); font-family:'IBM Plex Sans Arabic',sans-serif; line-height:1.8; overflow-x:hidden; }
-    h1,h2,h3 { font-family:'Cairo',sans-serif; }
-    .num { font-variant-numeric:tabular-nums; direction:ltr; unicode-bidi:embed; }
-    a { color:inherit; text-decoration:none; }
-    .bar { background:var(--slate); color:#C8D8DD; font-size:12px; text-align:center; padding:8px 16px; }
-    header { background:#fff; border-bottom:1px solid var(--line); position:sticky; top:0; z-index:40; }
-    .nav { max-width:1240px; margin:0 auto; padding:16px 24px; display:flex; align-items:center; justify-content:space-between; }
-    .brand { font-family:'Cairo',sans-serif; font-weight:800; font-size:21px; }
-    .brand span { color:var(--teal); }
-    .btn { background:var(--teal); color:#fff; padding:10px 22px; font-size:14px; font-weight:600; border:none; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; }
-    .hero { max-width:1240px; margin:0 auto; padding:54px 24px 68px; display:grid; grid-template-columns:1.05fr 0.95fr; gap:44px; align-items:center; }
-    .eyebrow { color:var(--teal); font-size:13px; font-weight:600; margin-bottom:12px; }
-    .hero h1 { font-size:clamp(30px,4vw,48px); line-height:1.35; margin-bottom:18px; }
-    .hero p { color:var(--muted); margin-bottom:26px; }
-    .hero-img { background:#fff; border:1px solid var(--line); padding:10px; overflow:hidden; }
-    .hero-img img { width:100%; height:450px; object-fit:cover; display:block; }
-    .wrap { max-width:1240px; margin:0 auto; padding:72px 24px; border-top:1px solid var(--line); }
-    .panel { background:#fff; border:1px solid var(--line); padding:36px; display:grid; grid-template-columns:1.15fr 0.85fr; gap:34px; margin-top:24px; }
-    .checks { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
-    .chk { background:var(--bg); border:1px solid var(--line); padding:14px; display:flex; align-items:center; gap:10px; cursor:pointer; font-size:14px; font-weight:600; }
-    .out { background:var(--slate); color:#D5E2E6; padding:28px; display:flex; flex-direction:column; justify-content:space-between; gap:16px; }
-    footer { border-top:1px solid var(--line); padding:26px 24px; text-align:center; color:var(--muted); font-size:13px; background:#fff; }
-    @media (max-width:900px){ .hero,.panel{grid-template-columns:1fr;} .checks{grid-template-columns:1fr;} }
-  </style>
-</head>
-<body>
-  <div class="bar">نموذج مقترح من Xzare — ليس الموقع الرسمي لمكتب الفتح للديكور (المنصورة)</div>
-  <header>
-    <div class="nav">
-      <div class="brand">مكتب <span>الفتح</span> للديكور</div>
-      <a class="btn" href="#check">حدد بنود التشطيب</a>
-    </div>
-  </header>
-  <section class="hero">
-    <div class="hero-copy">
-      <div class="eyebrow">منطقة مجمع مشعل — أول المنصورة</div>
-      <h1>تجهيز وتشطيب شامل للشقق والشركات بتنسيق ألوان وإضاءة وأرضيات متكاملة.</h1>
-      <p>مكتب الفتح للديكور بالمنصورة يتولى تجهيز وحدتك السكنية أو مقر شركتك ببنود واضحة، خامات مضمونة، وإشراف مستمر حتى التسليم.</p>
-      <a href="#check" class="btn">اختر بنود التشطيب المطلوبة</a>
-    </div>
-    <div class="hero-img"><img id="eImg" src="./hero.jpg" alt="تجهيز وتشطيب شقق وشركات — مكتب الفتح للديكور المنصورة" /></div>
-  </section>
-  <section class="wrap" id="check">
-    <h2 style="font-size:30px;">قائمة بنود التشطيب السريعة</h2>
-    <div class="panel">
-      <div class="checks" id="cList">
-        <label class="chk"><input type="checkbox" value="تأسيس كهرباء وسباكة" checked /> تأسيس كهرباء وسباكة</label>
-        <label class="chk"><input type="checkbox" value="جبس بورد وإضاءة مخفية" checked /> جبس بورد وإضاءة مخفية</label>
-        <label class="chk"><input type="checkbox" value="أرضيات بورسلين / باركيه" checked /> أرضيات بورسلين / باركيه</label>
-        <label class="chk"><input type="checkbox" value="دهانات وتنسيق ألوان" checked /> دهانات وتنسيق ألوان</label>
-        <label class="chk"><input type="checkbox" value="تجهيز مقر شركة / مكتب" /> تجهيز مقر شركة / مكتب</label>
-        <label class="chk"><input type="checkbox" value="تجاليد خشب وبديل رخام" /> تجاليد خشب وبديل رخام</label>
-      </div>
-      <div class="out">
-        <div>
-          <h3 style="color:#fff; margin-bottom:12px;">ملخص البنود المختارة</h3>
-          <p id="outTxt" style="font-size:14px; line-height:1.9;"></p>
-        </div>
-        <a id="waE" href="#" target="_blank" rel="noopener" class="btn" style="width:100%;">إرسال البنود لطلب معاينة على واتساب</a>
-      </div>
-    </div>
-  </section>
-  <footer>مكتب الفتح للديكور — منطقة مجمع مشعل، أول المنصورة · ت: <span class="num">01007989539</span> · نموذج مقترح من Xzare</footer>
-  <script>
-    function sync(){
-      const items=[...document.querySelectorAll('#cList input:checked')].map(i=>i.value);
-      document.getElementById('outTxt').textContent = items.length ? items.join(' · ') : 'اختر بنداً واحداً على الأقل';
-      document.getElementById('waE').href=`https://wa.me/201007989539?text=${encodeURIComponent(`مساء الخير مكتب الفتح للديكور بالمنصورة، أرغب في معاينة ومقايسة للبنود التالية:\n- ${items.join('\n- ')}`)}`;
-    }
-    document.querySelectorAll('#cList input').forEach(i=>i.addEventListener('change',sync));
-    sync();
-    window.addEventListener('load',()=>{ if(window.gsap&&window.ScrollTrigger){ gsap.registerPlugin(ScrollTrigger); gsap.from('.hero-copy > *',{y:14,duration:0.65,stagger:0.08}); gsap.to('#eImg',{scale:1.05,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}}); } });
-  </script>
-</body>
-</html>
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><title>الفتح للديكور — تشطيب شقق وشركات، المنصورة</title><link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@400;600;700&display=swap" rel="stylesheet"><style>*{box-sizing:border-box;margin:0}html{overflow-x:clip;scroll-behavior:smooth}body{overflow-x:clip;-webkit-font-smoothing:antialiased}a{color:inherit;text-decoration:none}button,input,select{font:inherit;color:inherit;border-radius:0}button{background:none;border:0;cursor:pointer}img{display:block;max-width:100%}:focus-visible{outline:2px solid currentColor;outline-offset:4px}:root{--px:clamp(20px,5vw,84px)}
+body{font:400 18px/1.75 "Baloo Bhaijaan 2",sans-serif;background:#c8553d;color:#fff}h1,h2{font-weight:700;line-height:1.2}
+.h{position:relative;height:100svh;min-height:580px;overflow:hidden;background:#77695c}.rm{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);aspect-ratio:2000/1117;min-width:100%;min-height:100%;height:max(100%,55.85vw)}.rm>*{position:absolute;inset:0;width:100%;height:100%;max-width:none}.z{clip-path:var(--p)}.z img{width:100%;height:100%;max-width:none;clip-path:var(--a);transition:clip-path 1.3s cubic-bezier(.7,0,.15,1)}.z.on img{clip-path:inset(0)}
+.rm .pt{inset:auto;width:auto;height:auto;transform:translate(-50%,-50%);display:flex;align-items:center;gap:10px;background:#fff;color:#3b2a22;padding:7px 18px 7px 8px;border-radius:40px;font-weight:600;white-space:nowrap;transition:.25s;z-index:4}.pt i{width:34px;height:34px;border-radius:50%;background:#c8553d;position:relative;transition:.3s}.pt i:before,.pt i:after{content:"";position:absolute;inset:16px 9px;background:#fff}.pt i:after{transform:rotate(90deg);transition:.3s}.pt[aria-pressed=true]{background:#3b2a22;color:#fff}.pt[aria-pressed=true] i:after{transform:rotate(0)}.pt:hover{scale:1.05}
+.tp{position:absolute;z-index:5;top:20px;inset-inline:var(--px);display:flex;justify-content:space-between;align-items:center}.tp b,.tp a{background:#c8553d;padding:8px 22px;font-weight:700;border-radius:40px}.cap{position:absolute;z-index:3;bottom:0;inset-inline:0;padding:90px var(--px) 30px;background:linear-gradient(#2a1c1500,#2a1c15e0);display:flex;justify-content:space-between;align-items:end;gap:30px}.cap h1{font-size:clamp(34px,5vw,84px)}.cap p{max-width:30ch}
+.fm{padding:clamp(60px,8vw,130px) var(--px);display:grid;grid-template-columns:1fr 1fr;gap:36px 8vw}.fm h2{font-size:clamp(36px,5vw,84px)}.fm ul{list-style:none;padding:0;font-size:23px;font-weight:600}.fm li{padding:11px 0;border-bottom:1.5px solid #ffffff55}.xt{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}.xt button{border:2px solid #fff;border-radius:40px;padding:8px 20px;font-weight:600;transition:.2s}.xt [aria-pressed=true]{background:#fff;color:#a63f29}.fm input{display:block;width:100%;min-height:56px;border:0;border-radius:14px;background:#fff;color:#3b2a22;padding:0 18px;margin-bottom:18px}.go{display:block;text-align:center;background:#3b2a22;border-radius:40px;padding:15px;font-weight:700;transition:.2s}.go:hover{background:#22160f}
+footer{background:#3b2a22;padding:26px var(--px);display:flex;flex-wrap:wrap;gap:4px 40px;justify-content:space-between;font-size:15px}
+@media(max-width:800px){.rm{height:100%}.cap{display:block;padding-bottom:22px}.fm{grid-template-columns:1fr}.pt{font-size:15px;padding:5px 14px 5px 6px}.pt i{width:28px;height:28px}.pt i:before,.pt i:after{inset:13px 7px}}
+</style></head><body><main><section class="h"><div class="rm"><img src="before.webp" alt="أوضة على الطوب الأحمر قبل التشطيب"></div><header class="tp"><b>الفتح للديكور</b><a href="#fm">اطلب معاينة</a></header><div class="cap"><h1>شقتك لسه على الطوب؟</h1><p>دوس على كل جزء وشوفه بعد التشطيب.</p></div></section>
+<section class="fm" id="fm"><div><h2>بنود التشطيب اللي اخترتها</h2><ul id="u" aria-live="polite"></ul></div><div><p>محتاج كمان؟</p><div class="xt"></div><label>المساحة والمنطقة<input id="a" placeholder="مثال: 120 متر، المشاية"></label><a class="go" target="_blank" rel="noopener">ابعت البنود على واتساب</a></div></section></main>
+<footer><span>منطقة مجمع مشعل، أول المنصورة</span><bdi dir="ltr">01007989539</bdi><span>نموذج مقترح من XZARE، وليس الموقع الرسمي. الصور توضيحية</span></footer>
+<script>
+const $=s=>document.querySelector(s),m=innerWidth<800,Z=[['جبس بورد ودهانات','polygon(0 0,100% 0,100% 7%,78% 26%,66% 26%,66% 3%,34% 3%,34% 26%,22% 26%,0 7%)','inset(0 0 100% 0)',m?[54,17]:[26,13]],['تجاليد خشب','polygon(0 7%,22% 26%,34.4% 26%,34.4% 73%,22% 73%,0 90%,0 7%,0 7%,100% 7%,100% 90%,78% 73%,65.6% 73%,65.6% 26%,78% 26%,100% 7%,0 7%)','inset(100% 0 0 0)',m?[56,45]:[86,44]],['شبابيك وستاير','polygon(34% 3%,66% 3%,66% 73%,34% 73%)','inset(0 50% 0 50%)',m?[46,31]:[50,34]],['أرضيات وفرش','polygon(0 89%,19.5% 76%,19.3% 67%,20.5% 63%,23% 61%,37% 60%,38.5% 66%,44% 67.5%,45% 73%,53.8% 73.5%,53.8% 70%,55.2% 66.5%,56.6% 66.5%,58% 70%,58% 73.5%,66.8% 74%,66.6% 69%,68% 67%,72% 64%,77% 62%,82% 62.5%,83.2% 66%,82% 76%,100% 89%,100% 100%,0 100%)','inset(0 0 0 100%)',m?[50,68]:[46,76]]],on=new Set(),E=['تأسيس كهرباء وسباكة','تجهيز مقر شركة','بديل رخام'],ex=new Set([0]);
+Z.forEach((z,i)=>{const e=document.createElement('div');e.className='z';e.style.cssText=`--p:${z[1]};--a:${z[2]}`;e.innerHTML='<img src="after.webp" alt="">';$('.rm').append(e);z.e=e});
+Z.forEach((z,i)=>{const b=document.createElement('button');b.type='button';b.className='pt';b.innerHTML=`<i></i>${z[0]}`;b.style.cssText=`left:${z[3][0]}%;top:${z[3][1]}%;right:auto;bottom:auto`;b.onclick=()=>{on.has(i)?on.delete(i):on.add(i);up()};$('.rm').append(b);z.b=b});
+E.forEach((x,i)=>{const b=document.createElement('button');b.type='button';b.textContent=x;b.onclick=()=>{ex.has(i)?ex.delete(i):ex.add(i);up()};$('.xt').append(b)});
+function up(){Z.forEach((z,i)=>{z.e.classList.toggle('on',on.has(i));z.b.setAttribute('aria-pressed',on.has(i))});[...$('.xt').children].forEach((b,i)=>b.setAttribute('aria-pressed',ex.has(i)));const L=[...[...ex].map(i=>E[i]),...[...on].sort().map(i=>Z[i][0])];$('#u').innerHTML=L.map(x=>`<li>${x}</li>`).join('')||'<li>اختار بند من الصورة فوق</li>';$('.go').href='https://wa.me/201007989539?text='+encodeURIComponent(`السلام عليكم مكتب الفتح للديكور، عايز معاينة للبنود دي:\n- ${L.join('\n- ')||'هحددها معاكم'}\n- المساحة والمنطقة: ${$('#a').value||'—'}`)}document.addEventListener('input',up);up();setTimeout(()=>{on.add(3);up()},1500);
+</script></body></html>

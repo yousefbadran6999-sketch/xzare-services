@@ -1,84 +1,19 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>معرض الكامل للأثاث — دمياط</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet" />
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
-  <style>
-    :root { --bg:#F4EFE6; --paper:#FFFDF9; --walnut:#2B1D14; --brass:#A87B3B; --muted:#6B5B4E; --line:#E2D7C6; }
-    * { box-sizing:border-box; margin:0; padding:0; }
-    body { background:var(--bg); color:var(--walnut); font-family:'IBM Plex Sans Arabic',sans-serif; line-height:1.82; overflow-x:hidden; }
-    h1,h2,h3 { font-family:'Amiri',serif; font-weight:700; }
-    .num { font-variant-numeric:tabular-nums; direction:ltr; unicode-bidi:embed; }
-    a { color:inherit; text-decoration:none; }
-    .bar { background:var(--walnut); color:#DDD1C2; font-size:12px; text-align:center; padding:8px 16px; }
-    header { background:var(--paper); border-bottom:1px solid var(--line); position:sticky; top:0; z-index:40; }
-    .nav { max-width:1240px; margin:0 auto; padding:16px 24px; display:flex; align-items:center; justify-content:space-between; }
-    .brand { font-family:'Amiri',serif; font-size:26px; font-weight:700; }
-    .brand span { color:var(--brass); }
-    .btn { background:var(--walnut); color:#fff; padding:10px 22px; font-size:14px; font-weight:600; border:none; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; }
-    .btn:hover { background:var(--brass); }
-    .hero { max-width:1240px; margin:0 auto; padding:54px 24px 68px; display:grid; grid-template-columns:1fr 1.1fr; gap:44px; align-items:center; }
-    .eyebrow { color:var(--brass); font-size:13px; font-weight:600; margin-bottom:12px; }
-    .hero h1 { font-size:clamp(36px,4.5vw,56px); line-height:1.32; margin-bottom:18px; }
-    .hero p { color:var(--muted); margin-bottom:26px; }
-    .hero-img { background:var(--paper); border:1px solid var(--line); padding:10px; overflow:hidden; }
-    .hero-img img { width:100%; height:470px; object-fit:cover; display:block; }
-    .wrap { max-width:1240px; margin:0 auto; padding:72px 24px; border-top:1px solid var(--line); }
-    .rooms { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin:24px 0 28px; }
-    .r-btn { border:1px solid var(--line); background:var(--paper); padding:22px; cursor:pointer; text-align:right; font-family:inherit; }
-    .r-btn.active { border-color:var(--walnut); background:#FBF6EE; box-shadow:inset 0 0 0 1px var(--walnut); }
-    .r-btn strong { display:block; font-family:'Amiri',serif; font-size:22px; margin-bottom:4px; }
-    .r-btn span { font-size:13px; color:var(--muted); }
-    .cta { background:var(--paper); border:1px solid var(--line); padding:28px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:18px; }
-    footer { border-top:1px solid var(--line); padding:26px 24px; text-align:center; color:var(--muted); font-size:13px; background:var(--paper); }
-    @media (max-width:920px){ .hero,.rooms{grid-template-columns:1fr;} }
-  </style>
-</head>
-<body>
-  <div class="bar">نموذج مقترح من Xzare — ليس الموقع الرسمي لمعرض الكامل للأثاث (دمياط)</div>
-  <header>
-    <div class="nav">
-      <div class="brand">معرض <span>الكامل</span> للأثاث</div>
-      <a class="btn" href="#catalog">اطلب فيديو وتفاصيل الغرف</a>
-    </div>
-  </header>
-  <section class="hero">
-    <div class="hero-copy">
-      <div class="eyebrow">الشهابية، أمام قسم ثانٍ — دمياط</div>
-      <h1>أثاث دمياطي من خشب الزان الطبيعي — غرف نوم وسفرة وصالونات بتشطيب يدوي فاخر.</h1>
-      <p>معرض الكامل للأثاث في قلب دمياط يقدم أحدث تشكيلات المودرن والكلاسيك مع إمكانية معاينة الغرف بالفيديو على واتساب والشحن والتركيب لجميع المحافظات.</p>
-      <a href="#catalog" class="btn">اختر الغرفة واطلب الصور والفيديو</a>
-    </div>
-    <div class="hero-img"><img id="fImg" src="./hero.jpg" alt="أثاث دمياطي فاخر — معرض الكامل للأثاث دمياط" /></div>
-  </section>
-  <section class="wrap" id="catalog">
-    <h2 style="font-size:36px;">اطلب كتالوج وفيديو المعاينة على واتساب</h2>
-    <div class="rooms">
-      <button class="r-btn active" data-val="غرفة نوم رئيسية (مودرن / كلاسيك)"><strong>غرف النوم</strong><span>زان أحمر طبيعي وتقفيل داخلي متين</span></button>
-      <button class="r-btn" data-val="غرفة سفرة كاملة"><strong>غرف السفرة</strong><span>نيش وبوفيه وترابيزة بـ 6 أو 8 كراسي</span></button>
-      <button class="r-btn" data-val="صالون وأنتريه"><strong>صالونات وأنتريهات</strong><span>تنجيد فاخر وأقمشة مستوردة</span></button>
-      <button class="r-btn" data-val="فرش شقة عروس كاملة"><strong>فرش شقة كاملة</strong><span>تجهيز متكامل بباقة شحن للمحافظات</span></button>
-    </div>
-    <div class="cta">
-      <div><div style="font-size:13px; color:var(--muted);">القسم المختار للمعاينة:</div><strong id="selR" style="font-size:20px;">غرفة نوم رئيسية (مودرن / كلاسيك)</strong></div>
-      <a id="waF" href="#" target="_blank" rel="noopener" class="btn">اطلب صور وفيديوهات القسم على واتساب</a>
-    </div>
-  </section>
-  <footer>معرض الكامل للأثاث — الشهابية أمام قسم ثانٍ، دمياط · واتساب: <span class="num">01000077163</span> · نموذج مقترح من Xzare</footer>
-  <script>
-    function pick(v){
-      document.getElementById('selR').textContent=v;
-      document.getElementById('waF').href=`https://wa.me/201000077163?text=${encodeURIComponent(`مساء الخير معرض الكامل للأثاث بدمياط، أرغب في مشاهدة صور وفيديوهات وتفاصيل: ${v}`)}`;
-    }
-    document.querySelectorAll('.r-btn').forEach(b=>b.addEventListener('click',()=>{ document.querySelectorAll('.r-btn').forEach(x=>x.classList.remove('active')); b.classList.add('active'); pick(b.dataset.val); }));
-    pick('غرفة نوم رئيسية (مودرن / كلاسيك)');
-    window.addEventListener('load',()=>{ if(window.gsap&&window.ScrollTrigger){ gsap.registerPlugin(ScrollTrigger); gsap.from('.hero-copy > *',{y:14,duration:0.65,stagger:0.08}); gsap.to('#fImg',{scale:1.05,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}}); } });
-  </script>
-</body>
-</html>
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><title>معرض الكامل للأثاث — دمياط</title><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wdth,wght@75,300;75,500;75,800&display=swap" rel="stylesheet"><style>*{box-sizing:border-box;margin:0}html{overflow-x:clip;scroll-behavior:smooth}body{overflow-x:clip;-webkit-font-smoothing:antialiased}a{color:inherit;text-decoration:none}button,input,select{font:inherit;color:inherit;border-radius:0}button{background:none;border:0;cursor:pointer}img{display:block;max-width:100%}:focus-visible{outline:2px solid currentColor;outline-offset:4px}:root{--px:clamp(20px,5vw,84px)}
+body{font:300 18px/1.8 "Noto Sans Arabic",sans-serif;font-stretch:75%;background:#e5dccd;color:#33261b}h1,h2{font-weight:800;line-height:1.3}
+.tp{display:flex;justify-content:space-between;align-items:center;padding:18px var(--px)}.tp b{font-weight:800;font-size:23px}.tp a{font-weight:500;border:1.5px solid;padding:8px 24px}
+.rl{direction:ltr;position:relative;height:54px}.rl i{position:absolute;left:50%;top:26px;height:2px;background:#33261b;width:calc(var(--w)*1%);transform:translateX(-50%);transition:width .25s}.rl i:before,.rl i:after{content:"";position:absolute;width:2px;height:22px;top:-10px;background:#33261b}.rl i:before{left:0}.rl i:after{right:0}.rl b{position:absolute;left:50%;top:9px;transform:translateX(-50%);background:#e5dccd;padding:0 20px;font-weight:800;font-size:23px;direction:rtl;white-space:nowrap}
+.ph{position:relative;height:calc(100svh - 290px);min-height:300px;overflow:hidden}.ph img{width:100%;height:100%;object-fit:cover;object-position:50% 72%}.ph i{position:absolute;top:0;bottom:0;width:calc((100% - var(--w)*1%)/2);background:#33261bd1;transition:width .25s}.ph i:first-of-type{left:0;border-right:2px solid #e5dccd}.ph i:last-of-type{right:0;border-left:2px solid #e5dccd}
+.ct{display:grid;grid-template-columns:1.1fr 1.3fr;gap:10px 6vw;padding:22px var(--px) 34px;align-items:center}.ct h1{font-size:clamp(26px,3.1vw,50px)}.ct input{width:100%;height:42px;accent-color:#8a5426}.ct p{min-height:34px;font-weight:500}
+.sc{background:#8a5426;color:#fff5e6}.sc button{display:grid;grid-template-columns:1fr 1fr auto;gap:20px;align-items:center;width:100%;text-align:start;padding:26px var(--px);border-top:1px solid #fff5e640;transition:background .3s}.sc button b{font-weight:800;font-size:clamp(25px,3.2vw,54px);line-height:1.4}.sc button:hover{background:#77461e}.sc [aria-pressed=true]{background:#33261b}.sc button em{font-style:normal;font-weight:500;border-bottom:1px solid}
+.fm{padding:clamp(56px,7vw,110px) var(--px);display:grid;grid-template-columns:1.4fr 1fr auto;gap:24px 40px;align-items:end}.fm h2{font-size:clamp(28px,3.6vw,58px)}.fm input{display:block;width:100%;min-height:54px;border:0;border-bottom:2px solid;background:none}.go{background:#33261b;color:#fff5e6;padding:15px 40px;font-weight:500;transition:background .2s}.go:hover{background:#8a5426}
+footer{padding:26px var(--px);display:flex;flex-wrap:wrap;gap:4px 40px;justify-content:space-between;font-size:15px;border-top:1px solid #33261b44}
+@media(max-width:800px){.ph{height:auto;min-height:0;aspect-ratio:16/10}.ct,.fm{grid-template-columns:1fr}.sc button{grid-template-columns:1fr auto}.sc button span{grid-column:1/-1;grid-row:2}}
+</style></head><body><header class="tp"><b>معرض الكامل للأثاث</b><a href="#fm">اطلب فيديو</a></header><main><section><div class="rl" aria-hidden="true"><i></i><b id="mt"></b></div><div class="ph"><img src="room.webp" alt="أوضة نوم خشب زان كاملة، صورة توضيحية"><i></i><i></i></div><div class="ct"><h1>الطقم هيدخل أوضتك؟</h1><div><input id="r" type="range" min="280" max="560" step="10" value="560" aria-label="عرض حيطة السرير بالسنتيمتر"><p id="tx" aria-live="polite"></p></div></div></section>
+<section class="sc" id="sc"></section><section class="fm" id="fm"><h2>نصور لك من المعرض ونبعت على واتساب</h2><label>محافظتك<input id="g" placeholder="الشحن والتركيب لكل المحافظات"></label><a class="go" target="_blank" rel="noopener">اطلب الصور والفيديو</a></section></main>
+<footer><span>الشهابية، أمام قسم ثانٍ، دمياط</span><bdi dir="ltr">01000077163</bdi><span>نموذج مقترح من XZARE، وليس الموقع الرسمي. المقاسات والصورة للتوضيح</span></footer>
+<script>
+const $=s=>document.querySelector(s),R=[['غرف نوم','زان أحمر طبيعي وتقفيل داخلي متين'],['غرف سفرة','نيش وبوفيه وترابيزة بـ 6 أو 8 كراسي'],['صالونات وأنتريهات','تنجيد فاخر وأقمشة مستوردة'],['فرش شقة كاملة','تجهيز متكامل بباقة واحدة']];let s=0,tu=0;
+R.forEach((x,i)=>{const b=document.createElement('button');b.type='button';b.innerHTML=`<b>${x[0]}</b><span>${x[1]}</span><em></em>`;b.onclick=()=>{s=i;up()};$('#sc').append(b)});
+function up(){const w=+$('#r').value;document.body.style.setProperty('--w',w/5.6);$('#mt').textContent=(w/100).toFixed(1)+' متر';$('#tx').textContent=w>=510?'السرير والكومودينو والدولابين على حيطة واحدة.':w>=400?'دولاب واحد جنب السرير، والتاني على حيطة تانية.':w>=300?'السرير واتنين كومودينو، والدولاب قصاده.':'سرير 160 وكومودينو واحد هيبقوا أريح.';[...$('#sc').children].forEach((b,i)=>{b.setAttribute('aria-pressed',i===s);b.lastChild.textContent=i===s?'اخترتها':'اختار'});$('.go').href='https://wa.me/201000077163?text='+encodeURIComponent(`السلام عليكم معرض الكامل، عايز صور وفيديو:\n- القسم: ${R[s][0]}${s===0?`\n- عرض الحيطة: ${(w/100).toFixed(1)} متر`:''}\n- المحافظة: ${$('#g').value||'—'}`)}document.addEventListener('input',e=>{if(e.isTrusted)tu=1;up()});up();
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches){let t0=0;requestAnimationFrame(function f(t){t0=t0||t;const k=(t-t0-900)/2600;if(tu||k>1)return;if(k>0){$('#r').value=560-Math.sin(k*Math.PI)*210;up()}requestAnimationFrame(f)})}
+</script></body></html>
