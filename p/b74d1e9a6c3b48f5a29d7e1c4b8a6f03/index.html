@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Eng Plast | أنج بلاست للصناعات البلاستيكية — العبور</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <style>
+    :root {
+      --bg: #F9FAF8;
+      --card: #FFFFFF;
+      --emerald: #114B3E;
+      --emerald-dark: #0B352C;
+      --ink: #18201E;
+      --muted: #56635F;
+      --line: #DFE5E2;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'IBM Plex Sans Arabic', 'Inter', sans-serif;
+      line-height: 1.8;
+      overflow-x: hidden;
+    }
+    body.ltr { direction: ltr; font-family: 'Inter', 'IBM Plex Sans Arabic', sans-serif; }
+    .num { font-variant-numeric: tabular-nums; direction: ltr; unicode-bidi: embed; }
+    a { color: inherit; text-decoration: none; }
+
+    .demo-banner {
+      background: var(--ink);
+      color: #D2DBD8;
+      text-align: center;
+      font-size: 12px;
+      padding: 7px 16px;
+    }
+
+    header {
+      background: var(--card);
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+    .nav {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 15px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand { font-weight: 700; font-size: 19px; display: flex; align-items: center; gap: 10px; }
+    .brand-dot { width: 10px; height: 10px; background: var(--emerald); display: inline-block; }
+    .nav-actions { display: flex; align-items: center; gap: 12px; }
+    .lang-btn {
+      background: transparent;
+      border: 1px solid var(--line);
+      color: var(--ink);
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn {
+      background: var(--emerald);
+      color: #fff;
+      padding: 10px 20px;
+      font-size: 14px;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s ease;
+    }
+    .btn:hover { background: var(--emerald-dark); }
+
+    /* Hero */
+    .hero {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 56px 24px 72px;
+    }
+    .hero-top {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 36px;
+      align-items: end;
+      margin-bottom: 36px;
+    }
+    .hero-tag { color: var(--emerald); font-size: 13px; font-weight: 600; margin-bottom: 12px; }
+    .hero h1 { font-size: clamp(30px, 4vw, 48px); line-height: 1.36; font-weight: 700; }
+    .hero-desc { color: var(--muted); font-size: 15px; }
+    .hero-media {
+      border: 1px solid var(--line);
+      background: var(--card);
+      padding: 10px;
+      overflow: hidden;
+    }
+    .hero-media img {
+      width: 100%;
+      height: 460px;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Capabilities Table */
+    .wrap { max-width: 1240px; margin: 0 auto; padding: 72px 24px; }
+    .sec-head { margin-bottom: 32px; }
+    .sec-head h2 { font-size: clamp(24px, 3vw, 34px); line-height: 1.4; margin-bottom: 8px; }
+    .sec-head p { color: var(--muted); max-width: 560px; font-size: 15px; }
+
+    .cap-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--card);
+      border: 1px solid var(--line);
+      font-size: 14px;
+    }
+    .cap-table th, .cap-table td {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--line);
+      text-align: start;
+    }
+    .cap-table th { background: #F1F5F3; color: var(--emerald); font-weight: 600; }
+
+    /* RFQ Builder */
+    .rfq-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 32px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      padding: 36px;
+    }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .field label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; color: var(--ink); }
+    .field select, .field input {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      font-family: inherit;
+      font-size: 14px;
+      color: var(--ink);
+    }
+    .full { grid-column: 1 / -1; }
+    .rfq-card {
+      background: var(--emerald);
+      color: #ECF3F0;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+    .rfq-card h3 { font-size: 19px; color: #fff; }
+    .r-line { display: flex; justify-content: space-between; padding: 9px 0; border-bottom: 1px solid rgba(255,255,255,0.16); font-size: 14px; }
+    .r-line strong { color: #fff; }
+    .btn-white { background: #fff; color: var(--emerald); font-weight: 700; width: 100%; }
+    .btn-white:hover { background: #EAF1EE; }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 26px 24px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+      background: var(--card);
+    }
+
+    @media (max-width: 900px) {
+      .hero-top, .rfq-grid { grid-template-columns: 1fr; }
+      .form-grid { grid-template-columns: 1fr; }
+      .hero-media img { height: 300px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="demo-banner" data-ar="نموذج مقترح من Xzare — ليس الموقع الرسمي لشركة أنج بلاست (المنطقة الصناعية الأولى، العبور)" data-en="Proposed preview by Xzare — Not the official website of Eng Plast (1st Industrial Zone, Obour City)">نموذج مقترح من Xzare — ليس الموقع الرسمي لشركة أنج بلاست (المنطقة الصناعية الأولى، العبور)</div>
+
+  <header>
+    <div class="nav">
+      <div class="brand"><span class="brand-dot"></span><span data-ar="أنج بلاست — Eng Plast" data-en="Eng Plast — Precision Packaging">أنج بلاست — Eng Plast</span></div>
+      <div class="nav-actions">
+        <button id="langToggle" class="lang-btn">EN</button>
+        <a href="#rfq" class="btn" data-ar="طلب عرض سعر B2B" data-en="Request B2B RFQ">طلب عرض سعر B2B</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-top">
+      <div>
+        <div class="hero-tag" data-ar="المنطقة الصناعية الأولى — مدينة العبور" data-en="1st Industrial Zone — Obour City, Egypt">المنطقة الصناعية الأولى — مدينة العبور</div>
+        <h1 data-ar="تصنيع عبوات بلاستيك بالحقن والنفخ بخامات معتمدة للقطاعات الغذائية والطبية والصناعية." data-en="Precision Injection & Blow-Molded Polymer Packaging for Food, Pharma & Industry.">تصنيع عبوات بلاستيك بالحقن والنفخ بخامات معتمدة للقطاعات الغذائية والطبية والصناعية.</h1>
+      </div>
+      <div>
+        <p class="hero-desc" data-ar="خطوط إنتاج متكاملة في العبور لتوريد العبوات القياسية والتصنيع لحساب الغير (OEM) بأوزان دقيقة والتزام كامل بمواعيد التوريد للمصانع والشركات." data-en="Dedicated production lines in Obour City supplying standard containers and OEM custom molds with strict dimensional tolerances and reliable B2B schedules.">خطوط إنتاج متكاملة في العبور لتوريد العبوات القياسية والتصنيع لحساب الغير (OEM) بأوزان دقيقة والتزام كامل بمواعيد التوريد للمصانع والشركات.</p>
+        <div style="margin-top:18px;">
+          <a href="#rfq" class="btn" data-ar="جهّز مواصفات طلب التشغيل" data-en="Build Production RFQ">جهّز مواصفات طلب التشغيل</a>
+        </div>
+      </div>
+    </div>
+    <div class="hero-media">
+      <img id="plastImg" src="./cleanroom_hero.jpg" alt="عبوات بلاستيك غذائية وطبية عالية الدقة — أنج بلاست العبور" />
+    </div>
+  </section>
+
+  <section class="wrap" style="padding-top:20px;">
+    <div class="sec-head">
+      <h2 data-ar="القدرات الإنتاجية والخامات" data-en="Production Capabilities & Polymers">القدرات الإنتاجية والخامات</h2>
+      <p data-ar="تغطية متكاملة لاحتياجات التعبئة والتغليف البلاستيكي الصلب داخل مصر وللتصدير." data-en="End-to-end rigid plastic packaging capabilities for domestic manufacturers and exporters.">تغطية متكاملة لاحتياجات التعبئة والتغليف البلاستيكي الصلب داخل مصر وللتصدير.</p>
+    </div>
+    <table class="cap-table">
+      <thead>
+        <tr>
+          <th data-ar="خط الإنتاج" data-en="Process">خط الإنتاج</th>
+          <th data-ar="الخامات المعتمدة" data-en="Polymers">الخامات المعتمدة</th>
+          <th data-ar="نطاق السعات" data-en="Capacity Range">نطاق السعات</th>
+          <th data-ar="التطبيقات الرئيسية" data-en="Applications">التطبيقات الرئيسية</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td data-ar="الحقن الدقيق (Injection Molding)" data-en="Precision Injection Molding">الحقن الدقيق (Injection Molding)</td>
+          <td class="num">PP / HDPE / PS</td>
+          <td class="num">50 ml – 5 L</td>
+          <td data-ar="عبوات غذائية، برطمانات، أغطية محكمة الغلق" data-en="Food tubs, jars, tamper-evident closures">عبوات غذائية، برطمانات، أغطية محكمة الغلق</td>
+        </tr>
+        <tr>
+          <td data-ar="النفخ الصناعي (Blow Molding)" data-en="Industrial Blow Molding">النفخ الصناعي (Blow Molding)</td>
+          <td class="num">HDPE / PET</td>
+          <td class="num">100 ml – 20 L</td>
+          <td data-ar="زجاجات دوائية، مستحضرات تجميل، جراكن كيماويات" data-en="Pharma bottles, cosmetics, chemical jerrycans">زجاجات دوائية، مستحضرات تجميل، جراكن كيماويات</td>
+        </tr>
+        <tr>
+          <td data-ar="التصنيع لحساب الغير (OEM)" data-en="Custom OEM Molding">التصنيع لحساب الغير (OEM)</td>
+          <td data-ar="حسب مواصفة العميل" data-en="Per client spec">حسب مواصفة العميل</td>
+          <td data-ar="إسطمبات خاصة أو متاحة" data-en="Custom or stock molds">إسطمبات خاصة أو متاحة</td>
+          <td data-ar="توريدات دورية لمصانع الأغذية والأدوية والمنظفات" data-en="Recurring contracts for FMCG & pharma">توريدات دورية لمصانع الأغذية والأدوية والمنظفات</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="wrap" id="rfq" style="padding-top:16px;">
+    <div class="sec-head">
+      <h2 data-ar="منشئ طلب عرض السعر الفني (RFQ)" data-en="Technical RFQ Builder">منشئ طلب عرض السعر الفني (RFQ)</h2>
+      <p data-ar="حدد مواصفات العبوة والكمية المطلوبة لإرسال طلب واضح مباشرة لإدارة المبيعات في مصنع العبور." data-en="Select your resin, process, and batch volume to send a structured RFQ directly to our Obour plant.">حدد مواصفات العبوة والكمية المطلوبة لإرسال طلب واضح مباشرة لإدارة المبيعات في مصنع العبور.</p>
+    </div>
+
+    <div class="rfq-grid">
+      <div class="form-grid">
+        <div class="field">
+          <label for="procSel" data-ar="تقنية التصنيع" data-en="Process">تقنية التصنيع</label>
+          <select id="procSel">
+            <option value="حقن بلاستيك (Injection)">حقن بلاستيك (Injection)</option>
+            <option value="نفخ عبوات (Blow Molding)">نفخ عبوات (Blow Molding)</option>
+            <option value="تشغيل إسطمبة خاصة (OEM)">تشغيل إسطمبة خاصة (OEM)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="resinSel" data-ar="نوع الخامة" data-en="Polymer Grade">نوع الخامة</label>
+          <select id="resinSel">
+            <option value="HDPE Food Grade">HDPE Food Grade</option>
+            <option value="PP Food / Medical Grade">PP Food / Medical Grade</option>
+            <option value="PET Clear">PET Clear</option>
+            <option value="خامة صناعية عالية التحمل">خامة صناعية عالية التحمل</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="capInput" data-ar="السعة المطلوبة" data-en="Target Capacity">السعة المطلوبة</label>
+          <input type="text" id="capInput" value="500 مل / 1 لتر" />
+        </div>
+        <div class="field">
+          <label for="qtySel" data-ar="الكمية المبدئية (MOQ)" data-en="Initial Batch Volume">الكمية المبدئية (MOQ)</label>
+          <select id="qtySel">
+            <option value="5,000 – 10,000 عبوة">5,000 – 10,000 عبوة</option>
+            <option value="10,000 – 50,000 عبوة">10,000 – 50,000 عبوة</option>
+            <option value="أكثر من 50,000 عبوة (توريد شهري)">أكثر من 50,000 عبوة (توريد شهري)</option>
+          </select>
+        </div>
+        <div class="field full">
+          <label for="compInput" data-ar="اسم الشركة / المصنع (اختياري)" data-en="Company Name (Optional)">اسم الشركة / المصنع (اختياري)</label>
+          <input type="text" id="compInput" placeholder="مثال: شركة النيل للصناعات الغذائية" />
+        </div>
+      </div>
+
+      <div class="rfq-card">
+        <div>
+          <h3 data-ar="ملخص طلب التوريد" data-en="RFQ Specification Summary">ملخص طلب التوريد</h3>
+          <div class="r-line"><span data-ar="التقنية" data-en="Process">التقنية</span><strong id="oProc">—</strong></div>
+          <div class="r-line"><span data-ar="الخامة" data-en="Resin">الخامة</span><strong id="oResin" class="num">—</strong></div>
+          <div class="r-line"><span data-ar="السعة" data-en="Capacity">السعة</span><strong id="oCap">—</strong></div>
+          <div class="r-line"><span data-ar="الكمية" data-en="Volume">الكمية</span><strong id="oQty">—</strong></div>
+        </div>
+        <a id="waRfq" href="#" target="_blank" rel="noopener" class="btn btn-white" data-ar="إرسال طلب التسعير عبر واتساب" data-en="Send RFQ via WhatsApp">إرسال طلب التسعير عبر واتساب</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span data-ar="شركة أنج بلاست — المنطقة الصناعية الأولى، مدينة العبور · واتساب: 01222143001 · نموذج مقترح من Xzare" data-en="Eng Plast — 1st Industrial Zone, Obour City · WhatsApp: 01222143001 · Proposed preview by Xzare">شركة أنج بلاست — المنطقة الصناعية الأولى، مدينة العبور · واتساب: 01222143001 · نموذج مقترح من Xzare</span>
+  </footer>
+
+  <script>
+    let lang = 'ar';
+    const langBtn = document.getElementById('langToggle');
+    langBtn.addEventListener('click', () => {
+      lang = lang === 'ar' ? 'en' : 'ar';
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+      document.body.classList.toggle('ltr', lang === 'en');
+      langBtn.textContent = lang === 'ar' ? 'EN' : 'عربي';
+      document.querySelectorAll('[data-ar]').forEach(el => {
+        el.textContent = el.dataset[lang];
+      });
+    });
+
+    function syncRfq() {
+      const proc = document.getElementById('procSel').value;
+      const resin = document.getElementById('resinSel').value;
+      const cap = document.getElementById('capInput').value || 'غير محدد';
+      const qty = document.getElementById('qtySel').value;
+      const comp = document.getElementById('compInput').value.trim();
+
+      document.getElementById('oProc').textContent = proc;
+      document.getElementById('oResin').textContent = resin;
+      document.getElementById('oCap').textContent = cap;
+      document.getElementById('oQty').textContent = qty;
+
+      const msg = `مساء الخير شركة أنج بلاست، طلب عرض سعر فني (RFQ):\n${comp ? '- الشركة: ' + comp + '\n' : ''}- تقنية التصنيع: ${proc}\n- الخامة: ${resin}\n- السعة: ${cap}\n- الكمية المطلوبة: ${qty}`;
+      document.getElementById('waRfq').href = `https://wa.me/201222143001?text=${encodeURIComponent(msg)}`;
+    }
+    ['procSel','resinSel','capInput','qtySel','compInput'].forEach(id => {
+      document.getElementById(id).addEventListener('input', syncRfq);
+      document.getElementById(id).addEventListener('change', syncRfq);
+    });
+    syncRfq();
+
+    window.addEventListener('load', () => {
+      if (window.gsap && window.ScrollTrigger) {
+        gsap.registerPlugin(ScrollTrigger);
+        gsap.from('.hero-top > *', { y: 20, opacity: 0, duration: 0.75, stagger: 0.12, ease: 'power2.out' });
+        gsap.to('#plastImg', {
+          scale: 1.05, ease: 'none',
+          scrollTrigger: { trigger: '.hero-media', start: 'top bottom', end: 'bottom top', scrub: true }
+        });
+        gsap.utils.toArray('.cap-table, .rfq-grid').forEach(el => {
+          gsap.from(el, { y: 24, opacity: 0, duration: 0.65, ease: 'power2.out', scrollTrigger: { trigger: el, start: 'top 84%', once: true } });
+        });
+      }
+    });
+  </script>
+</body>
+</html>

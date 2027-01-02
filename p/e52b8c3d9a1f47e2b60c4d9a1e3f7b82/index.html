@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>المتحدة للألوميتال والواجهات الزجاجية — العاشر من رمضان والعبور</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <style>
+    :root {
+      --bg: #F6F7F8;
+      --paper: #FFFFFF;
+      --slate: #242B33;
+      --muted: #5C6672;
+      --bronze: #9A6B42;
+      --bronze-dark: #7E5532;
+      --line: #DDE2E7;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--slate);
+      font-family: 'IBM Plex Sans Arabic', sans-serif;
+      line-height: 1.8;
+      overflow-x: hidden;
+    }
+    h1, h2, h3 { font-family: 'Cairo', sans-serif; }
+    .num { font-variant-numeric: tabular-nums; direction: ltr; unicode-bidi: embed; }
+    a { color: inherit; text-decoration: none; }
+
+    .top-note {
+      background: var(--slate);
+      color: #D7DCE2;
+      font-size: 12px;
+      text-align: center;
+      padding: 8px 16px;
+    }
+    header {
+      background: var(--paper);
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+    .nav {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .logo {
+      font-family: 'Cairo', sans-serif;
+      font-weight: 800;
+      font-size: 20px;
+      color: var(--slate);
+    }
+    .logo span { color: var(--bronze); }
+    .nav-links { display: flex; gap: 26px; font-size: 14px; color: var(--muted); }
+    .nav-links a:hover { color: var(--slate); }
+    .btn {
+      background: var(--slate);
+      color: #fff;
+      padding: 10px 22px;
+      font-size: 14px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+    .btn:hover { background: var(--bronze); }
+    .btn-bronze { background: var(--bronze); color: #fff; }
+    .btn-bronze:hover { background: var(--bronze-dark); }
+
+    /* Architectural Split Hero */
+    .hero {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 56px 24px 64px;
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 44px;
+      align-items: center;
+    }
+    .eyebrow {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--bronze);
+      margin-bottom: 14px;
+    }
+    .hero h1 {
+      font-size: clamp(32px, 4vw, 50px);
+      line-height: 1.35;
+      font-weight: 800;
+      margin-bottom: 18px;
+    }
+    .hero p {
+      color: var(--muted);
+      font-size: 16px;
+      margin-bottom: 28px;
+      max-width: 500px;
+    }
+    .hero-cta { display: flex; gap: 12px; flex-wrap: wrap; }
+    .hero-frame {
+      position: relative;
+      background: var(--paper);
+      padding: 12px;
+      border: 1px solid var(--line);
+      overflow: hidden;
+    }
+    .hero-frame img {
+      width: 100%;
+      height: 490px;
+      object-fit: cover;
+      display: block;
+    }
+    .frame-caption {
+      display: flex;
+      justify-content: space-between;
+      padding-top: 10px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Engineering Specs Strip */
+    .metrics {
+      background: var(--paper);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+    .metrics-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 32px 24px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+    .metric-item { border-right: 1px solid var(--line); padding-right: 20px; }
+    .metric-item:first-child { border-right: none; padding-right: 0; }
+    .metric-item strong {
+      display: block;
+      font-family: 'Cairo', sans-serif;
+      font-size: 22px;
+      color: var(--slate);
+      line-height: 1.4;
+    }
+    .metric-item span { font-size: 13px; color: var(--muted); }
+
+    /* Profiles Comparison */
+    .wrap { max-width: 1240px; margin: 0 auto; padding: 80px 24px; }
+    .sec-title { margin-bottom: 36px; }
+    .sec-title h2 { font-size: clamp(26px, 3vw, 36px); line-height: 1.38; margin-bottom: 8px; }
+    .sec-title p { color: var(--muted); max-width: 560px; }
+
+    .profiles-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .profile-card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+    .profile-card h3 { font-size: 21px; line-height: 1.4; }
+    .profile-card .use { font-size: 13px; color: var(--bronze); font-weight: 600; }
+    .spec-list { list-style: none; border-top: 1px solid var(--line); padding-top: 14px; font-size: 14px; color: var(--muted); }
+    .spec-list li { padding: 6px 0; border-bottom: 1px dashed var(--line); display: flex; justify-content: space-between; }
+    .spec-list li strong { color: var(--slate); font-weight: 600; }
+
+    /* Measurement & Quote Builder */
+    .builder {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      padding: 40px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 40px;
+    }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .field label { display: block; font-size: 13px; font-weight: 600; color: var(--slate); margin-bottom: 6px; }
+    .field select, .field input {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      font-family: inherit;
+      font-size: 14px;
+      color: var(--slate);
+    }
+    .full { grid-column: 1 / -1; }
+    .preview-card {
+      background: var(--slate);
+      color: #F2F4F7;
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .preview-card h3 { font-size: 20px; color: #fff; }
+    .p-row { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.12); font-size: 14px; color: #C5CCD5; }
+    .p-row strong { color: #fff; }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 28px 24px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+      background: var(--paper);
+    }
+
+    @media (max-width: 940px) {
+      .hero, .profiles-grid, .builder, .metrics-inner { grid-template-columns: 1fr; }
+      .metric-item { border-right: none; border-top: 1px solid var(--line); padding-right: 0; padding-top: 16px; }
+      .metric-item:first-child { border-top: none; padding-top: 0; }
+      .form-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="top-note">نموذج مقترح من Xzare لتطوير المواقع — ليس الموقع الرسمي لشركة المتحدة للألوميتال</div>
+
+  <header>
+    <div class="nav">
+      <div class="logo">المتحدة <span>للألوميتال</span></div>
+      <nav class="nav-links">
+        <a href="#profiles">القطاعات المعتمدة</a>
+        <a href="#measure">طلب رفع مقاسات</a>
+        <a href="#contact">المصنع والتغطية</a>
+      </nav>
+      <a class="btn" href="https://wa.me/201110456732?text=%D9%85%D8%B3%D8%A7%D8%A1%20%D8%A7%D9%84%D8%AE%D9%8A%D8%B1%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%B7%D9%84%D8%A8%20%D9%85%D8%B9%D8%A7%D9%8A%D9%86%D8%A9%20%D9%88%D8%B1%D9%81%D8%B9%20%D9%85%D9%82%D8%A7%D8%B3%D8%A7%D8%AA%20%D9%85%D9%86%20%D8%A7%D9%84%D9%85%D8%AA%D8%AD%D8%AF%D8%A9%20%D9%84%D9%84%D8%A3%D9%84%D9%88%D9%85%D9%8A%D8%AA%D8%A7%D9%84" target="_blank" rel="noopener">اطلب معاينة فنية</a>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-copy">
+      <div class="eyebrow">العاشر من رمضان · العبور · القاهرة الجديدة</div>
+      <h1>قطاعات ألوميتال وواجهات زجاجية بعزل حقيقي للصوت والحرارة.</h1>
+      <p>تصنيع وتركيب شبابيك وبلكونات PS وجامبو وتانجو وواجهات Curtain Wall بزجاج دبل معالج وإكسسوار أوروبي معتمد للفلل والشقق والمشروعات.</p>
+      <div class="hero-cta">
+        <a href="#measure" class="btn btn-bronze">جهّز طلب رفع المقاسات</a>
+        <a href="#profiles" class="btn">قارن بين القطاعات</a>
+      </div>
+    </div>
+    <div class="hero-frame">
+      <img id="facadeImg" src="./facade_hero.jpg" alt="واجهات وأبواب ألوميتال زجاجية عازلة للفلل — المتحدة للألوميتال" />
+      <div class="frame-caption">
+        <span>نظام سحاب عازل للحرارة — زجاج مزدوج Double Glazing</span>
+        <span class="num">EPDM · Thermal Break</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="metrics">
+    <div class="metrics-inner">
+      <div class="metric-item"><strong>زجاج دبل معالج</strong><span>عزل حراري وصوتي محقون بغاز الأرجون</span></div>
+      <div class="metric-item"><strong>إكسسوار أوروبي</strong><span>مفصلات وأقفال مقاومة للصدأ والاستخدام الشاق</span></div>
+      <div class="metric-item"><strong>دهان إلكتروستاتيك</strong><span>ثبات ألوان ضد الشمس والرطوبة لسنوات</span></div>
+      <div class="metric-item"><strong>معاينة ورفع مقاسات</strong><span>فريق فني مختص قبل التصنيع والتركيب</span></div>
+    </div>
+  </section>
+
+  <section class="wrap" id="profiles">
+    <div class="sec-title">
+      <h2>مقارنة القطاعات الأكثر طلباً</h2>
+      <p>اختر القطاع المناسب لطبيعة الفتحات لديك (شقة، فيلا، أو واجهة إدارية) بمواصفات واضحة.</p>
+    </div>
+    <div class="profiles-grid">
+      <article class="profile-card">
+        <div>
+          <div class="use">للشقق والغرف السكنية</div>
+          <h3>قطاع PS الكبير والصغير</h3>
+          <p style="font-size:14px; color:var(--muted); margin-top:8px;">الأكثر عملية للغرف والمطابخ مع عزل ممتاز للأتربة ومياه الأمطار.</p>
+        </div>
+        <ul class="spec-list">
+          <li><span>نوع الفتح</span><strong>جرار أو مفصلي</strong></li>
+          <li><span>الزجاج المتاح</span><strong>مفرد أو دبل 18 مم</strong></li>
+          <li><span>كاوتش العزل</span><strong>EPDM أصلي</strong></li>
+        </ul>
+      </article>
+
+      <article class="profile-card">
+        <div>
+          <div class="use">للفلل والبلكونات الواسعة</div>
+          <h3>قطاع جامبو وتانجو (Jumbo / Tango)</h3>
+          <p style="font-size:14px; color:var(--muted); margin-top:8px;">يتحمل المقاسات الكبيرة ووزن الزجاج المزدوج الثقيل بحركة انسيابية صامتة.</p>
+        </div>
+        <ul class="spec-list">
+          <li><span>عزل الصوت</span><strong>مرتفع جداً</strong></li>
+          <li><span>سُمك الزجاج</span><strong>حتى 24 مم دبل</strong></li>
+          <li><span>الألوان</span><strong>رمادي، أسود، خشابي، برونز</strong></li>
+        </ul>
+      </article>
+
+      <article class="profile-card">
+        <div>
+          <div class="use">للمباني الإدارية والتجارية</div>
+          <h3>واجهات Curtain Wall و Thermal Break</h3>
+          <p style="font-size:14px; color:var(--muted); margin-top:8px;">واجهات زجاجية معمارية فائقة العزل الحراري للمولات والمقرات الإدارية والفلل المودرن.</p>
+        </div>
+        <ul class="spec-list">
+          <li><span>العزل الحراري</span><strong>عازل حراري مدمج</strong></li>
+          <li><span>نوع الزجاج</span><strong>سيكوريت عاكس / Low-E</strong></li>
+          <li><span>الإشراف</span><strong>رسومات تنفيذية وتركيب هندسي</strong></li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section class="wrap" id="measure" style="padding-top:16px;">
+    <div class="sec-title">
+      <h2>أداة تجهيز طلب رفع المقاسات والمقايسة</h2>
+      <p>حدد نوع الأعمال المطلوبة والمدينة والقطاع المفضل، وسيتم تجهيز رسالة منظمة مباشرة للمهندس المختص على واتساب.</p>
+    </div>
+    <div class="builder">
+      <div class="form-grid">
+        <div class="field">
+          <label for="workType">نوع الأعمال المطلوبة</label>
+          <select id="workType">
+            <option value="شبابيك وبلكونات شقة كاملة">شبابيك وبلكونات شقة كاملة</option>
+            <option value="تقفيل فيلا بالكامل">تقفيل فيلا بالكامل</option>
+            <option value="واجهة زجاجية Curtain Wall">واجهة زجاجية Curtain Wall</option>
+            <option value="مطبخ ألوميتال / كلادينج">مطبخ ألوميتال / كلادينج</option>
+            <option value="شيش حصيرة كهرباء / يدوي">شيش حصيرة كهرباء / يدوي</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="sectorType">القطاع المفضل</label>
+          <select id="sectorType">
+            <option value="قطاع PS (جرار / مفصلي)">قطاع PS (جرار / مفصلي)</option>
+            <option value="قطاع جامبو (Jumbo)">قطاع جامبو (Jumbo)</option>
+            <option value="قطاع تانجو (Tango)">قطاع تانجو (Tango)</option>
+            <option value="Thermal Break / Curtain Wall">Thermal Break / Curtain Wall</option>
+            <option value="أحتاج ترشيح المهندس عند المعاينة">أحتاج ترشيح المهندس عند المعاينة</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="glassType">نوع الزجاج</label>
+          <select id="glassType">
+            <option value="دبل عازل للصوت والحرارة">دبل عازل للصوت والحرارة</option>
+            <option value="زجاج عاكس / فاميه">زجاج عاكس / فاميه</option>
+            <option value="زجاج سيكوريت شفاف">زجاج سيكوريت شفاف</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="openings">عدد الفتحات التقريبي</label>
+          <input type="number" id="openings" min="1" max="100" value="6" />
+        </div>
+        <div class="field full">
+          <label for="cityInput">المنطقة / المدينة</label>
+          <input type="text" id="cityInput" value="العاشر من رمضان / العبور" />
+        </div>
+      </div>
+
+      <div class="preview-card">
+        <div>
+          <h3>بطاقة طلب المعاينة</h3>
+          <div class="p-row"><span>نوع الأعمال</span><strong id="pWork">—</strong></div>
+          <div class="p-row"><span>القطاع</span><strong id="pSector">—</strong></div>
+          <div class="p-row"><span>الزجاج</span><strong id="pGlass">—</strong></div>
+          <div class="p-row"><span>عدد الفتحات</span><strong id="pOpen" class="num">—</strong></div>
+          <div class="p-row"><span>المنطقة</span><strong id="pCity">—</strong></div>
+        </div>
+        <a id="waQuote" href="#" target="_blank" rel="noopener" class="btn btn-bronze" style="width:100%;">إرسال طلب المعاينة على واتساب</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap" id="contact" style="padding-top:24px;">
+    <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:20px; border-top:1px solid var(--line); padding-top:32px;">
+      <div>
+        <h3 style="font-size:20px; margin-bottom:6px;">المتحدة للألوميتال</h3>
+        <p style="color:var(--muted); font-size:14px;">خدمة التصنيع والتركيب للعاشر من رمضان، العبور، الشروق، والتجمع.</p>
+      </div>
+      <div>
+        <p style="font-size:14px; color:var(--muted);">رقم واتساب والاتصال المباشر: <strong class="num" style="color:var(--slate);">01110456732</strong></p>
+      </div>
+    </div>
+  </section>
+
+  <footer>المتحدة للألوميتال — العاشر من رمضان والعبور · نموذج مقترح من Xzare Software Solutions</footer>
+
+  <script>
+    function syncForm() {
+      const work = document.getElementById('workType').value;
+      const sector = document.getElementById('sectorType').value;
+      const glass = document.getElementById('glassType').value;
+      const open = document.getElementById('openings').value || '1';
+      const city = document.getElementById('cityInput').value || 'العاشر من رمضان';
+
+      document.getElementById('pWork').textContent = work;
+      document.getElementById('pSector').textContent = sector;
+      document.getElementById('pGlass').textContent = glass;
+      document.getElementById('pOpen').textContent = open + ' فتحات';
+      document.getElementById('pCity').textContent = city;
+
+      const text = `مساء الخير المتحدة للألوميتال، أرغب في طلب معاينة ورفع مقاسات:\n- الأعمال: ${work}\n- القطاع: ${sector}\n- الزجاج: ${glass}\n- عدد الفتحات التقريبي: ${open}\n- المنطقة: ${city}`;
+      document.getElementById('waQuote').href = `https://wa.me/201110456732?text=${encodeURIComponent(text)}`;
+    }
+    ['workType','sectorType','glassType','openings','cityInput'].forEach(id => {
+      document.getElementById(id).addEventListener('input', syncForm);
+      document.getElementById(id).addEventListener('change', syncForm);
+    });
+    syncForm();
+
+    window.addEventListener('load', () => {
+      if (window.gsap && window.ScrollTrigger) {
+        gsap.registerPlugin(ScrollTrigger);
+        gsap.from('.hero-copy > *', { y: 20, opacity: 0, duration: 0.75, stagger: 0.1, ease: 'power2.out' });
+        gsap.to('#facadeImg', {
+          scale: 1.06, ease: 'none',
+          scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true }
+        });
+        gsap.utils.toArray('.profile-card, .builder').forEach(el => {
+          gsap.from(el, { y: 24, opacity: 0, duration: 0.65, ease: 'power2.out', scrollTrigger: { trigger: el, start: 'top 84%', once: true } });
+        });
+      }
+    });
+  </script>
+</body>
+</html>
