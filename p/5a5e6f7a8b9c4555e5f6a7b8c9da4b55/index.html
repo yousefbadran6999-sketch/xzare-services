@@ -1,54 +1,15 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>جاليري حمادة ذكي للموبيليا — الإسماعيلية</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet" />
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
-  <style>
-    :root { --bg:#FFFFFF; --soft:#F5F6F8; --ink:#19202B; --slate:#475569; --accent:#2563EB; --line:#E2E8F0; }
-    * { box-sizing:border-box; margin:0; padding:0; }
-    body { background:var(--bg); color:var(--ink); font-family:'IBM Plex Sans Arabic',sans-serif; line-height:1.8; overflow-x:hidden; }
-    h1,h2,h3 { font-family:'Alexandria',sans-serif; }
-    .num { font-variant-numeric:tabular-nums; direction:ltr; unicode-bidi:embed; }
-    a { color:inherit; text-decoration:none; }
-    .bar { background:var(--soft); color:var(--slate); font-size:12px; text-align:center; padding:8px 16px; border-bottom:1px solid var(--line); }
-    header { background:#fff; border-bottom:1px solid var(--line); position:sticky; top:0; z-index:40; }
-    .nav { max-width:1200px; margin:0 auto; padding:16px 24px; display:flex; align-items:center; justify-content:space-between; }
-    .brand { font-family:'Alexandria',sans-serif; font-weight:800; font-size:20px; }
-    .brand span { color:var(--accent); }
-    .btn { background:var(--accent); color:#fff; padding:10px 22px; font-size:14px; font-weight:600; border:none; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; }
-    .hero { max-width:1200px; margin:0 auto; padding:52px 24px 68px; }
-    .hero-top { display:grid; grid-template-columns:1.15fr 0.85fr; gap:36px; align-items:end; margin-bottom:32px; }
-    .eyebrow { color:var(--accent); font-size:13px; font-weight:700; margin-bottom:10px; }
-    .hero h1 { font-size:clamp(30px,4vw,46px); line-height:1.36; }
-    .hero-img { background:var(--soft); border:1px solid var(--line); padding:10px; overflow:hidden; }
-    .hero-img img { width:100%; height:440px; object-fit:cover; display:block; }
-    footer { border-top:1px solid var(--line); padding:26px 24px; text-align:center; color:var(--slate); font-size:13px; }
-    @media (max-width:900px){ .hero-top{grid-template-columns:1fr;} }
-  </style>
-</head>
-<body>
-  <div class="bar">نموذج مقترح من Xzare — ليس الموقع الرسمي لجاليري حمادة ذكي للموبيليا (الإسماعيلية)</div>
-  <header><div class="nav"><div class="brand">جاليري <span>حمادة ذكي</span> للموبيليا</div><a class="btn" href="https://wa.me/201227792615" target="_blank" rel="noopener">تواصل مع المعرض</a></div></header>
-  <section class="hero">
-    <div class="hero-top">
-      <div>
-        <div class="eyebrow">شارع 208 (متفرع من شارع شبين الكوم، أمام مجمع المحاكم) — الإسماعيلية</div>
-        <h1>غرف نوم، مفروشات، وأثاث منزلي متكامل بتصميمات مودرن في الإسماعيلية.</h1>
-      </div>
-      <div>
-        <p style="color:var(--slate); margin-bottom:18px;">زور معرضنا أمام مجمع المحاكم أو اطلب صور أحدث الغرف والأنتريهات وتفاصيل التوصيل مباشرة على واتساب.</p>
-        <a href="https://wa.me/201227792615?text=%D9%85%D8%B3%D8%A7%D8%A1%20%D8%A7%D9%84%D8%AE%D9%8A%D8%B1%20%D8%AC%D8%A7%D9%84%D9%8A%D8%B1%D9%8A%20%D8%AD%D9%85%D8%A7%D8%AF%D8%A9%20%D8%B0%D9%83%D9%8A%20%D8%A8%D8%A7%D9%84%D8%A5%D8%B3%D9%85%D8%A7%D8%B9%D9%8A%D9%84%D9%8A%D8%A9%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D9%85%D8%B4%D8%A7%D9%87%D8%AF%D8%A9%20%D8%A3%D8%AD%D8%AF%D8%AB%20%D8%A7%D9%84%D8%BA%D8%B1%D9%81" target="_blank" rel="noopener" class="btn">اطلب الصور على واتساب</a>
-      </div>
-    </div>
-    <div class="hero-img"><img id="hImg" src="./hero.jpg" alt="جاليري حمادة ذكي للموبيليا — الإسماعيلية" /></div>
-  </section>
-  <footer>جاليري حمادة ذكي للموبيليا — شارع 208 أمام مجمع المحاكم، الإسماعيلية · ت: <span class="num">01227792615</span> · نموذج مقترح من Xzare</footer>
-  <script>window.addEventListener('load',()=>{ if(window.gsap&&window.ScrollTrigger){ gsap.registerPlugin(ScrollTrigger); gsap.from('.hero-top > *',{y:14,duration:0.65,stagger:0.08}); gsap.to('#hImg',{scale:1.05,ease:'none',scrollTrigger:{trigger:'.hero-img',start:'top bottom',end:'bottom top',scrub:true}}); } });</script>
-</body>
-</html>
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><title>جاليري حمادة ذكي للموبيليا — الإسماعيلية</title><link href="https://fonts.googleapis.com/css2?family=Mirza:wght@500;700&family=Vazirmatn:wght@300;600&display=swap" rel="stylesheet"><style>*{box-sizing:border-box;margin:0}html{overflow-x:clip;scroll-behavior:smooth}body{overflow-x:clip;-webkit-font-smoothing:antialiased}a{color:inherit;text-decoration:none}button,input,select{font:inherit;color:inherit;border-radius:0}button{background:none;border:0;cursor:pointer}img{display:block;max-width:100%}:focus-visible{outline:2px solid currentColor;outline-offset:4px}:root{--px:clamp(20px,5vw,84px)}
+body{font:300 17px/1.85 Vazirmatn,sans-serif;background:#1f2b25;color:#efe9dc}h1,h2,b{font-family:Mirza,serif;font-weight:700;line-height:1.35}
+.h{position:relative}.pn{position:sticky;top:0;height:100svh;overflow:hidden}.tk{position:absolute;inset:0 0 0 auto;height:100%;display:flex;align-items:center;gap:clamp(30px,6vw,110px);padding-inline:var(--px) 14vw;will-change:transform}.tk h1{flex:none;width:min(680px,84vw);font-size:clamp(58px,8.4vw,146px)}.tk h1 small{display:block;font:300 19px/1.9 Vazirmatn;margin-top:14px}
+.tk figure{flex:none;position:relative;margin:0;height:68svh;width:clamp(300px,62vw,1080px);overflow:hidden}.tk figure:nth-of-type(even){height:54svh;width:clamp(270px,40vw,720px);align-self:flex-end;margin-bottom:9svh}.tk img{position:absolute;inset:0 -14%;width:128%;max-width:none;height:100%;object-fit:cover;transform:translateX(calc(var(--m,0)*9%))}.tk figcaption{position:absolute;inset:auto 0 0;padding:70px 26px 16px;background:linear-gradient(#1f2b2500,#1f2b25e6);display:flex;justify-content:space-between;align-items:end;gap:14px}.tk b{font-size:clamp(30px,3vw,54px)}.tk button{background:#efe9dc;color:#1f2b25;font-weight:600;padding:8px 24px;transition:.2s}.tk button:hover,.tk [aria-pressed=true]{background:#c69a5b}
+.br{position:absolute;bottom:26px;inset-inline:var(--px);height:2px;background:#efe9dc2e}.br i{display:block;height:100%;background:#c69a5b;transform-origin:right;transform:scaleX(var(--k,0))}
+.fm{display:flex;flex-wrap:wrap;gap:28px;align-items:end;background:#c69a5b;color:#1f2b25;padding:clamp(56px,7vw,110px) var(--px)}.fm h2{flex:1 1 100%;font-size:clamp(34px,4.4vw,74px)}.fm label{flex:1 1 220px}.fm select,.fm input{display:block;width:100%;min-height:54px;border:0;border-bottom:1.5px solid;background:none}.go{background:#1f2b25;color:#efe9dc;font-weight:600;padding:12px 46px;transition:.2s}.go:hover{background:#3b4f45}
+footer{padding:24px var(--px);display:flex;flex-wrap:wrap;gap:4px 40px;justify-content:space-between;font-size:14px}
+</style></head><body><main><section class="h" id="h"><div class="pn"><div class="tk" id="t"><h1>اتفضل لف المعرض<small>جاليري حمادة ذكي للموبيليا، الإسماعيلية. انزل وإنت ماشي.</small></h1></div><div class="br"><i id="i"></i></div></div></section>
+<section class="fm" id="fm"><h2 id="q"></h2><label>التوصيل<select id="w"><option>داخل الإسماعيلية</option><option>محافظة تانية</option></select></label><label>الاسم<input id="n" autocomplete="name"></label><a class="go" target="_blank" rel="noopener">اسأل على واتساب</a></section></main>
+<footer><span>شارع 208 متفرع من شبين الكوم، أمام مجمع المحاكم، الإسماعيلية</span><bdi dir="ltr">01227792615</bdi><span>نموذج مقترح من XZARE، وليس الموقع الرسمي. الصور توضيحية</span></footer>
+<script>
+const $=s=>document.querySelector(s),R=['صالون','غرفة نوم','سفرة','كونسول ومدخل'];let r=0;const F=R.map((x,i)=>{const f=document.createElement('figure');f.innerHTML='<img src="h'+(i+1)+'.webp" alt="'+x+'، صورة توضيحية"><figcaption><b>'+x+'</b><button type="button">عاجبني</button></figcaption>';f.querySelector('button').onclick=()=>{r=i;up();$('#fm').scrollIntoView()};$('#t').append(f);return f});
+function up(){F.forEach((f,i)=>f.querySelector('button').setAttribute('aria-pressed',i===r));$('#q').textContent='نكلمك عن '+['الصالون','غرفة النوم','السفرة','الكونسول'][r];$('.go').href='https://wa.me/201227792615?text='+encodeURIComponent('السلام عليكم جاليري حمادة ذكي:\n- عاجبني: '+R[r]+'\n- التوصيل: '+$('#w').value+'\n- الاسم: '+($('#n').value||'—'))}document.addEventListener('input',up);up();
+const h=$('#h'),t=$('#t');let W=0,c=0;function fit(){W=Math.max(0,t.scrollWidth-innerWidth);h.style.height=W+innerHeight+'px'}fit();let lw=innerWidth;addEventListener('resize',()=>{if(lw!==innerWidth){lw=innerWidth;fit()}});addEventListener('load',fit);document.fonts.ready.then(fit);(function f(){const k=Math.min(1,Math.max(0,scrollY/(W||1)));c+=(k-c)*.12;t.style.transform='translate3d('+c*W+'px,0,0)';$('#i').style.setProperty('--k',c);F.forEach(e=>{const b=e.getBoundingClientRect();e.style.setProperty('--m',Math.max(-1,Math.min(1,(b.left+b.width/2-innerWidth/2)/innerWidth)))});requestAnimationFrame(f)})();
+</script></body></html>

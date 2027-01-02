@@ -1,83 +1,20 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>أرمونيا ديكور (Armonia Decor) — المنصورة</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet" />
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
-  <style>
-    :root { --bg:#FCFBF9; --paper:#FFFFFF; --ink:#1D1B1A; --burg:#6E2C33; --muted:#635D5A; --line:#E8E3DE; }
-    * { box-sizing:border-box; margin:0; padding:0; }
-    body { background:var(--bg); color:var(--ink); font-family:'IBM Plex Sans Arabic',sans-serif; line-height:1.82; overflow-x:hidden; }
-    h1,h2,h3 { font-family:'Amiri',serif; font-weight:700; }
-    .num { font-variant-numeric:tabular-nums; direction:ltr; unicode-bidi:embed; }
-    a { color:inherit; text-decoration:none; }
-    .bar { background:var(--burg); color:#F3E6E8; font-size:12px; text-align:center; padding:8px 16px; }
-    header { background:var(--paper); border-bottom:1px solid var(--line); position:sticky; top:0; z-index:40; }
-    .nav { max-width:1240px; margin:0 auto; padding:16px 24px; display:flex; align-items:center; justify-content:space-between; }
-    .brand { font-family:'Amiri',serif; font-size:26px; font-weight:700; }
-    .brand span { color:var(--burg); }
-    .btn { background:var(--burg); color:#fff; padding:10px 22px; font-size:14px; font-weight:600; border:none; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; }
-    .hero { max-width:1240px; margin:0 auto; padding:56px 24px 68px; display:grid; grid-template-columns:1fr 1.1fr; gap:44px; align-items:center; }
-    .eyebrow { color:var(--burg); font-size:13px; font-weight:600; margin-bottom:12px; }
-    .hero h1 { font-size:clamp(36px,4.5vw,56px); line-height:1.32; margin-bottom:18px; }
-    .hero p { color:var(--muted); margin-bottom:26px; }
-    .hero-img { background:var(--paper); border:1px solid var(--line); padding:10px; overflow:hidden; }
-    .hero-img img { width:100%; height:480px; object-fit:cover; display:block; }
-    .wrap { max-width:1240px; margin:0 auto; padding:72px 24px; border-top:1px solid var(--line); }
-    .sectors { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin-top:24px; }
-    .sec-btn { border:1px solid var(--line); background:var(--paper); padding:22px; text-align:right; cursor:pointer; font-family:inherit; }
-    .sec-btn.active { border-color:var(--burg); background:#FBF5F6; }
-    .sec-btn strong { display:block; font-family:'Amiri',serif; font-size:22px; margin-bottom:6px; color:var(--ink); }
-    .sec-btn span { font-size:13px; color:var(--muted); }
-    .cta-box { margin-top:28px; background:var(--paper); border:1px solid var(--line); padding:28px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:18px; }
-    footer { border-top:1px solid var(--line); padding:26px 24px; text-align:center; color:var(--muted); font-size:13px; background:var(--paper); }
-    @media (max-width:920px){ .hero,.sectors{grid-template-columns:1fr;} }
-  </style>
-</head>
-<body>
-  <div class="bar">نموذج مقترح من Xzare — ليس الموقع الرسمي لشركة أرمونيا ديكور (Armonia Decor)</div>
-  <header>
-    <div class="nav">
-      <div class="brand">Armonia <span>أرمونيا ديكور</span></div>
-      <a class="btn" href="#book">استشارة تصميم داخلي</a>
-    </div>
-  </header>
-  <section class="hero">
-    <div class="hero-copy">
-      <div class="eyebrow">تقسيم خطاب، شارع 5، برج 45 (الدور الثاني) — المنصورة</div>
-      <h1>تصميم وتنفيذ ديكورات المنازل والفلل والمطاعم والفنادق بتوقيع معماري متوازن.</h1>
-      <p>نحوّل المساحات السكنية والتجارية إلى تجارب بصرية مريحة وعملية بدءاً من المخطط المعماري والـ 3D حتى التسليم النهائي.</p>
-      <a href="#book" class="btn">اختر نوع مشروعك</a>
-    </div>
-    <div class="hero-img"><img id="aImg" src="./hero.jpg" alt="تصميم داخلي للفلل والفنادق — أرمونيا ديكور المنصورة" /></div>
-  </section>
-  <section class="wrap" id="book">
-    <h2 style="font-size:36px;">اختر نوع المساحة لطلب جلسة استشارية</h2>
-    <div class="sectors" id="secGrid">
-      <button class="sec-btn active" data-val="فيلا سكنية"><strong>فلل ومنازل خاصة</strong><span>تصميم داخلي، لاندسكيب، وتشطيب متكامل</span></button>
-      <button class="sec-btn" data-val="شقة سكنية"><strong>شقق سكنية عصرية</strong><span>استغلال ذكي للمساحات وإضاءة مدروسة</span></button>
-      <button class="sec-btn" data-val="مطعم أو كافيه"><strong>مطاعم وكافيهات</strong><span>هوية مكانية جذابة وتوزيع حركة احترافي</span></button>
-      <button class="sec-btn" data-val="فندق أو مقر إداري"><strong>فنادق ومشروعات ضيافة</strong><span>غرف واستقبال بمعايير فندقية عالية</span></button>
-    </div>
-    <div class="cta-box">
-      <div><div style="font-size:13px; color:var(--muted);">المشروع المختار:</div><strong id="selSec" style="font-size:20px;">فيلا سكنية</strong></div>
-      <a id="waA" href="#" target="_blank" rel="noopener" class="btn">احجز جلسة استشارية عبر واتساب</a>
-    </div>
-  </section>
-  <footer>أرمونيا ديكور (Armonia Decor) — تقسيم خطاب، شارع 5، برج 45، المنصورة · ت: <span class="num">01015200023</span> · نموذج مقترح من Xzare</footer>
-  <script>
-    function pick(v){
-      document.getElementById('selSec').textContent=v;
-      document.getElementById('waA').href=`https://wa.me/201015200023?text=${encodeURIComponent(`مساء الخير شركة أرمونيا ديكور بالمنصورة، أرغب في حجز استشارة تصميم وتشطيب لمشروع: ${v}`)}`;
-    }
-    document.querySelectorAll('.sec-btn').forEach(b=>b.addEventListener('click',()=>{ document.querySelectorAll('.sec-btn').forEach(x=>x.classList.remove('active')); b.classList.add('active'); pick(b.dataset.val); }));
-    pick('فيلا سكنية');
-    window.addEventListener('load',()=>{ if(window.gsap&&window.ScrollTrigger){ gsap.registerPlugin(ScrollTrigger); gsap.from('.hero-copy > *',{y:14,duration:0.65,stagger:0.08}); gsap.to('#aImg',{scale:1.05,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}}); } });
-  </script>
-</body>
-</html>
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><title>Armonia Decor — المنصورة</title><link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,500;1,500&family=El+Messiri:wght@400;600&display=swap" rel="stylesheet"><style>*{box-sizing:border-box;margin:0}html{overflow-x:clip;scroll-behavior:smooth}body{overflow-x:clip;-webkit-font-smoothing:antialiased}a{color:inherit;text-decoration:none}button,input,select{font:inherit;color:inherit;border-radius:0}button{background:none;border:0;cursor:pointer}img{display:block;max-width:100%}:focus-visible{outline:2px solid currentColor;outline-offset:4px}:root{--px:clamp(20px,5vw,84px)}
+body{font:400 18px/1.85 "El Messiri",sans-serif;background:#d9d4c7;color:#2a2b22}h1,h2{font-weight:600;line-height:1.5}
+.h{position:relative;height:100svh;min-height:620px;overflow:hidden}.co{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding-inline:14px}.co div{display:flex;flex-direction:column;gap:14px;will-change:transform}.co img{width:100%;aspect-ratio:.86;object-fit:cover}
+.nm{position:absolute;z-index:2;inset:0;display:grid;place-content:center;text-align:center;pointer-events:none}.nm h1{font:500 clamp(74px,15.5vw,270px)/1 "Bodoni Moda",serif;direction:ltr;color:#fff;text-shadow:0 6px 60px #2a2b2299}.nm p{justify-self:center;background:#d9d4c7;padding:8px 34px 4px;font-size:clamp(18px,1.7vw,27px);margin-top:20px}
+.tr{display:grid;grid-template-columns:1fr 1fr;gap:5vw;padding:clamp(60px,8vw,130px) var(--px) 40px;align-items:end}.tr h2{font-size:clamp(32px,4.4vw,74px)}.tr p{font-size:20px;max-width:44ch}
+.sp{display:flex;flex-wrap:wrap;gap:0 clamp(24px,4vw,70px);padding:0 var(--px) 20px}.sp button{font-weight:600;font-size:clamp(28px,4.4vw,76px);line-height:1.75;color:#2a2b2259;transition:.3s}.sp button:hover{color:#2a2b22a6}.sp [aria-pressed=true]{color:#6a5320}
+.fm{display:flex;flex-wrap:wrap;gap:28px;align-items:end;padding:30px var(--px) clamp(56px,7vw,110px)}.fm label{flex:1 1 220px}.fm input{display:block;width:100%;min-height:54px;border:0;border-bottom:1.5px solid;background:none}.go{background:#2a2b22;color:#d9d4c7;font-weight:600;padding:13px 46px;transition:.2s}.go:hover{background:#6a5320}
+footer{padding:24px var(--px);display:flex;flex-wrap:wrap;gap:4px 40px;justify-content:space-between;font-size:15px;border-top:1px solid #2a2b2233}
+@media(max-width:800px){.tr{grid-template-columns:1fr}.co{gap:8px;padding-inline:8px}.co div{gap:8px}.co img{aspect-ratio:.6}}
+</style></head><body><main><section class="h"><div class="co" id="c" aria-hidden="true"></div><div class="nm"><h1>Armonia</h1><p>ديكور وتشطيب، المنصورة</p></div></section>
+<section class="tr"><h2>كل حاجة ماشية مع بعضها</h2><p>الخشب مع الرخام، والنور مع الستارة، والميزانية مع الذوق. نصمم المكان كله كقطعة واحدة وننفذه.</p></section>
+<section class="sp" id="s" aria-label="نوع المكان"></section><section class="fm"><label>المنطقة<input id="a"></label><label>الاسم<input id="n" autocomplete="name"></label><a class="go" target="_blank" rel="noopener">ابعت على واتساب</a></section></main>
+<footer><span>تقسيم خطاب، شارع 5، برج 45، الدور الثاني، المنصورة</span><bdi dir="ltr">01015200023</bdi><span>نموذج مقترح من XZARE، وليس الموقع الرسمي. الصور توضيحية</span></footer>
+<script>
+const $=s=>document.querySelector(s),C=[[1,4,5],[3,6,2],[5,1,3]],K=['فيلا','شقة','مطعم أو كافيه','فندق'];let k=0;
+const cs=C.map(a=>{const d=document.createElement('div');[...a,...a].forEach(n=>{const i=new Image;i.src='a'+n+'.webp';i.alt='';d.append(i)});$('#c').append(d);return d});
+K.forEach((x,i)=>{const b=document.createElement('button');b.type='button';b.textContent=x;b.onclick=()=>{k=i;up()};$('#s').append(b)});
+function up(){[...$('#s').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===k));$('.go').href='https://wa.me/201015200023?text='+encodeURIComponent('السلام عليكم Armonia Decor:\n- المكان: '+K[k]+'\n- المنطقة: '+($('#a').value||'—')+'\n- الاسم: '+($('#n').value||'—'))}document.addEventListener('input',up);up();
+const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;let p=0,l=0,y=scrollY,v=0;(function f(t=0){const dt=Math.min(50,t-l);l=t;v+=((scrollY-y)*.9-v)*.1;y=scrollY;if(!rm)p+=dt*.032+v*.5;cs.forEach((d,i)=>{const g=parseFloat(getComputedStyle(d).rowGap)||0,H=(d.scrollHeight+g)/2,q=(((p*[1,.72,1.18][i]+i*190)%H)+H)%H;d.style.transform='translateY('+(i===1?q-H:-q)+'px)'});requestAnimationFrame(f)})();
+</script></body></html>
