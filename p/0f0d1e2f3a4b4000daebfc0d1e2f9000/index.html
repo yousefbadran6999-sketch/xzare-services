@@ -1,50 +1,13 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>كبابجي التميمي — حي المناخ، بورسعيد</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet" />
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
-  <style>
-    :root { --bg:#1C1613; --surface:#271F1B; --cream:#FAF2E8; --ember:#D9532F; --muted:#BFAEA0; --line:rgba(250,242,232,0.12); }
-    * { box-sizing:border-box; margin:0; padding:0; }
-    body { background:var(--bg); color:var(--cream); font-family:'IBM Plex Sans Arabic',sans-serif; line-height:1.8; overflow-x:hidden; }
-    h1,h2,h3 { font-family:'Cairo',sans-serif; }
-    .num { font-variant-numeric:tabular-nums; direction:ltr; unicode-bidi:embed; }
-    a { color:inherit; text-decoration:none; }
-    .bar { background:#110D0B; color:var(--muted); font-size:12px; text-align:center; padding:8px 16px; border-bottom:1px solid var(--line); }
-    header { background:rgba(28,22,19,0.94); border-bottom:1px solid var(--line); position:sticky; top:0; z-index:40; }
-    .nav { max-width:1200px; margin:0 auto; padding:16px 24px; display:flex; align-items:center; justify-content:space-between; }
-    .brand { font-family:'Cairo',sans-serif; font-weight:800; font-size:22px; }
-    .brand span { color:var(--ember); }
-    .btn { background:var(--ember); color:#fff; padding:10px 22px; font-size:14px; font-weight:700; border:none; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; }
-    .hero { max-width:1200px; margin:0 auto; padding:54px 24px 68px; display:grid; grid-template-columns:1fr 1.05fr; gap:44px; align-items:center; }
-    .eyebrow { color:var(--ember); font-size:13px; font-weight:700; margin-bottom:12px; }
-    .hero h1 { font-size:clamp(32px,4.2vw,50px); line-height:1.34; margin-bottom:18px; }
-    .hero p { color:var(--muted); margin-bottom:26px; }
-    .hero-img { border:1px solid var(--line); background:var(--surface); padding:8px; overflow:hidden; }
-    .hero-img img { width:100%; height:440px; object-fit:cover; display:block; }
-    footer { border-top:1px solid var(--line); padding:26px 24px; text-align:center; color:var(--muted); font-size:13px; }
-    @media (max-width:900px){ .hero{grid-template-columns:1fr;} }
-  </style>
-</head>
-<body>
-  <div class="bar">نموذج مقترح من Xzare — ليس الموقع الرسمي لكبابجي التميمي (حي المناخ، بورسعيد)</div>
-  <header><div class="nav"><div class="brand">كبابجي <span>التميمي</span> — بورسعيد</div><a class="btn" href="https://wa.me/201064050461" target="_blank" rel="noopener">اطلب دليفري الآن</a></div></header>
-  <section class="hero">
-    <div class="hero-copy">
-      <div class="eyebrow">شارع سعد زغلول تقاطع شارع أسوان، حي المناخ — بورسعيد</div>
-      <h1>سندوتشات جامبو وميكس مشويات وكيلو مشكل على الفحم في حي المناخ ببورسعيد.</h1>
-      <p>اطلب سندوتشات الكفتة والكباب والشيش الجامبو أو صواني العائلة مباشرة من فرع شارع سعد زغلول بدليفري سريع.</p>
-      <a href="https://wa.me/201064050461?text=%D9%85%D8%B3%D8%A7%D8%A1%20%D8%A7%D9%84%D8%AE%D9%8A%D8%B1%20%D9%83%D8%A8%D8%A7%D8%A8%D8%AC%D9%8A%20%D8%A7%D9%84%D8%AA%D9%85%D9%8A%D9%85%D9%8A%20%D8%A8%D8%A8%D9%88%D8%B1%D8%B3%D8%B9%D9%8A%D8%AF%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%B7%D9%84%D8%A8%20%D8%AF%D9%84%D9%8A%D9%81%D8%B1%D9%8A" target="_blank" rel="noopener" class="btn">اطلب دليفري عبر واتساب</a>
-    </div>
-    <div class="hero-img"><img id="tmImg" src="./hero.jpg" alt="كبابجي التميمي — حي المناخ بورسعيد" /></div>
-  </section>
-  <footer>كبابجي التميمي — شارع سعد زغلول تقاطع أسوان، حي المناخ، بورسعيد · دليفري: <span class="num">01064050461</span> · نموذج مقترح من Xzare</footer>
-  <script>window.addEventListener('load',()=>{ if(window.gsap&&window.ScrollTrigger){ gsap.registerPlugin(ScrollTrigger); gsap.from('.hero-copy > *',{y:14,duration:0.65,stagger:0.08}); gsap.to('#tmImg',{scale:1.05,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}}); } });</script>
-</body>
-</html>
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><title>كبابجي التميمي — بورسعيد</title><link href="https://fonts.googleapis.com/css2?family=Blaka&family=Lemonada:wght@700&family=Cairo:wght@400;800&display=swap" rel="stylesheet"><style>*{box-sizing:border-box;margin:0}html{overflow-x:clip;scroll-behavior:smooth}body{overflow-x:clip;-webkit-font-smoothing:antialiased}a{color:inherit;text-decoration:none}button,input,select{font:inherit;color:inherit;border-radius:0}button{background:none;border:0;cursor:pointer}img{display:block;max-width:100%}:focus-visible{outline:2px solid currentColor;outline-offset:4px}:root{--px:clamp(20px,5vw,84px)}
+body{font:400 18px/1.8 Cairo,sans-serif;background:#8f1710;color:#fff4e2}
+.h{height:230svh}.pn{position:sticky;top:0;height:100svh;overflow:hidden}.pn img{width:100%;height:100%;object-fit:cover;object-position:50% 60%;transform-origin:48% 58%;transform:scale(calc(1 + 1.1*var(--k,0)))}.pn:after{content:"";position:absolute;inset:0;background:linear-gradient(#7a0f0acc,#7a0f0a00 42%)}.pn header{position:absolute;z-index:2;inset:18px var(--px) auto;display:flex;justify-content:space-between;align-items:center}.pn header b{font:700 clamp(21px,2vw,30px)/1.8 Lemonada}.pn header a{background:#fff4e2;color:#8f1710;font-weight:800;padding:8px 26px}
+.pn h1{position:absolute;z-index:2;inset-inline:0;top:11vh;text-align:center;font:700 clamp(70px,13vw,230px)/1.45 Lemonada;transform:scale(calc(1 + .5*var(--k,0)));transform-origin:50% 0;text-shadow:0 8px 50px #5a080480}.pn p{position:absolute;z-index:2;bottom:5vh;inset-inline-start:var(--px);background:#8f1710;padding:12px 26px;font-weight:800;font-size:clamp(19px,2vw,32px);opacity:calc(3*var(--k,0) - 1.7)}
+.or{padding:clamp(70px,9vw,150px) var(--px);font-weight:800;font-size:clamp(27px,4vw,66px);line-height:2}.or select,.or input{font-weight:800;color:#ffc85a;background:none;border:0;border-bottom:4px solid #ffc85a;max-width:100%;padding:0 6px;line-height:1.7;height:1.75em}.or select{appearance:none;cursor:pointer;transition:.2s}.or select:hover{background:#ffc85a;color:#8f1710}.or option{background:#8f1710;color:#fff4e2;font-size:20px}.or input{width:8em}.or input::placeholder{color:#ffc85a99}.go{display:inline-block;background:#ffc85a;color:#4d0a06;font-size:24px;line-height:1.8;padding:14px 54px;margin-top:34px;transition:.2s}.go:hover{background:#fff4e2}
+footer{padding:24px var(--px);display:flex;flex-wrap:wrap;gap:4px 40px;justify-content:space-between;font-size:14px;background:#5e0c07}
+</style></head><body><main><section class="h" id="h"><div class="pn"><img src="jumbo.webp" alt="سندوتش كفتة كبير في عيش بلدي، صورة توضيحية"><header><b>كبابجي التميمي</b><a href="#or">اطلب</a></header><h1>جامبو</h1><p>يعني مش هتكمّله بإيد واحدة</p></div></section>
+<section class="or" id="or">عايز <select id="q" aria-label="العدد"><option>واحد</option><option>اتنين</option><option>تلاتة</option><option>أربعة</option></select> <select id="k" aria-label="الصنف"><option>جامبو كفتة</option><option>جامبو كباب</option><option>جامبو شيش</option><option>كيلو مشكل</option></select> <select id="v" aria-label="الاستلام"><option>دليفري على</option><option>هستلمه من المحل، باسم</option></select> <input id="a" aria-label="العنوان أو الاسم" placeholder="اكتب هنا"><br><a class="go" target="_blank" rel="noopener">ابعت الأوردر على واتساب</a></section></main>
+<footer><span>شارع سعد زغلول تقاطع أسوان، حي المناخ، بورسعيد</span><bdi dir="ltr">01064050461</bdi><span>نموذج مقترح من XZARE، وليس الموقع الرسمي. الصورة توضيحية</span></footer>
+<script>
+const $=s=>document.querySelector(s);function up(){$('.go').href='https://wa.me/201064050461?text='+encodeURIComponent('السلام عليكم كبابجي التميمي، عايز '+$('#q').value+' '+$('#k').value+'، '+$('#v').value+' '+($('#a').value||'—'));document.querySelectorAll('.or select').forEach(s=>s.style.width=s.selectedOptions[0].text.length*.47+.7+'em')}document.addEventListener('input',up);up();
+const h=$('#h'),rm=matchMedia('(prefers-reduced-motion:reduce)').matches;let c=0;(function f(){const k=rm?0:Math.min(1,scrollY/(h.offsetHeight-innerHeight)*1.15);c+=(k-c)*.14;h.style.setProperty('--k',c.toFixed(4));requestAnimationFrame(f)})();
+</script></body></html>

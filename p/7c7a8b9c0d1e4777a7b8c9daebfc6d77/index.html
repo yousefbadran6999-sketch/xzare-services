@@ -1,50 +1,19 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ماي جيم طنطا (My Gym Tanta) — قسم ثان طنطا</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet" />
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
-  <style>
-    :root { --bg:#F7F8FA; --paper:#FFFFFF; --ink:#171B21; --orange:#EA580C; --muted:#5A6270; --line:#E2E6EC; }
-    * { box-sizing:border-box; margin:0; padding:0; }
-    body { background:var(--bg); color:var(--ink); font-family:'IBM Plex Sans Arabic',sans-serif; line-height:1.8; overflow-x:hidden; }
-    h1,h2,h3 { font-family:'Cairo',sans-serif; }
-    .num { font-variant-numeric:tabular-nums; direction:ltr; unicode-bidi:embed; }
-    a { color:inherit; text-decoration:none; }
-    .bar { background:var(--ink); color:#CFD6DF; font-size:12px; text-align:center; padding:8px 16px; }
-    header { background:#fff; border-bottom:1px solid var(--line); position:sticky; top:0; z-index:40; }
-    .nav { max-width:1200px; margin:0 auto; padding:16px 24px; display:flex; align-items:center; justify-content:space-between; }
-    .brand { font-family:'Cairo',sans-serif; font-weight:800; font-size:21px; }
-    .brand span { color:var(--orange); }
-    .btn { background:var(--orange); color:#fff; padding:10px 22px; font-size:14px; font-weight:700; border:none; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; }
-    .hero { max-width:1200px; margin:0 auto; padding:54px 24px 68px; display:grid; grid-template-columns:1.05fr 0.95fr; gap:44px; align-items:center; }
-    .eyebrow { color:var(--orange); font-size:13px; font-weight:700; margin-bottom:12px; }
-    .hero h1 { font-size:clamp(30px,4vw,46px); line-height:1.36; margin-bottom:18px; }
-    .hero p { color:var(--muted); margin-bottom:26px; }
-    .hero-img { background:#fff; border:1px solid var(--line); padding:10px; overflow:hidden; }
-    .hero-img img { width:100%; height:430px; object-fit:cover; display:block; }
-    footer { border-top:1px solid var(--line); padding:26px 24px; text-align:center; color:var(--muted); font-size:13px; background:#fff; }
-    @media (max-width:900px){ .hero{grid-template-columns:1fr;} }
-  </style>
-</head>
-<body>
-  <div class="bar">نموذج مقترح من Xzare — ليس الموقع الرسمي لـ ماي جيم طنطا</div>
-  <header><div class="nav"><div class="brand">My Gym <span>طنطا</span></div><a class="btn" href="https://wa.me/201224521865" target="_blank" rel="noopener">احجز اشتراكك</a></div></header>
-  <section class="hero">
-    <div class="hero-copy">
-      <div class="eyebrow">قسم ثان — طنطا، الغربية</div>
-      <h1>نادي لياقة وتدريب رياضي مجهز بالكامل في قسم ثان طنطا.</h1>
-      <p>ابدأ رحلتك الرياضية بأجهزة حديثة، مواعيد يومية مريحة، وبرامج متابعة فردية في ماي جيم طنطا.</p>
-      <a href="https://wa.me/201224521865?text=%D9%85%D8%B3%D8%A7%D8%A1%20%D8%A7%D9%84%D8%AE%D9%8A%D8%B1%20%D9%85%D8%A7%D9%8A%20%D8%AC%D9%8A%D9%85%20%D8%B7%D9%86%D8%B7%D8%A7%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D9%85%D8%B9%D8%B1%D9%81%D8%A9%20%D9%85%D9%88%D8%A7%D8%B9%D9%8A%D8%AF%20%D9%88%D8%B9%D8%B1%D9%88%D8%B6%20%D8%A7%D9%84%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83" target="_blank" rel="noopener" class="btn">اسأل عبر واتساب الآن</a>
-    </div>
-    <div class="hero-img"><img id="mImg" src="./hero.jpg" alt="ماي جيم — قسم ثان طنطا" /></div>
-  </section>
-  <footer>ماي جيم طنطا — قسم ثان طنطا، الغربية · ت: <span class="num">01224521865</span> · نموذج مقترح من Xzare</footer>
-  <script>window.addEventListener('load',()=>{ if(window.gsap&&window.ScrollTrigger){ gsap.registerPlugin(ScrollTrigger); gsap.from('.hero-copy > *',{y:14,duration:0.65,stagger:0.08}); gsap.to('#mImg',{scale:1.05,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}}); } });</script>
-</body>
-</html>
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><title>My Gym طنطا</title><link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;600;900&display=swap" rel="stylesheet"><style>*{box-sizing:border-box;margin:0}html{overflow-x:clip;scroll-behavior:smooth}body{overflow-x:clip;-webkit-font-smoothing:antialiased}a{color:inherit;text-decoration:none}button,input,select{font:inherit;color:inherit;border-radius:0}button{background:none;border:0;cursor:pointer}img{display:block;max-width:100%}:focus-visible{outline:2px solid currentColor;outline-offset:4px}:root{--px:clamp(20px,5vw,84px)}
+body{font:300 17px/1.85 Alexandria,sans-serif;background:#0a1030;color:#e9ecff}h1,h2{font-weight:900;line-height:1.35}
+.h{position:relative;height:100svh;min-height:600px;overflow:hidden;isolation:isolate}.h>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 60%;z-index:-3}.h:after{content:"";position:absolute;inset:0;background:linear-gradient(#0a103066,#0a103000 40%,#0a1030);z-index:-1}
+.tp{display:flex;justify-content:space-between;padding:20px var(--px);font-weight:600}.sg{position:absolute;inset-inline:0;top:13vh;text-align:center;font-weight:900;line-height:1.28;color:#fff;text-shadow:0 0 12px #fff,0 0 34px #7f8dff,0 0 90px #3a4dff,0 0 150px #3a4dff;white-space:nowrap;padding:0 4vw}.sg.k{animation:k .45s linear}@keyframes k{0%,50%{opacity:.35}25%,75%,100%{opacity:1}}
+.ip{position:absolute;bottom:7vh;inset-inline:var(--px);display:flex;gap:16px 34px;align-items:end;flex-wrap:wrap;justify-content:space-between}.ip label{font-size:20px;flex:0 1 480px}.ip input{display:block;width:100%;background:none;border:0;border-bottom:3px solid #fff;font-weight:900;font-size:clamp(30px,3.6vw,56px);padding:4px 0}.ip input::placeholder{color:#e9ecff73}.ip p{max-width:32ch}
+.tm{display:grid;grid-template-columns:repeat(4,1fr);background:#3a4dff}.tm button{padding:clamp(28px,4vw,58px) 24px;text-align:start;font-weight:600;font-size:clamp(20px,2vw,32px);transition:.3s;border-inline-end:1px solid #ffffff3d}.tm button:hover{background:#5263ff}.tm [aria-pressed=true]{background:#fff;color:#0a1030}
+.fm{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:center;padding:clamp(50px,6vw,90px) var(--px)}.fm h2{font-size:clamp(26px,3.5vw,56px)}.go{background:#fff;color:#0a1030;font-weight:600;padding:16px 50px;transition:.2s}.go:hover{background:#aeb7ff}
+footer{padding:24px var(--px);display:flex;flex-wrap:wrap;gap:4px 40px;justify-content:space-between;font-size:13px;border-top:1px solid #ffffff26}
+@media(max-width:800px){.tm{grid-template-columns:1fr 1fr}.sg{top:20vh;white-space:normal}}
+</style></head><body><main><section class="h"><img src="wall.webp" alt="صالة حديد بإضاءة زرقاء، صورة توضيحية"><header class="tp"><span>My Gym طنطا</span><span>قسم ثان</span></header><h1 class="sg" id="sg"></h1><div class="ip"><label>اكتب اسمك<input id="n" maxlength="12" autocomplete="off" placeholder="مثلاً: كريم"></label><p>أجهزة حديثة ومتابعة فردية، عشان الجيم يبقى بتاعك فعلاً.</p></div></section>
+<section class="tm" id="tm" aria-label="وقت التمرين"></section><section class="fm"><h2 id="q"></h2><a class="go" target="_blank" rel="noopener">احجز على واتساب</a></section></main>
+<footer><span>قسم ثان، طنطا، الغربية</span><bdi dir="ltr">01224521865</bdi><span>نموذج مقترح من XZARE، وليس الموقع الرسمي. الصورة توضيحية</span></footer>
+<script>
+const $=s=>document.querySelector(s),T=['الصبح','الضهر','بعد الشغل','بليل'],N=['كريم','سارة','محمود','ندى'];let t=2,i=0,us=0;
+T.forEach((x,j)=>{const b=document.createElement('button');b.type='button';b.textContent=x;b.onclick=()=>{t=j;up()};$('#tm').append(b)});
+function set(n){const e=$('#sg');e.textContent='جيم '+n;e.style.fontSize=`min(${Math.min(26,120/(n.length+4.5))}vw,${innerWidth<800?30:42}vh)`;e.classList.remove('k');void e.offsetWidth;e.classList.add('k')}
+function up(){const n=$('#n').value.trim();[...$('#tm').children].forEach((b,j)=>b.setAttribute('aria-pressed',j===t));$('#q').textContent=(n?n+'، ':'')+'نستناك '+T[t];$('.go').href='https://wa.me/201224521865?text='+encodeURIComponent(`السلام عليكم My Gym طنطا، عايز أحجز اشتراك:\n- الاسم: ${n||'—'}\n- وقت التمرين: ${T[t]}`)}
+$('#n').oninput=e=>{us=1;set(e.target.value.trim()||'طنطا');up()};set('طنطا');up();if(!matchMedia('(prefers-reduced-motion:reduce)').matches)setInterval(()=>{if(!us&&scrollY<300)set([...N,'طنطا'][i++%5])},2600);
+</script></body></html>
