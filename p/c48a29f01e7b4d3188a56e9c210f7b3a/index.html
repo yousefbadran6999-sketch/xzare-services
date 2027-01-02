@@ -9,6 +9,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
   <style>
     :root {
       --white: #ffffff;
@@ -163,11 +165,12 @@
 
     /* Visual Feature Split (Fries & Shakes) */
     .split-visual {
-      background: var(--stone);
+      background: var(--stone); overflow: hidden;
       display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     }
     @media (max-width: 860px) { .split-visual { grid-template-columns: 1fr; } }
-    .split-visual img { width: 100%; height: 100%; min-height: 360px; object-fit: cover; }
+    .split-media { overflow: hidden; position: relative; }
+    .split-visual img { width: 100%; height: 100%; min-height: 360px; object-fit: cover; will-change: transform; }
     .split-copy {
       padding: 72px 56px; display: flex; flex-direction: column; justify-content: center; align-items: flex-start;
     }
@@ -279,7 +282,9 @@
     </section>
 
     <section class="split-visual" id="sides">
-      <img src="./loaded_fries.jpg" width="900" height="700" loading="lazy" alt="تشيزي هالبينو فرايز مع ميلك شيك" />
+      <div class="split-media">
+        <img id="friesImg" src="./loaded_fries.jpg" width="900" height="700" loading="lazy" alt="تشيزي هالبينو فرايز مع ميلك شيك" />
+      </div>
       <div class="split-copy">
         <h2>الفرايز الساخنة بصوص الشيدر والهالبينو.</h2>
         <p>تتقلي وقت الطلب وتنزل عليها طبقة شيدر دافئة وشرائح هالبينو طازجة — مع ميلك شيك بارد يكمل الوجبة.</p>
@@ -412,6 +417,57 @@
         document.querySelectorAll(".cat-btn").forEach(b => b.classList.remove("active"));
         btn.classList.add("active");
         renderCategory(btn.dataset.cat);
+        if (window.gsap && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          gsap.fromTo(".dish", { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.55, stagger: 0.06, ease: "expo.out" });
+        }
+      });
+    });
+
+    // Smooth Editorial Scroll Effects (GSAP 3 + ScrollTrigger)
+    window.addEventListener("DOMContentLoaded", () => {
+      if (!window.gsap || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      gsap.registerPlugin(ScrollTrigger);
+
+      // 1. Subtle Hero Parallax + Text Lift on Scroll
+      gsap.to(".hero-img", {
+        yPercent: 14, scale: 1.1, ease: "none",
+        scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true }
+      });
+      gsap.to(".hero-content", {
+        yPercent: -14, opacity: 0.25, ease: "none",
+        scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true }
+      });
+
+      // 2. Statement Smooth Reveal
+      gsap.from(".statement > *", {
+        y: 36, opacity: 0, duration: 0.9, stagger: 0.14, ease: "expo.out",
+        scrollTrigger: { trigger: ".statement", start: "top 82%", once: true }
+      });
+
+      // 3. Menu Dishes Staggered Scroll Entrance
+      gsap.from(".dish", {
+        y: 32, opacity: 0, duration: 0.75, stagger: 0.08, ease: "expo.out",
+        scrollTrigger: { trigger: "#menuGrid", start: "top 84%", once: true }
+      });
+
+      // 4. Loaded Fries Curtain Wipe + Gentle Scrubbed Parallax
+      gsap.from("#friesImg", {
+        clipPath: "inset(0 0 18% 0)", scale: 1.12, duration: 1.1, ease: "expo.out",
+        scrollTrigger: { trigger: ".split-visual", start: "top 82%", once: true }
+      });
+      gsap.to("#friesImg", {
+        yPercent: -8, ease: "none",
+        scrollTrigger: { trigger: ".split-visual", start: "top bottom", end: "bottom top", scrub: true }
+      });
+      gsap.from(".split-copy > *", {
+        y: 28, opacity: 0, duration: 0.8, stagger: 0.1, ease: "expo.out",
+        scrollTrigger: { trigger: ".split-copy", start: "top 84%", once: true }
+      });
+
+      // 5. Branch Info Clean Reveal
+      gsap.from(".branch > div", {
+        y: 24, opacity: 0, duration: 0.7, stagger: 0.1, ease: "expo.out",
+        scrollTrigger: { trigger: ".branch", start: "top 86%", once: true }
       });
     });
 
