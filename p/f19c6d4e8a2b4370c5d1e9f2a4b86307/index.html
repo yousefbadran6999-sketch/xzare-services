@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>إيجيتال للألومنيوم | Egytal Aluminum Extrusion — العاشر من رمضان</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <style>
+    :root {
+      --bg: #F1F4F8;
+      --paper: #FFFFFF;
+      --steel: #0D253F;
+      --steel-dark: #081A2E;
+      --silver: #5A6B7C;
+      --line: #D5DEE8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--steel);
+      font-family: 'IBM Plex Sans Arabic', 'Inter', sans-serif;
+      line-height: 1.8;
+      overflow-x: hidden;
+    }
+    body.ltr { direction: ltr; font-family: 'Inter', 'IBM Plex Sans Arabic', sans-serif; }
+    .num { font-variant-numeric: tabular-nums; direction: ltr; unicode-bidi: embed; }
+    a { color: inherit; text-decoration: none; }
+
+    .bar { background: var(--steel); color: #C5D4E4; font-size: 12px; text-align: center; padding: 8px 16px; }
+    header { background: var(--paper); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 40; }
+    .nav { max-width: 1240px; margin: 0 auto; padding: 15px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .logo { font-weight: 700; font-size: 19px; color: var(--steel); }
+    .actions { display: flex; gap: 10px; align-items: center; }
+    .lang { background: var(--bg); border: 1px solid var(--line); padding: 8px 14px; font-weight: 600; font-size: 13px; cursor: pointer; color: var(--steel); }
+    .btn { background: var(--steel); color: #fff; padding: 10px 20px; font-size: 14px; font-weight: 600; border: none; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
+    .btn:hover { background: var(--steel-dark); }
+
+    /* Hero */
+    .hero { max-width: 1240px; margin: 0 auto; padding: 54px 24px 68px; display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 40px; align-items: center; }
+    .eyebrow { color: var(--silver); font-size: 13px; font-weight: 600; margin-bottom: 12px; }
+    .hero h1 { font-size: clamp(30px, 3.9vw, 48px); line-height: 1.35; font-weight: 700; margin-bottom: 18px; }
+    .hero p { color: var(--silver); font-size: 15px; margin-bottom: 26px; }
+    .hero-img { background: var(--paper); border: 1px solid var(--line); padding: 10px; overflow: hidden; }
+    .hero-img img { width: 100%; height: 460px; object-fit: cover; display: block; }
+
+    /* Specs */
+    .wrap { max-width: 1240px; margin: 0 auto; padding: 72px 24px; border-top: 1px solid var(--line); }
+    .sec-head { margin-bottom: 32px; }
+    .sec-head h2 { font-size: clamp(24px, 3vw, 34px); line-height: 1.38; margin-bottom: 8px; }
+    .sec-head p { color: var(--silver); max-width: 560px; }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .spec-box { background: var(--paper); border: 1px solid var(--line); padding: 26px; }
+    .spec-box strong { display: block; font-size: 18px; margin-bottom: 8px; }
+    .spec-box p { font-size: 14px; color: var(--silver); }
+
+    /* Tonnage RFQ */
+    .rfq { background: var(--paper); border: 1px solid var(--line); padding: 36px; display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 34px; }
+    .f-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .field label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; }
+    .field select, .field input { width: 100%; padding: 11px 13px; border: 1px solid var(--line); background: var(--bg); font-family: inherit; font-size: 14px; color: var(--steel); }
+    .full { grid-column: 1 / -1; }
+    .out-card { background: var(--steel); color: #D7E2EE; padding: 28px; display: flex; flex-direction: column; justify-content: space-between; gap: 18px; }
+    .out-card h3 { color: #fff; font-size: 19px; }
+    .o-row { display: flex; justify-content: space-between; padding: 9px 0; border-bottom: 1px solid rgba(255,255,255,0.14); font-size: 14px; }
+    .o-row strong { color: #fff; }
+    .btn-light { background: #fff; color: var(--steel); font-weight: 700; width: 100%; }
+
+    footer { border-top: 1px solid var(--line); padding: 26px 24px; text-align: center; color: var(--silver); font-size: 13px; background: var(--paper); }
+    @media (max-width: 920px) {
+      .hero, .grid-3, .rfq { grid-template-columns: 1fr; }
+      .f-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bar" data-ar="نموذج مقترح من Xzare — ليس الموقع الرسمي لشركة إيجيتال للألومنيوم (العاشر من رمضان)" data-en="Proposed preview by Xzare — Not the official website of Egytal Aluminum (10th of Ramadan City)">نموذج مقترح من Xzare — ليس الموقع الرسمي لشركة إيجيتال للألومنيوم (العاشر من رمضان)</div>
+
+  <header>
+    <div class="nav">
+      <div class="logo" data-ar="إيجيتال للألومنيوم — Egytal" data-en="Egytal Aluminum Extrusion">إيجيتال للألومنيوم — Egytal</div>
+      <div class="actions">
+        <button id="langBtn" class="lang">EN</button>
+        <a href="#rfq" class="btn" data-ar="طلب توريد بالطن" data-en="Request Tonnage RFQ">طلب توريد بالطن</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-copy">
+      <div class="eyebrow" data-ar="مدينة العاشر من رمضان — سحب ودهان قطاعات الألومنيوم" data-en="10th of Ramadan City — Architectural & Industrial Extrusion">مدينة العاشر من رمضان — سحب ودهان قطاعات الألومنيوم</div>
+      <h1 data-ar="سحب ودهان قطاعات الألومنيوم المعمارية والصناعية بسبيكة 6063 المعتمدة." data-en="Precision 6063 Alloy Aluminum Extrusion & Powder Coating for Contractors & Workshops.">سحب ودهان قطاعات الألومنيوم المعمارية والصناعية بسبيكة 6063 المعتمدة.</h1>
+      <p data-ar="توريد قطاعات PS وجامبو وتانجو وقطاعات صناعية مخصصة لورش الألوميتال وشركات المقاولات بدهان إلكتروستاتيك معتمد بألوان RAL وتوريد منتظم من مصنع العاشر." data-en="Consistent supply of architectural and custom industrial aluminum profiles with certified RAL electrostatic powder coating directly from our 10th of Ramadan facility.">توريد قطاعات PS وجامبو وتانجو وقطاعات صناعية مخصصة لورش الألوميتال وشركات المقاولات بدهان إلكتروستاتيك معتمد بألوان RAL وتوريد منتظم من مصنع العاشر.</p>
+      <a href="#rfq" class="btn" data-ar="جهّز طلبية التوريد" data-en="Configure Extrusion Order">جهّز طلبية التوريد</a>
+    </div>
+    <div class="hero-img">
+      <img id="extImg" src="./egytal_extrusion_hero.jpg" alt="قطاعات ألومنيوم مسحوبة ومؤكسدة — إيجيتال العاشر من رمضان" />
+    </div>
+  </section>
+
+  <section class="wrap">
+    <div class="sec-head">
+      <h2 data-ar="المعايير الفنية لخطوط السحب والدهان" data-en="Extrusion & Surface Finishing Standards">المعايير الفنية لخطوط السحب والدهان</h2>
+      <p data-ar="التزام كامل بالأوزان القياسية وسماكة طبقة الدهان لمطابقة اشتراطات الاستشاريين." data-en="Strict dimensional tolerances and coating thickness for architectural consultants and OEMs.">التزام كامل بالأوزان القياسية وسماكة طبقة الدهان لمطابقة اشتراطات الاستشاريين.</p>
+    </div>
+    <div class="grid-3">
+      <div class="spec-box">
+        <strong class="num">Alloy 6063 T5 / T6</strong>
+        <p data-ar="سبائك أولية نقية لضمان مقاومة الالتواء وسهولة التجميع والقص الدقيق." data-en="Primary billet aluminum for high tensile strength and clean machining.">سبائك أولية نقية لضمان مقاومة الالتواء وسهولة التجميع والقص الدقيق.</p>
+      </div>
+      <div class="spec-box">
+        <strong data-ar="دهان إلكتروستاتيك RAL" data-en="RAL Electrostatic Coating">دهان إلكتروستاتيك RAL</strong>
+        <p data-ar="سماكة 60–80 ميكرون مقاومة للأشعة فوق البنفسجية والرطوبة بجميع الدرجات والخشابي." data-en="60–80 micron UV-resistant powder coating across full RAL and wood-grain finishes.">سماكة 60–80 ميكرون مقاومة للأشعة فوق البنفسجية والرطوبة بجميع الدرجات والخشابي.</p>
+      </div>
+      <div class="spec-box">
+        <strong data-ar="سحب اسطمبات خاصة (Custom Dies)" data-en="Custom Industrial Dies">سحب اسطمبات خاصة (Custom Dies)</strong>
+        <p data-ar="إمكانية سحب قطاعات صناعية وهندسية خاصة حسب الرسومات الفنية للعملاء." data-en="Dedicated die extrusion for industrial frames, solar mounting, and OEM profiles.">إمكانية سحب قطاعات صناعية وهندسية خاصة حسب الرسومات الفنية للعملاء.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap" id="rfq">
+    <div class="sec-head">
+      <h2 data-ar="محدد طلب التوريد بالطن (B2B RFQ)" data-en="Tonnage Order & B2B RFQ Builder">محدد طلب التوريد بالطن (B2B RFQ)</h2>
+      <p data-ar="اختر نوع القطاع والكمية واللون لإرسال طلب تسعير مباشر لمبيعات المصنع في العاشر من رمضان." data-en="Specify your profile family, coating, and tonnage to send an instant RFQ via WhatsApp.">اختر نوع القطاع والكمية واللون لإرسال طلب تسعير مباشر لمبيعات المصنع في العاشر من رمضان.</p>
+    </div>
+    <div class="rfq">
+      <div class="f-grid">
+        <div class="field">
+          <label for="profSel" data-ar="فئة القطاع" data-en="Profile Family">فئة القطاع</label>
+          <select id="profSel">
+            <option value="قطاعات معمارية (PS / جامبو / تانجو)">قطاعات معمارية (PS / جامبو / تانجو)</option>
+            <option value="واجهات Curtain Wall / Thermal Break">واجهات Curtain Wall / Thermal Break</option>
+            <option value="قطاعات صناعية / طاقة شمسية">قطاعات صناعية / طاقة شمسية</option>
+            <option value="تشغيل اسطمبة خاصة">تشغيل اسطمبة خاصة</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="coatSel" data-ar="التشطيب السطحي" data-en="Surface Finish">التشطيب السطحي</label>
+          <select id="coatSel">
+            <option value="دهان إلكتروستاتيك (RAL)">دهان إلكتروستاتيك (RAL)</option>
+            <option value="أكسدة (Anodized Silver/Bronze)">أكسدة (Anodized Silver/Bronze)</option>
+            <option value="خام (Mill Finish)">خام (Mill Finish)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="tonSel" data-ar="الكمية المطلوبة (بالطن)" data-en="Order Volume (Tons)">الكمية المطلوبة (بالطن)</label>
+          <select id="tonSel">
+            <option value="0.5 – 2 طن">0.5 – 2 طن</option>
+            <option value="2 – 5 طن">2 – 5 طن</option>
+            <option value="5 – 20 طن (توريد مشروع)">5 – 20 طن (توريد مشروع)</option>
+            <option value="أكثر من 20 طن (عقد سنوي)">أكثر من 20 طن (عقد سنوي)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="lenSel" data-ar="الطول القياسي للعود" data-en="Bar Length">الطول القياسي للعود</label>
+          <select id="lenSel">
+            <option value="6 متر (قياسي)">6 متر (قياسي)</option>
+            <option value="مقاسات مقصوصة حسب الطلب">مقاسات مقصوصة حسب الطلب</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="out-card">
+        <div>
+          <h3 data-ar="ملخص طلبية السحب" data-en="Extrusion RFQ Summary">ملخص طلبية السحب</h3>
+          <div class="o-row"><span data-ar="القطاع" data-en="Profile">القطاع</span><strong id="oProf">—</strong></div>
+          <div class="o-row"><span data-ar="التشطيب" data-en="Finish">التشطيب</span><strong id="oCoat">—</strong></div>
+          <div class="o-row"><span data-ar="الكمية" data-en="Tonnage">الكمية</span><strong id="oTon">—</strong></div>
+          <div class="o-row"><span data-ar="الطول" data-en="Length">الطول</span><strong id="oLen">—</strong></div>
+        </div>
+        <a id="waExt" href="#" target="_blank" rel="noopener" class="btn btn-light" data-ar="إرسال طلب التسعير للمصنع" data-en="Send Factory RFQ on WhatsApp">إرسال طلب التسعير للمصنع</a>
+      </div>
+    </div>
+  </section>
+
+  <footer><span data-ar="إيجيتال للألومنيوم — العاشر من رمضان · واتساب: 01527884355 · نموذج مقترح من Xzare" data-en="Egytal Aluminum — 10th of Ramadan City · WhatsApp: 01527884355 · Proposed preview by Xzare">إيجيتال للألومنيوم — العاشر من رمضان · واتساب: 01527884355 · نموذج مقترح من Xzare</span></footer>
+
+  <script>
+    let lang = 'ar';
+    document.getElementById('langBtn').addEventListener('click', () => {
+      lang = lang === 'ar' ? 'en' : 'ar';
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+      document.body.classList.toggle('ltr', lang === 'en');
+      document.getElementById('langBtn').textContent = lang === 'ar' ? 'EN' : 'عربي';
+      document.querySelectorAll('[data-ar]').forEach(el => el.textContent = el.dataset[lang]);
+    });
+
+    function syncExt() {
+      const p = document.getElementById('profSel').value;
+      const c = document.getElementById('coatSel').value;
+      const t = document.getElementById('tonSel').value;
+      const l = document.getElementById('lenSel').value;
+      document.getElementById('oProf').textContent = p;
+      document.getElementById('oCoat').textContent = c;
+      document.getElementById('oTon').textContent = t;
+      document.getElementById('oLen').textContent = l;
+      const msg = `مساء الخير مصنع إيجيتال للألومنيوم، طلب تسعير توريد قطاعات:\n- القطاع: ${p}\n- التشطيب: ${c}\n- الكمية: ${t}\n- الطول: ${l}`;
+      document.getElementById('waExt').href = `https://wa.me/201527884355?text=${encodeURIComponent(msg)}`;
+    }
+    ['profSel','coatSel','tonSel','lenSel'].forEach(id => document.getElementById(id).addEventListener('change', syncExt));
+    syncExt();
+
+    window.addEventListener('load', () => {
+      if (window.gsap && window.ScrollTrigger) {
+        gsap.registerPlugin(ScrollTrigger);
+        gsap.from('.hero-copy > *', { y: 14, duration: 0.65, stagger: 0.08, ease: 'power2.out' });
+        gsap.to('#extImg', { scale: 1.05, ease: 'none', scrollTrigger: { trigger: '.hero-img', start: 'top bottom', end: 'bottom top', scrub: true } });
+        gsap.utils.toArray('.spec-box, .rfq').forEach(el => {
+          gsap.from(el, { y: 20, opacity: 0, duration: 0.6, ease: 'power2.out', scrollTrigger: { trigger: el, start: 'top 84%', once: true } });
+        });
+      }
+    });
+  </script>
+</body>
+</html>
