@@ -1,78 +1,49 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>شركة الهلالي للنظارات — المنصورة</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet" />
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
-  <style>
-    :root { --bg:#FFFFFF; --soft:#F4F5F7; --ink:#12151C; --blue:#2563EB; --muted:#5A6270; --line:#E2E6EC; }
-    * { box-sizing:border-box; margin:0; padding:0; }
-    body { background:var(--bg); color:var(--ink); font-family:'IBM Plex Sans Arabic',sans-serif; line-height:1.8; overflow-x:hidden; }
-    h1,h2,h3 { font-family:'Alexandria',sans-serif; }
-    .num { font-variant-numeric:tabular-nums; direction:ltr; unicode-bidi:embed; }
-    a { color:inherit; text-decoration:none; }
-    .bar { background:var(--soft); color:var(--muted); font-size:12px; text-align:center; padding:8px 16px; border-bottom:1px solid var(--line); }
-    header { background:#fff; border-bottom:1px solid var(--line); position:sticky; top:0; z-index:40; }
-    .nav { max-width:1200px; margin:0 auto; padding:16px 24px; display:flex; align-items:center; justify-content:space-between; }
-    .brand { font-family:'Alexandria',sans-serif; font-weight:800; font-size:20px; }
-    .brand span { color:var(--blue); }
-    .btn { background:var(--ink); color:#fff; padding:10px 22px; font-size:14px; font-weight:600; border:none; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; }
-    .btn:hover { background:var(--blue); }
-    .hero { max-width:1200px; margin:0 auto; padding:54px 24px 68px; display:grid; grid-template-columns:1.05fr 0.95fr; gap:44px; align-items:center; }
-    .eyebrow { color:var(--blue); font-size:13px; font-weight:700; margin-bottom:12px; }
-    .hero h1 { font-size:clamp(30px,4vw,46px); line-height:1.36; margin-bottom:18px; }
-    .hero p { color:var(--muted); margin-bottom:26px; }
-    .hero-img { background:var(--soft); border:1px solid var(--line); padding:10px; overflow:hidden; }
-    .hero-img img { width:100%; height:430px; object-fit:cover; display:block; }
-    .wrap { max-width:1200px; margin:0 auto; padding:70px 24px; border-top:1px solid var(--line); }
-    .box { background:var(--soft); border:1px solid var(--line); padding:34px; display:grid; grid-template-columns:1.15fr 0.85fr; gap:32px; margin-top:24px; }
-    .f-grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
-    .field label { display:block; font-size:13px; font-weight:600; margin-bottom:6px; }
-    .field select { width:100%; padding:11px; border:1px solid var(--line); background:#fff; font-family:inherit; }
-    .out { background:var(--ink); color:#D5DCE5; padding:26px; display:flex; flex-direction:column; justify-content:space-between; gap:16px; }
-    footer { border-top:1px solid var(--line); padding:26px 24px; text-align:center; color:var(--muted); font-size:13px; }
-    @media (max-width:900px){ .hero,.box{grid-template-columns:1fr;} .f-grid{grid-template-columns:1fr;} }
-  </style>
-</head>
-<body>
-  <div class="bar">نموذج مقترح من Xzare — ليس الموقع الرسمي لشركة الهلالي للنظارات (المنصورة)</div>
-  <header><div class="nav"><div class="brand">الهلالي <span>للنظارات</span></div><a class="btn" href="#lens">اختر عدساتك وإطارك</a></div></header>
-  <section class="hero">
-    <div class="hero-copy">
-      <div class="eyebrow">13 شارع سيدي حالة، متفرع من شارع المدير (خلف النجدة) — المنصورة</div>
-      <h1>نظارات طبية وشمسية أصلية وعدسات عالية النقاء بتفصيل دقيق في المنصورة.</h1>
-      <p>مجموعة واسعة من الشنابر الطبية والشمسية وعدسات الحماية من الشاشات (Blue Cut) والفوتوكروميك مع تجهيز سريع للروشتة الطبية.</p>
-      <a href="#lens" class="btn">جهّز مواصفات نظارتك على واتساب</a>
-    </div>
-    <div class="hero-img"><img id="oImg" src="./hero.jpg" alt="نظارات طبية وشمسية — الهلالي للنظارات المنصورة" /></div>
-  </section>
-  <section class="wrap" id="lens">
-    <h2 style="font-size:30px;">محدد العدسة والشنبر المناسب</h2>
-    <div class="box">
-      <div class="f-grid">
-        <div class="field"><label for="t">نوع النظارة</label><select id="t"><option value="نظارة طبية + عدسات">نظارة طبية + عدسات</option><option value="نظارة شمسية بولارايزد">نظارة شمسية بولارايزد</option><option value="عدسات لاصقة طبية / ملونة">عدسات لاصقة طبية / ملونة</option></select></div>
-        <div class="field"><label for="c">طبقة الحماية</label><select id="c"><option value="Blue Cut للحماية من الشاشات">Blue Cut للحماية من الشاشات</option><option value="فوتوكروميك (تتغير في الشمس)">فوتوكروميك (تتغير في الشمس)</option><option value="مضغوطة للمقاسات العالية">مضغوطة للمقاسات العالية</option></select></div>
-      </div>
-      <div class="out">
-        <div><h3 style="color:#fff; margin-bottom:10px;">ملخص الطلب</h3><p id="oL" style="font-size:14px;"></p></div>
-        <a id="waO" href="#" target="_blank" rel="noopener" class="btn" style="background:var(--blue); width:100%;">ارسل الروشتة أو الاستفسار عبر واتساب</a>
-      </div>
-    </div>
-  </section>
-  <footer>شركة الهلالي للنظارات — 13 شارع سيدي حالة، خلف النجدة، المنصورة · ت: <span class="num">01016164333</span> · نموذج مقترح من Xzare</footer>
-  <script>
-    function sync(){
-      const t=document.getElementById('t').value, c=document.getElementById('c').value;
-      document.getElementById('oL').textContent=`${t} · ${c}`;
-      document.getElementById('waO').href=`https://wa.me/201016164333?text=${encodeURIComponent(`مساء الخير شركة الهلالي للنظارات بالمنصورة، أرغب في الاستفسار عن:\n- النوع: ${t}\n- العدسة: ${c}`)}`;
-    }
-    ['t','c'].forEach(id=>document.getElementById(id).addEventListener('change',sync)); sync();
-    window.addEventListener('load',()=>{ if(window.gsap&&window.ScrollTrigger){ gsap.registerPlugin(ScrollTrigger); gsap.from('.hero-copy > *',{y:14,duration:0.65,stagger:0.08}); gsap.to('#oImg',{scale:1.05,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}}); } });
-  </script>
-</body>
-</html>
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>الهلالي للنظارات — المنصورة</title>
+<meta name="description" content="نظارات طبية وشمسية وعدسات في المنصورة. 13 شارع سيدي حالة، خلف النجدة.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}html{overflow-x:clip}body{font:400 17px/1.9 Alexandria,sans-serif;color:#13202e;background:#eef1f3;overflow-x:clip;-webkit-font-smoothing:antialiased}a{color:inherit;text-decoration:none}button,input{font:inherit;color:inherit}button{background:none;border:0;cursor:pointer}img{display:block;max-width:100%}h1,h2,h3{font-weight:600;line-height:1.3}:focus-visible{outline:2px solid currentColor;outline-offset:5px}
+:root{--px:clamp(20px,4.5vw,72px)}
+.top{position:absolute;inset:0 0 auto;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:24px var(--px);color:#fff}.top b{font-weight:700;font-size:23px}.top a{background:#fff;color:#13202e;padding:10px 24px;border-radius:30px;font-size:16px;transition:background .25s}.top a:hover{background:#f2c889}
+.hero{height:260vh;background:#0c1420}.pin{position:sticky;top:0;height:100svh;overflow:hidden;touch-action:pan-y}
+.sc{position:absolute;inset:0;background:50% 60%/cover}.blur{inset:-3%;background-image:url(scene-blur.webp)}
+.gl{position:absolute;top:0;left:0;transform-origin:0 0;will-change:transform;width:var(--w);aspect-ratio:var(--ar)}.gl>img{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;filter:drop-shadow(0 22px 26px #0008)}
+.ls{position:absolute;inset:0;overflow:hidden;-webkit-mask:url(lens.webp) 0 0/100% 100%;mask:url(lens.webp) 0 0/100% 100%}.ls>.sc{inset:auto;top:0;left:0;transform-origin:0 0;will-change:transform}
+.full{background-image:url(scene.webp);opacity:0}.ls .sc{background-image:url(scene.webp)}
+.shade{position:absolute;inset:auto 0 0;height:60%;background:linear-gradient(#0c142000,#0c1420d9);pointer-events:none}
+.hc{position:absolute;inset-inline:var(--px);bottom:7vh;color:#fff;display:flex;justify-content:space-between;align-items:end;gap:40px;pointer-events:none}.hc h1{font-size:clamp(40px,6.3vw,104px);line-height:1.22}.hc p{max-width:34ch;color:#dde4ea}
+.hc2{position:absolute;inset-inline:var(--px);bottom:9vh;color:#fff;opacity:0;text-align:center;font-size:clamp(28px,4.4vw,70px);font-weight:600;line-height:1.4}
+.lab{padding:clamp(80px,10vw,160px) var(--px) 0}.lab h2{font-size:clamp(34px,4.6vw,76px)}.lab>p{max-width:52ch;margin-top:12px;color:#4a5866}
+.stage{position:relative;margin-top:44px;height:min(60vh,680px);overflow:hidden;border-radius:26px;background:#9cb7cc}.stage .day{background-image:url(day.webp);transition:filter .5s}
+.stage .gl{left:50%;top:50%;translate:-50% -50%;--w:min(72%,900px)}.stage .tint{position:absolute;inset:0;-webkit-mask:url(lens.webp) 0 0/100% 100%;mask:url(lens.webp) 0 0/100% 100%;transition:background .5s,backdrop-filter .5s}
+.opts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.opts button{padding:13px 26px;border-radius:40px;background:#fff;transition:background .25s,color .25s}.opts button:hover{background:#dbe3e9}.opts [aria-pressed=true]{background:#13202e;color:#fff}
+.say{display:grid;grid-template-columns:1fr 1fr;gap:20px 60px;align-items:center;margin-top:22px;min-height:96px}.say p{max-width:54ch}.sun{display:flex;align-items:center;gap:18px;visibility:hidden}.sun.on{visibility:visible}.sun input{flex:1;accent-color:#c77d23;height:34px}
+.bench{margin-top:clamp(90px,11vw,180px);position:relative;height:100vh;min-height:600px;overflow:hidden;color:#fff;background:#0c1420}.bench img{position:absolute;inset:-12% 0;width:100%;height:124%;object-fit:cover}.bench::after{content:"";position:absolute;inset:0;background:linear-gradient(270deg,#0c1420e0,#0c142000 65%)}.bench div{position:absolute;z-index:2;inset-inline-start:var(--px);top:50%;transform:translateY(-50%);max-width:min(560px,86vw)}.bench h2{font-size:clamp(34px,4.6vw,74px);margin-bottom:18px}
+.ord{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(40px,7vw,120px);padding:clamp(80px,10vw,160px) var(--px)}.ord h2{font-size:clamp(34px,4.4vw,72px);margin-bottom:34px}.ord fieldset{border:0;padding:0;margin-bottom:28px}.ord legend{padding:0;color:#4a5866;margin-bottom:10px}.ord .opts{margin:0}.ord label{display:block;color:#4a5866}.ord input[name=n]{display:block;width:100%;border:0;border-bottom:1.5px solid #13202e;background:none;min-height:50px;color:#13202e;border-radius:0}.go{display:inline-block;margin-top:30px;background:#1c7c45;color:#fff;padding:16px 38px;border-radius:40px;transition:background .25s}.go:hover{background:#14643a}
+.adr{align-self:end}.adr p{font-size:clamp(21px,2vw,30px);line-height:1.7}.adr a{display:inline-block;margin-top:18px;border-bottom:1.5px solid}
+footer{padding:26px var(--px);border-top:1px solid #13202e22;font-size:14px;color:#4a5866}
+@media(max-width:860px){.hc{flex-direction:column;align-items:start;gap:10px;bottom:5vh}.hc p{font-size:16px}.say,.ord{grid-template-columns:1fr}.stage{height:58vh;border-radius:18px}.stage .gl{--w:92%}.opts button{padding:11px 19px}.bench::after{background:linear-gradient(#0c142000 20%,#0c1420e8 75%)}.bench div{top:auto;bottom:6vh;transform:none}.bench img{object-position:30% 50%}}
+</style></head><body>
+<header class="top"><b>الهلالي</b><a href="#order">جهّز نظارتك</a></header>
+<main><section class="hero"><div class="pin"><div class="sc blur"></div><div class="gl" id="g"><div class="ls"><div class="sc" id="in"></div></div><img src="frame.webp" alt="نظارة طبية سوداء بتوضّح المشهد وراها"></div><div class="sc full" id="full"></div><div class="shade"></div><div class="hc"><h1>المنصورة<br>أوضح من هنا</h1><p>نظارات طبية وشمسية وعدسات بتفصيل دقيق، في شارع سيدي حالة خلف النجدة.</p></div><div class="hc2">وكل التفاصيل اللي كانت فايتاك</div></div></section>
+<section class="lab"><h2>جرّب العدسة قبل ما تختارها</h2><p>كل عدسة بتغيّر اللي بتشوفه. اختار نوع وشوف الفرق جوه النظارة.</p><div class="stage"><div class="sc day" id="day"></div><div class="gl"><div class="tint" id="tint"></div><img src="frame.webp" alt=""></div></div><div class="opts" id="lens" role="group" aria-label="نوع العدسة"></div><div class="say"><p id="txt" aria-live="polite"></p><label class="sun" id="sun"><span>ظل</span><input type="range" min="0" max="100" value="80" aria-label="قوة الشمس"><span>شمس</span></label></div></section>
+<section class="bench"><img src="bench.webp" alt="تركيب عدسة في إطار نظارة، صورة توضيحية" loading="lazy"><div><h2>روشتتك تتنفّذ بالمللي</h2><p>ابعت صورة الكشف، نرشّح لك العدسة المناسبة لمقاسك ونجهّز النظارة على الإطار اللي تختاره.</p></div></section>
+<section class="ord" id="order"><div><h2>جهّز طلبك</h2><fieldset><legend>محتاج إيه؟</legend><div class="opts" id="kind"></div></fieldset><fieldset><legend>العدسة</legend><div class="opts" id="lens2"></div></fieldset><label>اسمك<input name="n" autocomplete="name"></label><a class="go" id="go" target="_blank" rel="noopener">ابعت على واتساب</a></div><div class="adr"><p>13 شارع سيدي حالة، متفرع من شارع المدير، خلف النجدة، المنصورة</p><a href="tel:+201016164333"><bdi dir="ltr">01016164333</bdi></a></div></section></main>
+<footer>نموذج مقترح من XZARE، وليس الموقع الرسمي لشركة الهلالي للنظارات. الصور توضيحية.</footer>
+<script>
+const $=s=>document.querySelector(s),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const AR=1713/569,LX=.2533,LY=.514;document.documentElement.style.setProperty('--ar',AR);
+const g=$('#g'),inn=$('#in'),hero=$('.hero'),pin=$('.pin');let W,H,w,x=null,y,tx,ty,last=-9e9;
+function size(){W=pin.clientWidth;H=pin.clientHeight;w=Math.min(W*(W<861?.94:.56),900);g.style.setProperty('--w',w+'px');inn.style.width=W+'px';inn.style.height=H+'px';if(x===null){x=tx=W*.5;y=ty=H*(W<861?.36:.38)}}size();addEventListener('resize',size);
+pin.addEventListener('pointermove',e=>{const r=pin.getBoundingClientRect();tx=e.clientX-r.left;ty=e.clientY-r.top;last=performance.now()});
+const cl=(v,a,b)=>Math.min(b,Math.max(a,v)),ease=t=>t*t*t;
+function draw(t=0){const r=hero.getBoundingClientRect();if(r.bottom>0){const p=cl(-r.top/(r.height-H),0,1);if(!calm&&performance.now()-last>2200){tx=W*(.5+Math.sin(t/2600)*(W<861?.06:.16));ty=H*((W<861?.36:.38)+Math.cos(t/3300)*.05)}const k=calm?1:.085;x+=(tx-x)*k;y+=(ty-y)*k;
+const z=ease(cl(p/.72,0,1)),s=1+z*9,h=w/AR,m=cl(p/.2,0,1),cx=x+(W*.5-x)*m,cy=y+(H*.45-y)*m,fx=.5+(LX-.5)*m,fy=.5+(LY-.5)*m,X=cx-fx*w*s,Y=cy-fy*h*s;
+g.style.transform=`translate(${X}px,${Y}px) scale(${s})`;inn.style.transform=`scale(${1/s}) translate(${-X}px,${-Y}px)`;$('#full').style.opacity=cl((p-.62)/.12,0,1);$('.hc').style.opacity=1-cl(p/.16,0,1);$('.hc2').style.opacity=cl((p-.76)/.1,0,1)}
+const b=$('.bench'),q=b.getBoundingClientRect();if(!calm&&q.top<innerHeight&&q.bottom>0)b.firstElementChild.style.transform=`translateY(${(q.top/innerHeight)*-9}%)`;if(!calm)requestAnimationFrame(draw)}draw();if(calm)addEventListener('scroll',()=>draw(),{passive:true});
+const L=[['عدسة شفافة','رؤية طبيعية من غير أي لون، مناسبة للقراءة والاستخدام اليومي.','#ffffff00','none'],['Blue Cut','بتقلل الضوء الأزرق بتاع الموبايل والكمبيوتر، والصورة بتدفى سنّة بسيطة.','#ffc86a30','none'],['فوتوكروميك','شفافة في الضل وبتغمق لوحدها في الشمس. حرّك المؤشر وشوفها.','','none'],['بولارايزد','بتكسر الوهج اللي راجع من المية والأسفلت، والألوان بتبان أعمق.','#1d2b2566','contrast(1.25) saturate(1.3) brightness(.8)'],['مضغوطة','أرفع وأخف للمقاسات العالية، والرؤية فيها شفافة زي العادية.','#ffffff00','none']];
+let c=0,c2=0,k=0;const K=['نظارة طبية','نظارة شمسية','عدسات لاصقة'],R=$('#sun input');
+function mk(box,a,f){a.forEach((t,i)=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.onclick=()=>f(i);$(box).append(b)})}
+mk('#lens',L.map(l=>l[0]),i=>{c=c2=i;up()});mk('#lens2',L.map(l=>l[0]),i=>{c2=i;up()});mk('#kind',K,i=>{k=i;up()});
+function up(){const pr=(q,i)=>[...$(q).children].forEach((b,j)=>b.setAttribute('aria-pressed',i===j));pr('#lens',c);pr('#lens2',c2);pr('#kind',k);$('#txt').textContent=L[c][1];const s=R.value/100,T=$('#tint');T.style.background=c===2?`rgba(38,32,30,${s*.68})`:L[c][2];T.style.backdropFilter=T.style.webkitBackdropFilter=L[c][3];$('#sun').classList.toggle('on',c===2);$('#day').style.filter=c===2?`brightness(${.6+s*.5})`:'';$('#go').href='https://wa.me/201016164333?text='+encodeURIComponent(`السلام عليكم، عايز أجهّز من الهلالي للنظارات:\n- النوع: ${K[k]}\n- العدسة: ${L[c2][0]}\n- الاسم: ${$('[name=n]').value||'-'}\nوهبعت صورة الكشف هنا.`)}R.oninput=up;$('[name=n]').oninput=up;up();
+</script></body></html>
