@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>اليسر للتسويق والاستثمار العقاري — المنصورة | نموذج معاينة</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --sand: #f6f3ee;
+      --paper: #ffffff;
+      --slate: #14191f;
+      --muted: #5a626b;
+      --bronze: #9a7b4f;
+      --hairline: #e2dcd2;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; background: var(--sand); color: var(--slate);
+      font-family: "Cairo", system-ui, sans-serif; line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    .preview-bar {
+      background: var(--slate); color: #e9e4dc; font-size: 12px;
+      text-align: center; padding: 8px 16px; letter-spacing: 0.02em;
+    }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      max-width: 1240px; margin: 0 auto; padding: 20px 28px;
+      border-bottom: 1px solid var(--hairline);
+    }
+    .brand { display: flex; flex-direction: column; }
+    .brand strong { font-family: "Amiri", serif; font-size: 24px; line-height: 1.1; }
+    .brand span { font-size: 12px; color: var(--muted); }
+    .nav-links { display: flex; gap: 24px; align-items: center; font-size: 14px; }
+    @media (max-width: 780px) { .nav-links a.hide-m { display: none; } }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 11px 22px; font-size: 14px; font-weight: 600; cursor: pointer;
+      border: 1px solid var(--slate); background: transparent; color: var(--slate);
+      transition: all .2s ease;
+    }
+    .btn:hover { background: var(--slate); color: var(--paper); }
+    .btn-dark { background: var(--slate); color: var(--paper); }
+    .btn-dark:hover { background: var(--bronze); border-color: var(--bronze); }
+
+    /* Asymmetric Swiss Split Hero */
+    .split-hero {
+      max-width: 1240px; margin: 0 auto;
+      display: grid; grid-template-columns: 1.05fr 1fr; min-height: 78vh;
+      border-bottom: 1px solid var(--hairline);
+    }
+    @media (max-width: 900px) { .split-hero { grid-template-columns: 1fr; min-height: auto; } }
+    .hero-copy {
+      padding: 64px 28px 56px 48px; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    @media (max-width: 900px) { .hero-copy { padding: 40px 24px; } }
+    .tag { color: var(--bronze); font-size: 13px; font-weight: 700; letter-spacing: 0.06em; margin-bottom: 16px; }
+    h1 {
+      font-family: "Amiri", serif; font-size: clamp(36px, 4.6vw, 58px);
+      line-height: 1.15; margin: 0 0 20px; font-weight: 700;
+    }
+    .hero-sub { color: var(--muted); font-size: 16px; max-width: 48ch; margin: 0 0 32px; }
+    .hero-img { position: relative; min-height: 420px; overflow: hidden; }
+    .hero-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .hero-caption {
+      position: absolute; bottom: 0; inset-inline: 0; padding: 18px 24px;
+      background: linear-gradient(to top, rgba(20,25,31,0.78), transparent);
+      color: #f6f3ee; font-size: 13px; display: flex; justify-content: space-between;
+    }
+
+    /* Quick District Filter Bar */
+    .filter-strip {
+      display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px;
+    }
+    .chip {
+      padding: 8px 16px; font: inherit; font-size: 13px; font-weight: 600;
+      border: 1px solid var(--hairline); background: var(--paper); color: var(--slate);
+      cursor: pointer; transition: all .15s ease;
+    }
+    .chip.active, .chip:hover { background: var(--slate); color: var(--paper); border-color: var(--slate); }
+
+    .section { max-width: 1240px; margin: 0 auto; padding: 72px 28px; border-bottom: 1px solid var(--hairline); }
+    .sec-head { display: flex; justify-content: space-between; align-items: end; flex-wrap: wrap; gap: 16px; margin-bottom: 36px; }
+    h2 { font-family: "Amiri", serif; font-size: clamp(28px, 3.4vw, 40px); margin: 0; line-height: 1.2; }
+
+    /* Architectural Table-Grid Listings */
+    .listings {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 28px;
+    }
+    .unit { background: var(--paper); border: 1px solid var(--hairline); display: flex; flex-direction: column; }
+    .unit-media { aspect-ratio: 16/10; overflow: hidden; background: #ded7cc; }
+    .unit-media img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s ease; }
+    .unit:hover .unit-media img { transform: scale(1.03); }
+    .unit-body { padding: 24px; flex: 1; display: flex; flex-direction: column; }
+    .unit-loc { font-size: 12px; color: var(--bronze); font-weight: 700; margin-bottom: 6px; }
+    .unit h3 { font-size: 19px; margin: 0 0 10px; }
+    .unit-specs {
+      display: flex; gap: 16px; font-size: 13px; color: var(--muted);
+      padding: 12px 0; border-top: 1px solid var(--hairline); border-bottom: 1px solid var(--hairline);
+      margin-bottom: 18px;
+    }
+    .unit-foot { margin-top: auto; display: flex; justify-content: space-between; align-items: center; }
+
+    /* Interactive Installment Calculator */
+    .calc-wrap {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center;
+      background: var(--paper); border: 1px solid var(--hairline); padding: 40px;
+    }
+    @media (max-width: 820px) { .calc-wrap { grid-template-columns: 1fr; padding: 24px; } }
+    .field { display: grid; gap: 6px; margin-bottom: 18px; font-size: 14px; font-weight: 600; }
+    input[type="range"] { accent-color: var(--bronze); width: 100%; }
+    input[type="text"], select {
+      font: inherit; padding: 10px 12px; border: 1px solid var(--hairline); background: var(--sand);
+    }
+    .calc-result {
+      background: var(--slate); color: #f6f3ee; padding: 32px;
+    }
+    .calc-big { font-family: "Amiri", serif; font-size: 40px; color: #e2c697; margin: 8px 0 18px; }
+    .calc-row { display: flex; justify-content: space-between; padding: 10px 0; border-top: 1px solid rgba(255,255,255,0.12); font-size: 14px; }
+
+    footer {
+      max-width: 1240px; margin: 0 auto; padding: 36px 28px;
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px;
+      font-size: 13px; color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="preview-bar">نموذج معاينة خاص لشركة اليسر للتسويق والاستثمار العقاري (توريل الجديدة — المنصورة) · تصميم وتطوير XZARE</div>
+
+  <header class="nav">
+    <div class="brand">
+      <strong>اليسر العقارية</strong>
+      <span>توريل الجديدة · المنصورة</span>
+    </div>
+    <nav class="nav-links">
+      <a class="hide-m" href="#units">الوحدات المتاحة</a>
+      <a class="hide-m" href="#calculator">حاسبة الأقساط</a>
+      <a class="btn btn-dark" href="#visit">احجز معاينة</a>
+    </nav>
+  </header>
+
+  <section class="split-hero">
+    <div class="hero-copy">
+      <div>
+        <div class="tag">استشارات واستثمار عقاري · المنصورة</div>
+        <h1>وحدات مختارة بعناية في أرقى أحياء المنصورة.</h1>
+        <p class="hero-sub">
+          شقق سكنية، مقرات إدارية، واستثمار عقاري موثوق في توريل الجديدة، حي الجامعة، المشاية، والمنصورة الجديدة — بمعاينة فعلية وأوراق قانونية كاملة.
+        </p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;">
+          <a class="btn btn-dark" href="#units">تصفح الوحدات</a>
+          <a class="btn" href="#calculator">احسب قسطك الشهري</a>
+        </div>
+      </div>
+      <div style="display:flex;gap:32px;padding-top:32px;border-top:1px solid var(--hairline);margin-top:36px;font-size:13px;">
+        <div><strong style="display:block;font-size:20px;font-family:'Amiri',serif;">توريل الجديدة</strong><span style="color:var(--muted);">مقر الشركة الرئيسي</span></div>
+        <div><strong style="display:block;font-size:20px;font-family:'Amiri',serif;">معاينة فورية</strong><span style="color:var(--muted);">تنسيق يومي مع المستشار</span></div>
+      </div>
+    </div>
+    <div class="hero-img">
+      <img src="./hero_tower.jpg" alt="واجهة برج سكني حديث في المنصورة" />
+      <div class="hero-caption"><span>مشروعات سكنية وإدارية مختارة</span><span>المنصورة · الدقهلية</span></div>
+    </div>
+  </section>
+
+  <section class="section" id="units">
+    <div class="sec-head">
+      <div>
+        <div class="tag">كتالوج استرشادي قابل للتحديث اليومي</div>
+        <h2>أحدث الفرص العقارية</h2>
+      </div>
+      <div class="filter-strip" id="filters">
+        <button class="chip active" data-area="all">الكل</button>
+        <button class="chip" data-area="toriel">توريل الجديدة</button>
+        <button class="chip" data-area="university">حي الجامعة</button>
+        <button class="chip" data-area="newmansoura">المنصورة الجديدة</button>
+      </div>
+    </div>
+    <div class="listings" id="unitGrid"></div>
+  </section>
+
+  <section class="section" id="calculator">
+    <div class="calc-wrap">
+      <div>
+        <div class="tag">أداة تفاعلية للعملاء</div>
+        <h2 style="margin-bottom:14px;">حاسبة المقدم والأقساط</h2>
+        <p style="color:var(--muted);margin:0 0 24px;font-size:14px;">اختر قيمة الوحدة التقريبية ونسبة المقدم لمعرفة القسط الشهري التقديري قبل المعاينة.</p>
+        <div class="field">
+          <span>سعر الوحدة: <strong id="priceVal">3,200,000 ج.م</strong></span>
+          <input id="priceRange" type="range" min="1500000" max="12000000" step="100000" value="3200000" />
+        </div>
+        <div class="field">
+          <span>نسبة المقدم: <strong id="downVal">20%</strong></span>
+          <input id="downRange" type="range" min="10" max="50" step="5" value="20" />
+        </div>
+        <div class="field">
+          <span>مدة التقسيط: <strong id="yearsVal">5 سنوات</strong></span>
+          <input id="yearsRange" type="range" min="2" max="8" step="1" value="5" />
+        </div>
+      </div>
+      <div class="calc-result">
+        <div style="font-size:13px;opacity:.75;">القسط الشهري التقديري</div>
+        <div class="calc-big" id="monthlyOut">42,667 ج.م</div>
+        <div class="calc-row"><span>قيمة المقدم</span><strong id="downOut">640,000 ج.م</strong></div>
+        <div class="calc-row"><span>المتبقي للتقسيط</span><strong id="remOut">2,560,000 ج.م</strong></div>
+        <div class="calc-row"><span>إجمالي عدد الأقساط</span><strong id="monthsOut">60 شهر</strong></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="visit">
+    <div style="max-width:600px;">
+      <div class="tag">حجز معاينة مباشرة</div>
+      <h2 style="margin-bottom:12px;">تواصل مع مستشار اليسر العقارية</h2>
+      <p style="color:var(--muted);margin:0 0 24px;font-size:14px;">اكتب المنطقة والمساحة المطلوبة وسيتم تحويل طلبك فوراً على واتساب الشركة لتحديد موعد المعاينة.</p>
+      <form id="visitForm" style="display:grid;gap:14px;">
+        <input id="vName" type="text" required placeholder="الاسم بالكامل" />
+        <select id="vArea">
+          <option value="توريل الجديدة">توريل الجديدة</option>
+          <option value="حي الجامعة">حي الجامعة</option>
+          <option value="المشاية السفلية">المشاية السفلية</option>
+          <option value="المنصورة الجديدة">المنصورة الجديدة</option>
+        </select>
+        <input id="vNote" type="text" placeholder="المساحة المطلوبة أو نوع الوحدة (سكني / إداري)" />
+        <button class="btn btn-dark" type="submit">تأكيد طلب المعاينة عبر واتساب</button>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    <span>اليسر للتسويق والاستثمار العقاري — توريل الجديدة، الإمام الشافعي، المنصورة</span>
+    <span>نموذج عرض مقترح من XZARE (<bdi>xzare.pages.dev</bdi>)</span>
+  </footer>
+
+  <script>
+    const units = [
+      { area: "toriel", loc: "توريل الجديدة · شارع الإمام الشافعي", title: "شقة بانورامية تشطيب سوبر لوكس", sqm: "185 م²", rooms: "3 غرف + ريسيبشن", floor: "الدور السادس", img: "./interior_penthouse.jpg" },
+      { area: "university", loc: "حي الجامعة · امتداد جيهان", title: "مقر إداري / عيادة بواجهة رئيسية", sqm: "140 م²", rooms: "4 قاعات + استقبال", floor: "الدور الثاني", img: "./hero_tower.jpg" },
+      { area: "newmansoura", loc: "المنصورة الجديدة · المرحلة الأولى", title: "دوبلكس بإطلالة مفتوحة وتراس خاص", sqm: "240 م²", rooms: "4 غرف نوم", floor: "أرضي + أول", img: "./interior_penthouse.jpg" }
+    ];
+    const grid = document.getElementById("unitGrid");
+    function render(filter) {
+      grid.innerHTML = "";
+      units.filter(u => filter === "all" || u.area === filter).forEach(u => {
+        const el = document.createElement("article");
+        el.className = "unit";
+        el.innerHTML = `
+          <div class="unit-media"><img src="${u.img}" alt="${u.title}" loading="lazy"></div>
+          <div class="unit-body">
+            <div class="unit-loc">${u.loc}</div>
+            <h3>${u.title}</h3>
+            <div class="unit-specs"><span>${u.sqm}</span><span>${u.rooms}</span><span>${u.floor}</span></div>
+            <div class="unit-foot">
+              <span style="font-size:13px;color:var(--muted);">متاح للمعاينة</span>
+              <a class="btn" href="#visit">اطلب التفاصيل</a>
+            </div>
+          </div>`;
+        grid.appendChild(el);
+      });
+    }
+    render("all");
+    document.querySelectorAll(".chip").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".chip").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        render(btn.dataset.area);
+      });
+    });
+
+    const pR = document.getElementById("priceRange"), dR = document.getElementById("downRange"), yR = document.getElementById("yearsRange");
+    function fmt(n) { return Math.round(n).toLocaleString("en-US") + " ج.م"; }
+    function recalc() {
+      const price = +pR.value, downPct = +dR.value, yrs = +yR.value;
+      const down = price * (downPct / 100), rem = price - down, months = yrs * 12;
+      document.getElementById("priceVal").textContent = fmt(price);
+      document.getElementById("downVal").textContent = downPct + "%";
+      document.getElementById("yearsVal").textContent = yrs + " سنوات";
+      document.getElementById("downOut").textContent = fmt(down);
+      document.getElementById("remOut").textContent = fmt(rem);
+      document.getElementById("monthsOut").textContent = months + " شهر";
+      document.getElementById("monthlyOut").textContent = fmt(rem / months);
+    }
+    [pR, dR, yR].forEach(el => el.addEventListener("input", recalc));
+    recalc();
+
+    document.getElementById("visitForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const msg = `السلام عليكم، طلب معاينة من الموقع — الاسم: ${document.getElementById("vName").value} | المنطقة: ${document.getElementById("vArea").value} | التفاصيل: ${document.getElementById("vNote").value || "عام"}`;
+      window.open("https://wa.me/201099637990?text=" + encodeURIComponent(msg), "_blank", "noopener");
+    });
+  </script>
+</body>
+</html>
