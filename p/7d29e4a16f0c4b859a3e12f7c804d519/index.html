@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>مصنع البدر للبلاستيك — المنطقة الصناعية أ، العبور | نموذج مقترح من Xzare</title>
+  <meta name="description" content="مصنع البدر للبلاستيك — حلول الحقن والنفخ والتعبئة الصناعية للشركات والمصدرين في المنطقة الصناعية أ، مدينة العبور." />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --white: #ffffff;
+      --cool: #f4f5f7;
+      --steel: #0f1b2b;
+      --ink: #111827;
+      --muted: #4b5563;
+      --cobalt: #1d4ed8;
+      --cobalt-dark: #1e40af;
+      --line: #e2e6ec;
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0; width: 100%; overflow-x: clip;
+      background: var(--white); color: var(--ink);
+      font-family: "IBM Plex Sans Arabic", "Inter", system-ui, sans-serif;
+      font-size: 16px; line-height: 1.75;
+      font-variant-numeric: tabular-nums;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+    button { font: inherit; }
+    button:focus-visible, a:focus-visible { outline: 2px solid var(--cobalt); outline-offset: 2px; }
+
+    .notice-bar {
+      background: var(--steel); color: #cbd5e1; font-size: 12px;
+      text-align: center; padding: 8px 16px;
+    }
+
+    header {
+      position: sticky; top: 0; z-index: 30;
+      background: rgba(255,255,255,0.96); backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav {
+      max-width: 1320px; margin-inline: auto; padding: 16px 32px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    }
+    .brand { display: flex; flex-direction: column; }
+    .brand strong { font-size: 19px; font-weight: 700; color: var(--steel); line-height: 1.2; }
+    .brand span { font-size: 12px; color: var(--muted); }
+    .nav-right { display: flex; align-items: center; gap: 24px; font-size: 14px; font-weight: 600; }
+    .nav-right a.lnk:hover { color: var(--cobalt); }
+    @media (max-width: 780px) { .nav { padding: 14px 20px; } .nav-right a.lnk { display: none; } }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      min-height: 44px; padding: 10px 22px; font-size: 14px; font-weight: 600;
+      border-radius: 4px; border: 1px solid var(--line); background: var(--white); color: var(--steel);
+      cursor: pointer; transition: all .2s var(--ease);
+    }
+    .btn:hover { border-color: var(--steel); }
+    .btn-primary { background: var(--cobalt); border-color: var(--cobalt); color: var(--white); }
+    .btn-primary:hover { background: var(--cobalt-dark); border-color: var(--cobalt-dark); color: var(--white); }
+
+    /* Swiss Architectural Split Hero */
+    .hero {
+      max-width: 1320px; margin-inline: auto;
+      display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+      border-bottom: 1px solid var(--line);
+    }
+    @media (max-width: 920px) { .hero { grid-template-columns: 1fr; } }
+    .hero-copy {
+      padding: 72px 32px 64px 48px; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    @media (max-width: 920px) { .hero-copy { padding: 40px 20px; } }
+    h1 {
+      font-size: clamp(32px, 4.2vw, 52px); font-weight: 700; color: var(--steel);
+      line-height: 1.32; margin: 0 0 20px;
+    }
+    .hero-lead { font-size: 17px; color: var(--muted); line-height: 1.8; max-width: 48ch; margin: 0 0 32px; }
+    .hero-media { position: relative; overflow: hidden; min-height: 480px; background: var(--cool); }
+    .hero-media img { width: 100%; height: 100%; object-fit: cover; will-change: transform; }
+
+    /* Precision Technical Spec Table Band */
+    .section { max-width: 1320px; margin-inline: auto; padding: 84px 32px; border-bottom: 1px solid var(--line); }
+    @media (max-width: 760px) { .section { padding: 56px 20px; } }
+    h2 { font-size: clamp(26px, 3.2vw, 38px); font-weight: 700; color: var(--steel); line-height: 1.35; margin: 0 0 12px; }
+    .sub { color: var(--muted); max-width: 56ch; margin: 0 0 40px; }
+
+    .cap-table {
+      width: 100%; border-collapse: collapse; background: var(--white);
+      border-top: 2px solid var(--steel);
+    }
+    .cap-table th, .cap-table td {
+      text-align: start; padding: 18px 16px; border-bottom: 1px solid var(--line); font-size: 15px;
+    }
+    .cap-table th { color: var(--muted); font-weight: 600; background: var(--cool); font-size: 13px; }
+    @media (max-width: 680px) {
+      .cap-table thead { display: none; }
+      .cap-table tr { display: grid; padding: 12px 0; border-bottom: 1px solid var(--line); }
+      .cap-table td { border: none; padding: 4px 0; }
+    }
+
+    /* Product Showcase Split */
+    .prod-split {
+      display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: 56px; align-items: center;
+    }
+    @media (max-width: 880px) { .prod-split { grid-template-columns: 1fr; gap: 28px; } }
+    .prod-frame { overflow: hidden; background: var(--cool); border: 1px solid var(--line); }
+    .prod-frame img { width: 100%; aspect-ratio: 16/11; object-fit: cover; will-change: transform; }
+    .spec-list { list-style: none; padding: 0; margin: 24px 0 0; border-top: 1px solid var(--line); }
+    .spec-list li {
+      padding: 14px 0; border-bottom: 1px solid var(--line);
+      display: flex; justify-content: space-between; gap: 16px; font-size: 15px;
+    }
+    .spec-list span { color: var(--muted); }
+
+    /* SIGNATURE ELEMENT: Interactive B2B Polymer & MOQ RFQ Spec Estimator */
+    .rfq-band { background: var(--cool); }
+    .rfq-grid {
+      display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: 44px; align-items: start;
+    }
+    @media (max-width: 880px) { .rfq-grid { grid-template-columns: 1fr; } }
+    .opt-block { margin-bottom: 24px; }
+    .opt-lbl { display: block; font-size: 14px; font-weight: 700; color: var(--steel); margin-bottom: 10px; }
+    .opt-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+    .pill {
+      min-height: 44px; padding: 8px 16px; font-size: 14px; font-weight: 600;
+      border: 1px solid var(--line); background: var(--white); color: var(--ink);
+      border-radius: 4px; cursor: pointer; transition: all .18s ease;
+    }
+    .pill:hover { border-color: var(--steel); }
+    .pill.active { background: var(--steel); border-color: var(--steel); color: var(--white); }
+
+    .rfq-sheet {
+      background: var(--white); border: 1px solid var(--line); border-top: 3px solid var(--cobalt);
+      padding: 32px 28px;
+    }
+    .rfq-row {
+      display: flex; justify-content: space-between; gap: 12px; padding: 12px 0;
+      border-bottom: 1px solid var(--line); font-size: 14px;
+    }
+    .rfq-row span { color: var(--muted); }
+
+    footer {
+      max-width: 1320px; margin-inline: auto; padding: 32px;
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+      font-size: 13px; color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="notice-bar" data-i18n="notice">نموذج مقترح من Xzare، مش الموقع الرسمي — مخصص لمصنع البدر للبلاستيك (المنطقة الصناعية أ، العبور)</div>
+
+  <header>
+    <div class="nav">
+      <div class="brand">
+        <strong data-i18n="brand">مصنع البدر للبلاستيك</strong>
+        <span data-i18n="brandSub">المنطقة الصناعية أ · مدينة العبور</span>
+      </div>
+      <div class="nav-right">
+        <a class="lnk" href="#capabilities" data-i18n="navCap">قدرات الإنتاج</a>
+        <a class="lnk" href="#products" data-i18n="navProd">المنتجات</a>
+        <button class="btn" id="langToggle" type="button">EN</button>
+        <a class="btn btn-primary" href="#rfq" data-i18n="navRfq">طلب عرض سعر (RFQ)</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <div>
+          <h1 data-i18n="h1">تصنيع وتوريد عبوات ومستلزمات البلاستيك الصناعي بدقة إنتاجية عالية.</h1>
+          <p class="hero-lead" data-i18n="lead">
+            شريك التوريد الصناعي للمصانع وشركات الأغذية والكيماويات من المنطقة الصناعية أ بالعبور — خامات HDPE و PP مطابقة للمواصفات وطلبات توريد منتظمة.
+          </p>
+          <div style="display:flex;gap:12px;flex-wrap:wrap;">
+            <a class="btn btn-primary" href="#rfq" data-i18n="ctaRfq">جهّز طلب عرض السعر الفني</a>
+            <a class="btn" href="#capabilities" data-i18n="ctaCap">مواصفات خطوط الإنتاج</a>
+          </div>
+        </div>
+        <div style="display:flex;gap:32px;padding-top:28px;border-top:1px solid var(--line);margin-top:36px;font-size:13px;color:var(--muted);">
+          <div><strong style="color:var(--steel);display:block;font-size:16px;" data-i18n="locTitle">المنطقة الصناعية أ</strong><span data-i18n="locSub">مدينة العبور، مصر</span></div>
+          <div><strong style="color:var(--steel);display:block;font-size:16px;" data-i18n="waTitle"><bdi>01226405890</bdi></strong><span data-i18n="waSub">مبيعات المصانع والتوريد</span></div>
+        </div>
+      </div>
+      <div class="hero-media">
+        <img id="factoryHeroImg" src="./factory_hero.jpg" width="1200" height="800" fetchpriority="high" alt="خط إنتاج حقن وتشكيل بلاستيك صناعي حديث" />
+      </div>
+    </section>
+
+    <section class="section" id="capabilities">
+      <h2 class="js-up" data-i18n="capTitle">قدرات الإنتاج والمواصفات</h2>
+      <p class="sub js-up" data-i18n="capSub">تفاصيل الخطوط والشهادات الفعلية والحد الأدنى للطلب [يتأكد مع العميل] وتُحدّث من إدارة المصنع.</p>
+      <table class="cap-table js-up">
+        <thead>
+          <tr>
+            <th data-i18n="th1">خط الإنتاج / العملية</th>
+            <th data-i18n="th2">الخامات المدعومة</th>
+            <th data-i18n="th3">التطبيقات الصناعية</th>
+            <th data-i18n="th4">التخصيص والكميات</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong data-i18n="r1c1">حقن البلاستيك (Injection Molding)</strong></td>
+            <td><bdi>PP / HDPE / ABS</bdi></td>
+            <td data-i18n="r1c3">صناديق نقل، أغطية محكمة، قطع ومكونات صناعية</td>
+            <td data-i18n="r1c4">ألوان مخصصة وقوالب حسب الطلب [يتأكد مع العميل]</td>
+          </tr>
+          <tr>
+            <td><strong data-i18n="r2c1">نفخ العبوات (Blow Molding)</strong></td>
+            <td><bdi>HDPE / LDPE</bdi></td>
+            <td data-i18n="r2c3">جراكن، عبوات زيوت وكيماويات، عبوات غذائية</td>
+            <td data-i18n="r2c4">أحجام متعددة بسماكات قياسية [يتأكد مع العميل]</td>
+          </tr>
+          <tr>
+            <td><strong data-i18n="r3c1">توريد وتعاقدات شهرية (B2B Supply)</strong></td>
+            <td data-i18n="r3c2">خامات أولية معتمدة</td>
+            <td data-i18n="r3c3">توريد مجدول للمصانع وشركات التعبئة والتصدير</td>
+            <td data-i18n="r3c4">تعاقدات سنوية وشحن للمناطق الصناعية</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="section" id="products">
+      <div class="prod-split">
+        <div class="prod-frame">
+          <img id="productsImg" src="./plastic_products.jpg" width="900" height="620" loading="lazy" alt="عبوات وجراكن وصناديق بلاستيك صناعي HDPE و PP" />
+        </div>
+        <div class="js-up">
+          <h2 data-i18n="prodTitle">عبوات ومستلزمات مطابقة لخطوط التعبئة</h2>
+          <p class="sub" style="margin-bottom:0;" data-i18n="prodSub">
+            ثبات الوزن والسماكة وجودة الغلق يمنع الهالك على خطوط التعبئة ويوفر تكلفة التشغيل لشركاء التوريد.
+          </p>
+          <ul class="spec-list">
+            <li><span data-i18n="sp1k">خامات غذائية وصناعية</span><strong data-i18n="sp1v">Food-Grade &amp; Industrial [يتأكد مع العميل]</strong></li>
+            <li><span data-i18n="sp2k">ضبط الجودة</span><strong data-i18n="sp2v">اختبار إحكام الغلق والوزن لكل دفعة</strong></li>
+            <li><span data-i18n="sp3k">التوريد والشحن</span><strong data-i18n="sp3v">العبور، العاشر، بدر، وجميع المحافظات</strong></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="rfq-band" id="rfq">
+      <div class="section" style="border-bottom:none;">
+        <div class="rfq-grid">
+          <div class="js-up">
+            <h2 data-i18n="rfqTitle">حدّد مواصفات طلب التوريد (RFQ)</h2>
+            <p class="sub" data-i18n="rfqSub">اختر الخامة والعملية والكمية التقديرية لتجهيز رسالة مواصفات فنية واضحة لمبيعات مصنع البدر.</p>
+
+            <div class="opt-block">
+              <span class="opt-lbl" data-i18n="o1">1. نوع الخامة (Polymer)</span>
+              <div class="opt-pills" data-k="material">
+                <button class="pill active" type="button" data-v="HDPE (بولي إيثيلين عالي الكثافة)">HDPE</button>
+                <button class="pill" type="button" data-v="PP (بولي بروبيلين)">PP</button>
+                <button class="pill" type="button" data-v="LDPE (بولي إيثيلين منخفض الكثافة)">LDPE</button>
+                <button class="pill" type="button" data-v="غير محدد (استشارة المصنع)">استشارة فنية</button>
+              </div>
+            </div>
+
+            <div class="opt-block">
+              <span class="opt-lbl" data-i18n="o2">2. خط الإنتاج المطلوب</span>
+              <div class="opt-pills" data-k="process">
+                <button class="pill active" type="button" data-v="نفخ عبوات وجراكن">نفخ عبوات وجراكن</button>
+                <button class="pill" type="button" data-v="حقن صناديق وقطع بلاستيك">حقن صناديق وقطع</button>
+                <button class="pill" type="button" data-v="أغطية ومستلزمات تعبئة">أغطية ومستلزمات</button>
+              </div>
+            </div>
+
+            <div class="opt-block">
+              <span class="opt-lbl" data-i18n="o3">3. الكمية الشهرية التقديرية</span>
+              <div class="opt-pills" data-k="qty">
+                <button class="pill active" type="button" data-v="500 كجم – 2 طن">500 كجم – 2 طن</button>
+                <button class="pill" type="button" data-v="2 طن – 10 طن">2 – 10 طن</button>
+                <button class="pill" type="button" data-v="أكثر من 10 طن / تعاقد سنوي">10+ طن (تعاقد)</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="rfq-sheet js-up">
+            <strong style="font-size:19px;color:var(--steel);display:block;margin-bottom:16px;" data-i18n="sheetHead">ملخص المواصفات الفنية (RFQ)</strong>
+            <div class="rfq-row"><span data-i18n="rk1">الخامة</span><strong id="outMat">HDPE (بولي إيثيلين عالي الكثافة)</strong></div>
+            <div class="rfq-row"><span data-i18n="rk2">العملية</span><strong id="outProc">نفخ عبوات وجراكن</strong></div>
+            <div class="rfq-row"><span data-i18n="rk3">الكمية التقديرية</span><strong id="outQty">500 كجم – 2 طن</strong></div>
+            <div class="rfq-row"><span data-i18n="rk4">المصنع</span><strong>مصنع البدر — المنطقة الصناعية أ، العبور</strong></div>
+            <button class="btn btn-primary" id="sendRfqBtn" type="button" style="width:100%;margin-top:24px;" data-i18n="sendRfq">
+              إرسال طلب عرض السعر عبر واتساب المصنع
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>مصنع البدر للبلاستيك — المنطقة الصناعية أ، العبور</span>
+    <a href="https://xzare.pages.dev/" target="_blank" rel="noopener">نموذج مقترح من Xzare (<bdi>xzare.pages.dev</bdi>)</a>
+  </footer>
+
+  <script>
+    const rfq = {
+      material: "HDPE (بولي إيثيلين عالي الكثافة)",
+      process: "نفخ عبوات وجراكن",
+      qty: "500 كجم – 2 طن"
+    };
+    document.querySelectorAll(".opt-pills").forEach(grp => {
+      const k = grp.dataset.k;
+      grp.querySelectorAll(".pill").forEach(btn => {
+        btn.addEventListener("click", () => {
+          grp.querySelectorAll(".pill").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          rfq[k] = btn.dataset.v;
+          document.getElementById("outMat").textContent = rfq.material;
+          document.getElementById("outProc").textContent = rfq.process;
+          document.getElementById("outQty").textContent = rfq.qty;
+        });
+      });
+    });
+
+    document.getElementById("sendRfqBtn").addEventListener("click", () => {
+      const msg = `السلام عليكم، طلب عرض سعر توريد (RFQ) لمصنع البدر للبلاستيك:\n- الخامة: ${rfq.material}\n- خط الإنتاج: ${rfq.process}\n- الكمية التقديرية: ${rfq.qty}`;
+      window.open("https://wa.me/201226405890?text=" + encodeURIComponent(msg), "_blank", "noopener");
+    });
+
+    // Bilingual AR/EN Switch for Export Buyers
+    const enDict = {
+      notice: "Proposed preview by Xzare (Not the official website) — Al Badr Plastics Factory, Obour City",
+      brand: "Al Badr Plastics", brandSub: "Industrial Zone A · Obour City, Egypt",
+      navCap: "Capabilities", navProd: "Products", navRfq: "Request Quote (RFQ)",
+      h1: "Precision industrial plastic molding & packaging supply.",
+      lead: "Reliable B2B manufacturing partner from Industrial Zone A, Obour City — supplying HDPE & PP containers, crates, and custom injection parts for Egyptian & export factories.",
+      ctaRfq: "Build Technical RFQ", ctaCap: "Production Capabilities",
+      locTitle: "Industrial Zone A", locSub: "Obour City, Cairo, Egypt", waSub: "Factory B2B Sales",
+      capTitle: "Production Capabilities & Specs", capSub: "Exact machinery capacities, certifications, and MOQs [to be confirmed with client].",
+      th1: "Process", th2: "Polymers", th3: "Industrial Applications", th4: "Customization",
+      r1c1: "Injection Molding", r1c3: "Industrial crates, tight-seal caps, technical components", r1c4: "Custom colors & molds [TBC]",
+      r2c1: "Blow Molding", r2c3: "Jerrycans, chemical & food-grade containers", r2c4: "Multiple capacities & wall thicknesses [TBC]",
+      r3c1: "Contract B2B Supply", r3c2: "Certified virgin resins", r3c3: "Scheduled supply for packaging & export lines", r3c4: "Annual contracts & nationwide delivery",
+      prodTitle: "Consistent specs built for high-speed filling lines",
+      prodSub: "Uniform wall thickness, reliable sealing, and batch weight consistency reduce line waste.",
+      sp1k: "Grades", sp1v: "Food-Grade & Industrial [TBC]",
+      sp2k: "Quality Control", sp2v: "Seal integrity & batch weight checks",
+      sp3k: "Logistics", sp3v: "Obour, 10th of Ramadan, Badr & Export",
+      rfqTitle: "Configure Technical RFQ", rfqSub: "Select polymer, process, and estimated monthly volume to send a structured inquiry.",
+      o1: "1. Polymer Material", o2: "2. Manufacturing Process", o3: "3. Estimated Monthly Volume",
+      sheetHead: "Technical RFQ Summary", rk1: "Polymer", rk2: "Process", rk3: "Volume", rk4: "Factory",
+      sendRfq: "Send Technical RFQ via WhatsApp"
+    };
+    const arCache = {};
+    document.querySelectorAll("[data-i18n]").forEach(el => { arCache[el.dataset.i18n] = el.innerHTML; });
+    let lang = "ar";
+    document.getElementById("langToggle").addEventListener("click", () => {
+      lang = lang === "ar" ? "en" : "ar";
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+      document.getElementById("langToggle").textContent = lang === "ar" ? "EN" : "عربي";
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        if (enDict[el.dataset.i18n]) el.innerHTML = lang === "ar" ? arCache[el.dataset.i18n] : enDict[el.dataset.i18n];
+      });
+    });
+
+    window.addEventListener("DOMContentLoaded", () => {
+      if (!window.gsap || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      gsap.registerPlugin(ScrollTrigger);
+      gsap.to("#factoryHeroImg", {
+        yPercent: 10, scale: 1.08, ease: "none",
+        scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true }
+      });
+      gsap.from("#productsImg", {
+        clipPath: "inset(0 0 16% 0)", scale: 1.08, duration: 1.05, ease: "expo.out",
+        scrollTrigger: { trigger: ".prod-frame", start: "top 84%", once: true }
+      });
+      gsap.utils.toArray(".js-up").forEach(el => {
+        gsap.from(el, { y: 28, opacity: 0, duration: 0.8, ease: "expo.out", scrollTrigger: { trigger: el, start: "top 86%", once: true } });
+      });
+    });
+  </script>
+</body>
+</html>
