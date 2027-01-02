@@ -1,139 +1,16 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>المجموعة القانونية المصرية الإماراتية — الإسكندرية</title>
-  <meta name="description" content="المجموعة القانونية المصرية الإماراتية — صياغة العقود التجارية والعقارية، تأسيس الشركات، والتقاضي والتحكيم باحترافية وسرية تامة.">
-  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@500;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
-  <style>
-    :root { --bg:#101114; --surface:#1A1C21; --ink:#F6F4EE; --muted:#A3A098; --accent:#CFA14A; --border:rgba(207,161,74,0.22); --btn-ink:#111111; }
-    * { box-sizing:border-box; margin:0; padding:0; } html { scroll-behavior:smooth; }
-    body { background:var(--bg); color:var(--ink); font-family:'IBM Plex Sans Arabic',system-ui,sans-serif; line-height:1.85; overflow-x:hidden; }
-    .wrap { width:min(1180px,92vw); margin-inline:auto; }
-    nav { position:sticky; top:0; z-index:40; background:rgba(15,17,20,0.84); backdrop-filter:blur(12px); border-bottom:1px solid var(--border); }
-    .nav-inner { display:flex; align-items:center; justify-content:space-between; padding:16px 0; gap:16px; }
-    .brand { font-family:'Amiri',serif; font-size:clamp(1.2rem,2vw,1.55rem); font-weight:700; color:var(--ink); text-decoration:none; line-height:1.4; }
-    .nav-links { display:flex; align-items:center; gap:22px; }
-    .nav-links a { color:var(--muted); text-decoration:none; font-size:0.95rem; }
-    .nav-cta { background:var(--accent); color:var(--btn-ink)!important; padding:9px 18px; border-radius:999px; font-weight:700; }
-    .hero { padding:clamp(44px,6vw,84px) 0 clamp(40px,5vw,72px); }
-    .hero-grid { display:grid; grid-template-columns:1.1fr 0.9fr; gap:clamp(28px,4vw,56px); align-items:center; }
-    .hero-top-grid { display:grid; grid-template-columns:1.25fr 0.85fr; gap:clamp(24px,4vw,48px); align-items:end; margin-bottom:34px; }
-    .eyebrow { display:inline-block; color:var(--accent); font-weight:700; font-size:0.92rem; margin-bottom:14px; }
-    h1 { font-family:'Amiri',serif; font-size:clamp(2rem,4vw,3.3rem); line-height:1.38; font-weight:800; margin-bottom:18px; }
-    h2 { font-family:'Amiri',serif; font-size:clamp(1.6rem,2.8vw,2.3rem); line-height:1.4; font-weight:700; margin-bottom:12px; }
-    h3 { font-family:'Amiri',serif; font-size:1.22rem; line-height:1.45; margin-bottom:8px; }
-    .sub { color:var(--muted); font-size:1.04rem; max-width:56ch; margin-bottom:24px; }
-    .cta-row { display:flex; flex-wrap:wrap; gap:12px; margin-bottom:22px; }
-    .btn-primary,.btn-ghost { display:inline-flex; align-items:center; justify-content:center; padding:13px 24px; border-radius:12px; font-weight:700; text-decoration:none; cursor:pointer; border:none; font-family:inherit; font-size:0.97rem; transition:transform .2s ease; }
-    .btn-primary { background:var(--accent); color:var(--btn-ink); }
-    .btn-ghost { background:transparent; color:var(--ink); border:1px solid var(--border); }
-    .btn-primary:hover,.btn-ghost:hover { transform:translateY(-2px); }
-    .meta-strip { display:flex; flex-wrap:wrap; gap:18px; padding-top:18px; border-top:1px solid var(--border); color:var(--muted); font-size:0.92rem; }
-    .meta-strip strong { color:var(--ink); }
-    .hero-frame,.hero-wide-frame { border-radius:20px; overflow:hidden; border:1px solid var(--border); background:var(--surface); }
-    .hero-frame img { width:100%; aspect-ratio:4/3; object-fit:cover; display:block; }
-    .hero-wide-frame img { width:100%; aspect-ratio:21/9; object-fit:cover; display:block; }
-    section { padding:clamp(48px,6vw,84px) 0; border-top:1px solid var(--border); }
-    .feats-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:22px; margin-top:32px; }
-    .feat-card { background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:28px 24px; }
-    .feat-num { color:var(--accent); font-weight:800; font-size:0.95rem; margin-bottom:12px; }
-    .feat-card p { color:var(--muted); font-size:0.96rem; }
-    .tool-box { background:var(--surface); border:1px solid var(--border); border-radius:22px; padding:clamp(24px,4vw,44px); }
-    .picks-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:14px; margin:26px 0; }
-    .pick-card { text-align:right; background:var(--bg); color:var(--ink); border:1px solid var(--border); border-radius:14px; padding:18px; cursor:pointer; font-family:inherit; display:flex; flex-direction:column; gap:8px; transition:border-color .2s ease,transform .2s ease; }
-    .pick-card:hover { border-color:var(--accent); transform:translateY(-2px); }
-    .pick-card.active { border-color:var(--accent); box-shadow:0 0 0 2px var(--accent); }
-    .pick-cat { font-size:0.8rem; color:var(--accent); font-weight:700; }
-    .pick-title { font-size:1rem; font-weight:700; line-height:1.5; }
-    .pick-state { font-size:0.84rem; color:var(--muted); margin-top:auto; }
-    .pick-card.active .pick-state { color:var(--accent); font-weight:700; }
-    .tool-bar { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:16px; padding-top:20px; border-top:1px solid var(--border); }
-    .tool-input { flex:1; min-width:220px; padding:12px 16px; border-radius:10px; border:1px solid var(--border); background:var(--bg); color:var(--ink); font-family:inherit; font-size:0.96rem; }
-    footer { padding:36px 0; border-top:1px solid var(--border); color:var(--muted); font-size:0.9rem; }
-    .foot-flex { display:flex; flex-wrap:wrap; justify-content:space-between; gap:14px; }
-    .demo-note { margin-top:14px; font-size:0.82rem; opacity:0.8; }
-    @media (max-width:860px) { .hero-grid,.hero-top-grid,.feats-grid { grid-template-columns:1fr; } .nav-links a:not(.nav-cta) { display:none; } .hero-wide-frame img { aspect-ratio:16/10; } }
-  </style>
-</head>
-<body>
-  <nav><div class="wrap nav-inner"><a href="#" class="brand">المجموعة القانونية المصرية الإماراتية</a><div class="nav-links"><a href="#features">لماذا نحن</a><a href="#interactive-tool">اطلب الآن</a><a href="https://wa.me/201019378881" target="_blank" rel="noopener" class="nav-cta">واتساب مباشر</a></div></div></nav>
-  
-  <header class="hero">
-    <div class="wrap hero-grid">
-      <div>
-        <p class="eyebrow">المندرة بحري • شارع جمال عبد الناصر • الإسكندرية</p>
-        <h1>استشارات قانونية، قضايا شركات، وعقود استثمارية برؤية إقليمية</h1>
-        <p class="sub">المجموعة القانونية المصرية الإماراتية — صياغة العقود التجارية والعقارية، تأسيس الشركات، والتقاضي والتحكيم باحترافية وسرية تامة.</p>
-        <div class="cta-row"><a href="#interactive-tool" class="btn-primary">احجز استشارة قانونية سرية مع فريق المجموعة</a><a href="https://wa.me/201019378881" target="_blank" rel="noopener" class="btn-ghost">واتساب: 01019378881</a></div>
-        <div class="meta-strip"><span><strong>المدينة:</strong> الإسكندرية</span><span><strong>العنوان:</strong> المندرة بحري، متفرع من شارع جمال عبد الناصر، مبنى عروس دمشق، الإسكندرية</span></div>
-      </div>
-      <div class="hero-frame"><img src="./hero.jpg" alt="المجموعة القانونية المصرية الإماراتية" loading="eager"></div>
-    </div>
-  </header>
-  <section id="features"><div class="wrap"><p class="eyebrow">ما يميز المجموعة القانونية المصرية الإماراتية</p><h2>جودة فعلية تفرق معاك من أول تعامل</h2><div class="feats-grid">
-        <article class="feat-card reveal-up">
-          <div class="feat-num">01</div>
-          <h3>خبرة قانونية في القضايا التجارية والعقارية</h3>
-          <p>حماية استباقية لحقوقك عبر صياغة عقود محكمة.</p>
-        </article>
-        <article class="feat-card reveal-up">
-          <div class="feat-num">02</div>
-          <h3>سرية تامة وخصوصية كاملة للموكلين</h3>
-          <p>تنظيم دقيق للملفات والمواعيد الاستشارية.</p>
-        </article>
-        <article class="feat-card reveal-up">
-          <div class="feat-num">03</div>
-          <h3>سهولة حجز الاستشارة الحضورية أو الأونلاين</h3>
-          <p>تواصل مباشر مع إدارة المكتب عبر واتساب.</p>
-        </article></div></div></section>
-  <section id="interactive-tool"><div class="wrap"><div class="tool-box reveal-up"><p class="eyebrow">تواصل سريع ومباشر</p><h2>احجز استشارة قانونية سرية مع فريق المجموعة</h2><p class="sub">اختر بندًا واحدًا أو أكثر وسيتم تجهيز رسالة واتساب منظمة ومباشرة إلى المجموعة القانونية المصرية الإماراتية.</p><div class="picks-grid">
-        <button type="button" class="pick-card" data-label="صياغة ومراجعة العقود التجارية وعقود الاستثمار والشراكة" onclick="togglePick(this)">
-          <span class="pick-cat">عقود وشركات</span>
-          <span class="pick-title">صياغة ومراجعة العقود التجارية وعقود الاستثمار والشراكة</span>
-          <span class="pick-state">اختيار +</span>
-        </button>
-        <button type="button" class="pick-card" data-label="تسجيل وتأمين الملكية والعقود العقارية" onclick="togglePick(this)">
-          <span class="pick-cat">قانون عقاري</span>
-          <span class="pick-title">تسجيل وتأمين الملكية والعقود العقارية</span>
-          <span class="pick-state">اختيار +</span>
-        </button>
-        <button type="button" class="pick-card" data-label="التقاضي والتمثيل القانوني أمام المحاكم" onclick="togglePick(this)">
-          <span class="pick-cat">تقاضي</span>
-          <span class="pick-title">التقاضي والتمثيل القانوني أمام المحاكم</span>
-          <span class="pick-state">اختيار +</span>
-        </button>
-        <button type="button" class="pick-card" data-label="استشارة قانونية للمصريين بالخارج والمستثمرين" onclick="togglePick(this)">
-          <span class="pick-cat">استشارات دولية</span>
-          <span class="pick-title">استشارة قانونية للمصريين بالخارج والمستثمرين</span>
-          <span class="pick-state">اختيار +</span>
-        </button></div><div class="tool-bar"><input id="clientNote" class="tool-input" type="text" placeholder="أضف ملاحظة أو موعد مناسب (اختياري)..."><button type="button" class="btn-primary" onclick="sendToWhatsApp()">إرسال الطلب عبر واتساب</button></div></div></div></section>
-  <footer><div class="wrap"><div class="foot-flex"><div><strong>المجموعة القانونية المصرية الإماراتية</strong> — المندرة بحري، متفرع من شارع جمال عبد الناصر، مبنى عروس دمشق، الإسكندرية</div><div>هاتف / واتساب: <a href="https://wa.me/201019378881" style="color:var(--accent);text-decoration:none;">01019378881</a></div></div><p class="demo-note">نموذج عرض أولي مُصمم خصيصًا لـ المجموعة القانونية المصرية الإماراتية — جميع البيانات والصور قابلة للتحديث بمحتوى النشاط الرسمي عند الاعتماد.</p></div></footer>
-  <script>
-    const selected = new Set();
-    function togglePick(el) {
-      const lbl = el.dataset.label;
-      if (selected.has(lbl)) { selected.delete(lbl); el.classList.remove('active'); el.querySelector('.pick-state').textContent = 'اختيار +'; }
-      else { selected.add(lbl); el.classList.add('active'); el.querySelector('.pick-state').textContent = 'تم الاختيار ✓'; }
-    }
-    function sendToWhatsApp() {
-      const note = (document.getElementById('clientNote').value || '').trim();
-      const chosen = selected.size ? Array.from(selected).join(' + ') : 'استفسار عام عن الخدمات المتاحة';
-      const txt = `السلام عليكم المجموعة القانونية المصرية الإماراتية، مهتم بـ: ${chosen}${note ? ' — ملاحظة: ' + note : ''}`;
-      window.open('https://wa.me/201019378881?text=' + encodeURIComponent(txt), '_blank', 'noopener');
-    }
-    window.addEventListener('DOMContentLoaded', () => {
-      if (window.gsap && window.ScrollTrigger) {
-        gsap.registerPlugin(ScrollTrigger);
-        gsap.from('.hero-frame, .hero-wide-frame', { y: 18, duration: 0.7, ease: 'power2.out' });
-        gsap.utils.toArray('.reveal-up').forEach((el) => {
-          gsap.from(el, { y: 26, opacity: 0, duration: 0.65, ease: 'power2.out', scrollTrigger: { trigger: el, start: 'top 86%', once: true } });
-        });
-      }
-    });
-  </script>
-</body>
-</html>
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><title>المجموعة القانونية المصرية الإماراتية — المندرة</title><link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet"><style>*{box-sizing:border-box;margin:0}html{overflow-x:clip;scroll-behavior:smooth}body{overflow-x:clip;-webkit-font-smoothing:antialiased}a{color:inherit;text-decoration:none}button,input,select{font:inherit;color:inherit;border-radius:0}button{background:none;border:0;cursor:pointer}img{display:block;max-width:100%}:focus-visible{outline:2px solid currentColor;outline-offset:4px}:root{--px:clamp(20px,5vw,84px)}
+body{font:400 20px/1.8 Amiri,serif;background:#16352c;color:#f3ead8}h1,h2{font-weight:700;line-height:1.45}footer{padding:24px var(--px);display:flex;flex-wrap:wrap;gap:4px 40px;justify-content:space-between;font-size:14px}.fm label{flex:1 1 200px}.fm select,.fm input{display:block;width:100%;min-height:54px;border:0;border-bottom:1.5px solid;background:none}.go{transition:.2s;text-align:center;display:inline-block} .fm{display:flex;flex-wrap:wrap;gap:28px;align-items:end;padding:clamp(46px,5.6vw,90px) var(--px)}
+.h{position:relative;overflow:hidden;height:76svh;min-height:440px;cursor:crosshair;background:#e9e1d0}.h .sg{position:absolute;left:50%;top:50%;width:max(100vw,135.2svh);aspect-ratio:16/9;transform:translate(-50%,-50%)}.sg img{position:absolute;left:0;top:0;width:100%;height:100%;max-width:none}#c{position:absolute;inset:0;width:100%;height:100%;mix-blend-mode:multiply;touch-action:pan-y}.h header{position:absolute;z-index:3;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding:12px var(--px);background:#16352c;font-weight:700;font-size:21px;gap:20px}.h header a{font-size:19px;border-bottom:1px solid;white-space:nowrap}.cl{position:absolute;z-index:3;left:var(--px);bottom:20px;background:#16352c;color:#f3ead8;padding:6px 26px}
+.t{padding:clamp(28px,3.4vw,56px) var(--px);display:grid;grid-template-columns:1.3fr 1fr;gap:4vw;align-items:end}.t h1{font-size:clamp(46px,6.6vw,122px);line-height:1.3}
+.s{background:#f3ead8;color:#16352c;display:grid;grid-template-columns:repeat(4,1fr)}.s button{color:#16352c;text-align:start;padding:clamp(30px,4vw,66px) 26px;transition:.3s}.s button+button{border-inline-start:1px solid #16352c40}.s b{display:block;font-weight:700;font-size:clamp(27px,2.4vw,42px);line-height:1.5}.s button:hover{background:#e5d8bc}.s [aria-pressed=true]{background:#b08a45;color:#14251f}
+.fm input{color:#f3ead8}.go{background:#b08a45;color:#14251f;font-weight:700;padding:11px 42px}.go:hover{background:#f3ead8}
+@media(max-width:800px){.h{height:58svh}.t,.s{grid-template-columns:1fr}.t{gap:6px}.s button{padding:20px}.s button+button{border:0;border-top:1px solid #16352c40}.h header{font-size:16px}}
+</style></head><body><main><section class="h" id="h"><div class="sg"><img src="pen.webp" alt="قلم حبر على ورقة عقد فاضية، صورة توضيحية"></div><canvas id="c" aria-label="مساحة توقيع تجريبية"></canvas><header><span>المجموعة القانونية المصرية الإماراتية</span><a href="#fm">احجز استشارة</a></header><button type="button" class="cl" id="x">امسح ووقّع بنفسك</button></section><section class="t"><h1>وقّع وانت مطمّن</h1><p>نراجع العقد بند بند قبل ما القلم يلمس الورق. استشارة حضورية أو أونلاين، بسرية كاملة.</p></section>
+<section class="s" id="s"></section><section class="fm" id="fm"><label>موضوع الاستشارة<input id="a"></label><label>الاسم<input id="n" autocomplete="name"></label><a class="go" target="_blank" rel="noopener">احجز على واتساب</a></section></main><footer><span>مبنى عروس دمشق، متفرع من شارع جمال عبد الناصر، المندرة بحري، الإسكندرية</span><bdi dir="ltr">01019378881</bdi><span>نموذج مقترح من XZARE، وليس الموقع الرسمي. الصور توضيحية</span></footer>
+<script>const $=s=>document.querySelector(s),rm=matchMedia("(prefers-reduced-motion:reduce)").matches,v=s=>$(s).value||"—",cl=x=>Math.max(0,Math.min(1,x)),wa=(n,t)=>$(".go").href="https://wa.me/"+n+"?text="+encodeURIComponent(t),mk=(box,a,f)=>a.map((x,i)=>{const b=document.createElement("button");b.type="button";b.innerHTML=x;b.onclick=()=>f(i);$(box).append(b);return b}),pr=(B,i)=>B.forEach((b,j)=>b.setAttribute("aria-pressed",j===i));
+const K=[['عقود وشركات','تجارة واستثمار وشراكة'],['عقارات','تسجيل وتأمين الملكية'],['تقاضي','تمثيل قانوني أمام المحاكم'],['للمصريين بالخارج','وللمستثمرين']],B=mk('#s',K.map(x=>'<b>'+x[0]+'</b>'+x[1]),i=>{k=i;up()});let k=0;function up(){pr(B,k);wa('201019378881','السلام عليكم المجموعة القانونية:\n- بخصوص: '+K[k][0]+'\n- الموضوع: '+v('#a')+'\n- الاسم: '+v('#n'))}document.addEventListener('input',up);up();
+const c=$('#c'),g=c.getContext('2d'),h=$('#h');let S=1,pn=0,q=null,lw=3,an=1;const Z=()=>{S=Math.min(2,devicePixelRatio||1);c.width=h.offsetWidth*S;c.height=h.offsetHeight*S;g.lineCap=g.lineJoin='round';g.strokeStyle='#14246b'};Z();function seg(a,b,w){g.lineWidth=w*S;g.beginPath();g.moveTo(a[0]*S,a[1]*S);g.lineTo(b[0]*S,b[1]*S);g.stroke()}
+const at=u=>{const W=h.offsetWidth,H=h.offsetHeight,w=Math.max(W,H*16/9),s=w/1000*(W<801?.62:1),x0=W<801?W*.6:W/2-w/2+w*.395,y0=H*(W<801?.74:.74),x=x0-u*s*172,a=u*Math.PI*9,am=(1-u)*34+6;return[x+Math.sin(a)*s*am*.62,y0+Math.cos(a*.94)*s*am*(u>.82?.25:1)-Math.sin(u*3.1)*s*22+(u>.82?(u-.82)*s*90:0)]};
+function auto(){an=1;let u=0,p=at(0),l=performance.now();(function f(t){if(!an)return;const d=Math.min(100,t-l);l=t;const e=Math.min(1,u+d/2600);while(u<e){u=Math.min(e,u+.0025);const n=at(u),D=Math.hypot(n[0]-p[0],n[1]-p[1]);lw+=(Math.max(1.3,5.2-D*.55)-lw)*.2;seg(p,n,lw);p=n}if(u<1)requestAnimationFrame(f)})(l)}
+if(rm){let p=at(0);for(let u=0;u<1;u+=.0025){const n=at(u);seg(p,n,2.6);p=n}}else setTimeout(auto,700);const cr=()=>{an=0;g.clearRect(0,0,c.width,c.height)};$('#x').onclick=cr;let sz=h.offsetWidth;addEventListener('resize',()=>{if(h.offsetWidth!==sz){sz=h.offsetWidth;cr();Z()}});
+const P=e=>{const r=c.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};c.onpointerdown=e=>{if(an)cr();pn=1;q=P(e);c.setPointerCapture(e.pointerId)};c.onpointermove=e=>{if(!pn)return;const n=P(e),D=Math.hypot(n[0]-q[0],n[1]-q[1]);lw+=(Math.max(1.4,5-D*.16)-lw)*.3;seg(q,n,lw);q=n};c.onpointerup=c.onpointercancel=()=>pn=0</script></body></html>
