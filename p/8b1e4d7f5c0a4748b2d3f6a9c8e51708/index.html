@@ -1,93 +1,17 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>كامبس تورز للسياحة (Campus Tours) — المنصورة</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet" />
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
-  <style>
-    :root { --bg:#F4F8FC; --paper:#FFFFFF; --navy:#0B2545; --sky:#0284C7; --muted:#52667D; --line:#D9E5F0; }
-    * { box-sizing:border-box; margin:0; padding:0; }
-    body { background:var(--bg); color:var(--navy); font-family:'IBM Plex Sans Arabic',sans-serif; line-height:1.8; overflow-x:hidden; }
-    h1,h2,h3 { font-family:'Alexandria',sans-serif; }
-    .num { font-variant-numeric:tabular-nums; direction:ltr; unicode-bidi:embed; }
-    a { color:inherit; text-decoration:none; }
-    .bar { background:var(--navy); color:#C8DBEE; font-size:12px; text-align:center; padding:8px 16px; }
-    header { background:#fff; border-bottom:1px solid var(--line); position:sticky; top:0; z-index:40; }
-    .nav { max-width:1240px; margin:0 auto; padding:16px 24px; display:flex; align-items:center; justify-content:space-between; }
-    .brand { font-family:'Alexandria',sans-serif; font-weight:800; font-size:20px; }
-    .brand span { color:var(--sky); }
-    .btn { background:var(--sky); color:#fff; padding:10px 22px; font-size:14px; font-weight:600; border:none; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; }
-    .hero { max-width:1240px; margin:0 auto; padding:54px 24px 68px; display:grid; grid-template-columns:1.05fr 0.95fr; gap:44px; align-items:center; }
-    .eyebrow { color:var(--sky); font-size:13px; font-weight:600; margin-bottom:12px; }
-    .hero h1 { font-size:clamp(30px,4vw,48px); line-height:1.36; margin-bottom:18px; }
-    .hero p { color:var(--muted); margin-bottom:26px; }
-    .hero-img { background:#fff; border:1px solid var(--line); padding:10px; overflow:hidden; }
-    .hero-img img { width:100%; height:440px; object-fit:cover; display:block; }
-    .wrap { max-width:1240px; margin:0 auto; padding:72px 24px; border-top:1px solid var(--line); }
-    .desk { background:#fff; border:1px solid var(--line); padding:36px; display:grid; grid-template-columns:1.15fr 0.85fr; gap:34px; margin-top:24px; }
-    .f-grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
-    .field label { display:block; font-size:13px; font-weight:600; margin-bottom:6px; }
-    .field select,.field input { width:100%; padding:11px 13px; border:1px solid var(--line); background:var(--bg); font-family:inherit; font-size:14px; }
-    .out { background:var(--navy); color:#D4E3F3; padding:28px; display:flex; flex-direction:column; justify-content:space-between; gap:18px; }
-    .row { display:flex; justify-content:space-between; padding:9px 0; border-bottom:1px solid rgba(255,255,255,0.14); font-size:14px; }
-    .row strong { color:#fff; }
-    footer { border-top:1px solid var(--line); padding:26px 24px; text-align:center; color:var(--muted); font-size:13px; background:#fff; }
-    @media (max-width:900px){ .hero,.desk{grid-template-columns:1fr;} .f-grid{grid-template-columns:1fr;} }
-  </style>
-</head>
-<body>
-  <div class="bar">نموذج مقترح من Xzare — ليس الموقع الرسمي لشركة كامبس تورز للسياحة (المنصورة)</div>
-  <header>
-    <div class="nav">
-      <div class="brand">كامبس تورز <span>Campus Tours</span></div>
-      <a class="btn" href="#book">اطلب برنامج رحلتك</a>
-    </div>
-  </header>
-  <section class="hero">
-    <div class="hero-copy">
-      <div class="eyebrow">شارع فخر الدين خالد، عمارة الإيمان (الدور الثاني) — ثان المنصورة · شركة سياحة مرخصة</div>
-      <h1>حجز طيران، برامج عمرة وحج، وسياحة داخلية وخارجية من قلب المنصورة.</h1>
-      <p>شركة كامبس تورز للسياحة المرخصة توفر لك حجوزات الطيران بأفضل المسارات، برامج العمرة، والفنادق داخل مصر وخارجها بمتابعة مباشرة من مكتب المنصورة.</p>
-      <a href="#book" class="btn">جهّز طلب الحجز على واتساب</a>
-    </div>
-    <div class="hero-img"><img id="tImg" src="./hero.jpg" alt="سياحة وسفر وطيران — كامبس تورز المنصورة" /></div>
-  </section>
-  <section class="wrap" id="book">
-    <h2 style="font-size:30px;">مكتب الحجز السريع (طيران · عمرة · فنادق)</h2>
-    <div class="desk">
-      <div class="f-grid">
-        <div class="field"><label for="srv">نوع الخدمة</label><select id="srv"><option value="برنامج عمرة">برنامج عمرة</option><option value="حجز تذاكر طيران">حجز تذاكر طيران</option><option value="رحلة داخلية (شرم / الغردقة / دهب)">رحلة داخلية (شرم / الغردقة / دهب)</option><option value="حجز فندق / تأشيرة سياحية">حجز فندق / تأشيرة سياحية</option></select></div>
-        <div class="field"><label for="pax">عدد المسافرين</label><input type="number" id="pax" value="2" min="1" max="50" /></div>
-        <div class="field"><label for="dest">الوجهة المطلوبة</label><input type="text" id="dest" value="مكة والمدينة / جدة" /></div>
-        <div class="field"><label for="mon">موعد السفر التقريبي</label><input type="text" id="mon" value="الشهر القادم" /></div>
-      </div>
-      <div class="out">
-        <div>
-          <h3 style="color:#fff; margin-bottom:12px;">ملخص طلب السفر</h3>
-          <div class="row"><span>الخدمة</span><strong id="oSrv">—</strong></div>
-          <div class="row"><span>الوجهة</span><strong id="oDest">—</strong></div>
-          <div class="row"><span>الأفراد</span><strong id="oPax" class="num">—</strong></div>
-          <div class="row"><span>الموعد</span><strong id="oMon">—</strong></div>
-        </div>
-        <a id="waT" href="#" target="_blank" rel="noopener" class="btn" style="width:100%;">إرسال الطلب لمكتب المنصورة عبر واتساب</a>
-      </div>
-    </div>
-  </section>
-  <footer>كامبس تورز للسياحة — شارع فخر الدين خالد، عمارة الإيمان، المنصورة · ت: <span class="num">01228554255</span> / <span class="num">01000002279</span> · نموذج مقترح من Xzare</footer>
-  <script>
-    function sync(){
-      const s=document.getElementById('srv').value, p=document.getElementById('pax').value||'1', d=document.getElementById('dest').value||'غير محدد', m=document.getElementById('mon').value||'قريباً';
-      document.getElementById('oSrv').textContent=s; document.getElementById('oDest').textContent=d; document.getElementById('oPax').textContent=p+' فرد'; document.getElementById('oMon').textContent=m;
-      document.getElementById('waT').href=`https://wa.me/201228554255?text=${encodeURIComponent(`مساء الخير كامبس تورز بالمنصورة، أرغب في الاستفسار عن:\n- الخدمة: ${s}\n- الوجهة: ${d}\n- عدد المسافرين: ${p}\n- الموعد التقريبي: ${m}`)}`;
-    }
-    ['srv','pax','dest','mon'].forEach(id=>{ document.getElementById(id).addEventListener('input',sync); document.getElementById(id).addEventListener('change',sync); });
-    sync();
-    window.addEventListener('load',()=>{ if(window.gsap&&window.ScrollTrigger){ gsap.registerPlugin(ScrollTrigger); gsap.from('.hero-copy > *',{y:14,duration:0.65,stagger:0.08}); gsap.to('#tImg',{scale:1.05,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}}); } });
-  </script>
-</body>
-</html>
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><title>كامبس تورز للسياحة — المنصورة</title><link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;700&display=swap" rel="stylesheet"><style>*{box-sizing:border-box;margin:0}html{overflow-x:clip;scroll-behavior:smooth}body{overflow-x:clip;-webkit-font-smoothing:antialiased}a{color:inherit;text-decoration:none}button,input,select{font:inherit;color:inherit;border-radius:0}button{background:none;border:0;cursor:pointer}img{display:block;max-width:100%}:focus-visible{outline:2px solid currentColor;outline-offset:4px}:root{--px:clamp(20px,5vw,84px)}
+body{font:300 18px/1.85 "Readex Pro",sans-serif;background:#f6efe4;color:#07393e}h1,h2{font-weight:700;line-height:1.2}
+.hero{position:relative;min-height:100svh;overflow:hidden;color:#fff;background:#0f8f93;display:flex;flex-direction:column}.bg{position:absolute;inset:-7%;background:url(sea.webp) 60% 50%/cover;transition:transform 2.2s cubic-bezier(.3,0,.1,1)}.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(270deg,#045a5fb0,#045a5f00 70%)}.hero>*:not(.bg){position:relative;z-index:2}
+.top{display:flex;justify-content:space-between;align-items:center;padding:24px var(--px)}.top b{font-weight:700;font-size:23px}.top a{background:#fff;color:#07393e;padding:10px 26px;font-weight:400;transition:background .2s}.top a:hover{background:#f6d9a8}
+.rt{margin:auto 0;padding:0 var(--px)}.rt h1{font-size:clamp(50px,9.6vw,172px);display:block}.rt h1 span{display:block;overflow:hidden}.rt h1 i{font-style:normal;display:block}.rt h1 i.go_{animation:u .9s cubic-bezier(.2,.9,.2,1)}@keyframes u{from{transform:translateY(105%)}}.rt svg{width:min(560px,70vw);height:84px;display:block;margin:4px 0}.rt path{fill:none;stroke:#fff;stroke-width:2;stroke-dasharray:1;stroke-dashoffset:0}.rt path.dr{animation:dr 1.5s cubic-bezier(.6,0,.2,1)}@keyframes dr{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}.rt circle{fill:#fff}
+.ds{display:flex;flex-wrap:wrap;gap:8px 30px;padding:24px var(--px) 34px}.ds button{font-size:19px;padding:6px 0;border-bottom:2px solid #0000;color:#ffffffc9;transition:.25s}.ds button:hover{color:#fff}.ds [aria-pressed=true]{color:#fff;border-color:#fff;font-weight:400}
+.fm{display:grid;grid-template-columns:1fr 1.2fr;gap:clamp(36px,7vw,120px);padding:clamp(70px,9vw,150px) var(--px)}.fm h2{font-size:clamp(36px,4.8vw,82px)}.fm .g{display:grid;grid-template-columns:1fr 1fr;gap:28px}.fm input,.fm select{display:block;width:100%;min-height:54px;border:0;border-bottom:2px solid #07393e;background:none;font-weight:400}.go{display:inline-block;margin-top:36px;background:#07393e;color:#fff;padding:16px 42px;font-weight:400;transition:background .2s}.go:hover{background:#0f8f93}
+.sv{background:#07393e;color:#f6efe4;display:grid;grid-template-columns:repeat(4,1fr)}.sv h2{font-size:clamp(22px,2vw,34px);padding:clamp(40px,5vw,90px) clamp(18px,2.4vw,40px);border-inline-end:1px solid #ffffff22}footer{padding:26px var(--px);font-size:15px;display:flex;flex-wrap:wrap;gap:4px 40px;justify-content:space-between}
+@media(max-width:860px){.fm{grid-template-columns:1fr}.sv{grid-template-columns:1fr 1fr}.sv h2{border-bottom:1px solid #ffffff22;padding-block:30px}.bg{background-position:72% 50%}}
+</style></head><body><main><section class="hero"><div class="bg" role="img" aria-label="مركب أبيض فوق مية البحر الأحمر، صورة توضيحية"></div><header class="top"><b>كامبس تورز</b><a href="#fm">اطلب برنامج</a></header><div class="rt"><h1>المنصورة</h1><svg viewBox="0 0 560 84" aria-hidden="true"><circle cx="552" cy="74" r="6"/><path id="pt" pathLength="1" d="M552 74Q280-60 8 74"/><circle cx="8" cy="74" r="6"/></svg><h1><span><i id="to" aria-live="polite"></i></span></h1></div><div class="ds" role="group" aria-label="الوجهة"></div></section>
+<section class="fm" id="fm"><h2>قولنا رايح فين وإمتى</h2><div><div class="g"><label>الخدمة<select id="s"><option>رحلة داخلية</option><option>برنامج عمرة</option><option>تذاكر طيران</option><option>حجز فندق</option><option>تأشيرة سياحية</option></select></label><label>الوجهة<input id="w"></label><label>عدد المسافرين<input id="n" type="number" min="1" max="60" value="2"></label><label>الشهر<input id="m" type="month"></label></div><a class="go" target="_blank" rel="noopener">ابعت على واتساب</a></div></section>
+<section class="sv"><h2>حجز طيران</h2><h2>حج وعمرة</h2><h2>سياحة داخلية وخارجية</h2><h2>فنادق وتأشيرات</h2></section></main><footer><span>شارع فخر الدين خالد، عمارة الإيمان، الدور الثاني، المنصورة</span><bdi dir="ltr">01228554255</bdi><span>نموذج مقترح من XZARE، وليس الموقع الرسمي</span></footer>
+<script>
+const $=s=>document.querySelector(s),T=[['شرم الشيخ',0],['الغردقة',0],['دهب',0],['مكة المكرمة',1],['إسطنبول',2],['دبي',2]],calm=matchMedia('(prefers-reduced-motion:reduce)').matches;T.forEach((t,i)=>{const b=document.createElement('button');b.type='button';b.textContent=t[0];b.onclick=()=>pick(i);$('.ds').append(b)});
+function pick(i){[...$('.ds').children].forEach((b,j)=>b.setAttribute('aria-pressed',i===j));const o=$('#to'),p=$('#pt');o.textContent=T[i][0];for(const[e,c]of[[o,'go_'],[p,'dr']]){e.classList.remove(c);void e.getBoundingClientRect();e.classList.add(c)}if(!calm)$('.bg').style.transform=`translate(${[0,4,-3,3,-4,2][i]}%,${[0,-4,4,3,-3,-5][i]}%) scale(${1+i%3*.05})`;$('#w').value=T[i][0];$('#s').selectedIndex=T[i][1];up()}
+function up(){$('.go').href='https://wa.me/201228554255?text='+encodeURIComponent(`السلام عليكم كامبس تورز، عايز أستفسر عن:\n- الخدمة: ${$('#s').value}\n- الوجهة: ${$('#w').value||'لسه بحدد'}\n- المسافرين: ${$('#n').value||1}\n- الشهر: ${$('#m').value||'قريب'}`)}document.addEventListener('input',up);pick(0);
+</script></body></html>

@@ -1,87 +1,16 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>مركز بانوراما سكان للأشعة — دمياط الجديدة</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet" />
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
-  <style>
-    :root { --bg:#F4F9F9; --paper:#FFFFFF; --ink:#0C2D3E; --cyan:#0E7490; --muted:#526A75; --line:#D5E5EA; }
-    * { box-sizing:border-box; margin:0; padding:0; }
-    body { background:var(--bg); color:var(--ink); font-family:'IBM Plex Sans Arabic',sans-serif; line-height:1.8; overflow-x:hidden; }
-    h1,h2,h3 { font-family:'Cairo',sans-serif; }
-    .num { font-variant-numeric:tabular-nums; direction:ltr; unicode-bidi:embed; }
-    a { color:inherit; text-decoration:none; }
-    .bar { background:var(--ink); color:#C6DFE8; font-size:12px; text-align:center; padding:8px 16px; }
-    header { background:#fff; border-bottom:1px solid var(--line); position:sticky; top:0; z-index:40; }
-    .nav { max-width:1200px; margin:0 auto; padding:16px 24px; display:flex; align-items:center; justify-content:space-between; }
-    .brand { font-family:'Cairo',sans-serif; font-weight:800; font-size:21px; }
-    .brand span { color:var(--cyan); }
-    .btn { background:var(--cyan); color:#fff; padding:10px 22px; font-size:14px; font-weight:600; border:none; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; }
-    .hero { max-width:1200px; margin:0 auto; padding:54px 24px 68px; display:grid; grid-template-columns:1.05fr 0.95fr; gap:44px; align-items:center; }
-    .eyebrow { color:var(--cyan); font-size:13px; font-weight:700; margin-bottom:12px; }
-    .hero h1 { font-size:clamp(30px,4vw,46px); line-height:1.36; margin-bottom:18px; }
-    .hero p { color:var(--muted); margin-bottom:26px; }
-    .hero-img { background:#fff; border:1px solid var(--line); padding:10px; overflow:hidden; }
-    .hero-img img { width:100%; height:430px; object-fit:cover; display:block; }
-    .wrap { max-width:1200px; margin:0 auto; padding:70px 24px; border-top:1px solid var(--line); }
-    .book { background:#fff; border:1px solid var(--line); padding:36px; display:grid; grid-template-columns:1.15fr 0.85fr; gap:34px; margin-top:24px; }
-    .f-grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
-    .field label { display:block; font-size:13px; font-weight:600; margin-bottom:6px; }
-    .field select,.field input { width:100%; padding:11px 13px; border:1px solid var(--line); background:var(--bg); font-family:inherit; font-size:14px; }
-    .out { background:var(--ink); color:#D1E3EC; padding:28px; display:flex; flex-direction:column; justify-content:space-between; gap:16px; }
-    .row { display:flex; justify-content:space-between; padding:9px 0; border-bottom:1px solid rgba(255,255,255,0.14); font-size:14px; }
-    .row strong { color:#fff; }
-    footer { border-top:1px solid var(--line); padding:26px 24px; text-align:center; color:var(--muted); font-size:13px; background:#fff; }
-    @media (max-width:900px){ .hero,.book{grid-template-columns:1fr;} .f-grid{grid-template-columns:1fr;} }
-  </style>
-</head>
-<body>
-  <div class="bar">نموذج مقترح من Xzare — ليس الموقع الرسمي لمركز بانوراما سكان للأشعة (دمياط الجديدة)</div>
-  <header><div class="nav"><div class="brand">بانوراما <span>سكان</span> للأشعة</div><a class="btn" href="#book">احجز موعد الأشعة</a></div></header>
-  <section class="hero">
-    <div class="hero-copy">
-      <div class="eyebrow">33/34 شارع حسب الله الكفراوي، المجاورة الثالثة، الحي الثاني (الدور الأول) — دمياط الجديدة</div>
-      <h1>فحوصات أشعة تشخيصية دقيقة وتقارير معتمدة في قلب دمياط الجديدة.</h1>
-      <p>احجز موعد الأشعة مسبقاً أو استفسر عن التحضيرات المطلوبة (صيام، شرب مياه، أو أشعة بالصبغة) مباشرة عبر واتساب المركز لتجنب الانتظار.</p>
-      <a href="#book" class="btn">احجز موعد الفحص الآن</a>
-    </div>
-    <div class="hero-img"><img id="pImg" src="./hero.jpg" alt="مركز أشعة تشخيصية — بانوراما سكان دمياط الجديدة" /></div>
-  </section>
-  <section class="wrap" id="book">
-    <h2 style="font-size:30px;">حجز موعد الأشعة ومعرفة التحضيرات</h2>
-    <div class="book">
-      <div class="f-grid">
-        <div class="field"><label for="scan">نوع الفحص المطلوب</label><select id="scan"><option value="أشعة مقطعية (CT)">أشعة مقطعية (CT)</option><option value="رنين مغناطيسي (MRI)">رنين مغناطيسي (MRI)</option><option value="سونار ودوبلر ملون">سونار ودوبلر ملون</option><option value="أشعة عادية / بانوراما أسنان">أشعة عادية / بانوراما أسنان</option><option value="أشعة منزلية">أشعة منزلية</option></select></div>
-        <div class="field"><label for="day">اليوم المفضل</label><input type="text" id="day" value="اليوم / غداً" /></div>
-        <div class="field"><label for="time">الفترة</label><select id="time"><option value="صباحاً (10 ص – 3 م)">صباحاً (10 ص – 3 م)</option><option value="مساءً (4 م – 10 م)">مساءً (4 م – 10 م)</option></select></div>
-        <div class="field"><label for="name">اسم المريض (اختياري)</label><input type="text" id="name" placeholder="لإتمام الحجز السريع" /></div>
-      </div>
-      <div class="out">
-        <div>
-          <h3 style="color:#fff; margin-bottom:12px;">بيانات الحجز</h3>
-          <div class="row"><span>الفحص</span><strong id="oScan">—</strong></div>
-          <div class="row"><span>اليوم</span><strong id="oDay">—</strong></div>
-          <div class="row"><span>الفترة</span><strong id="oTime">—</strong></div>
-        </div>
-        <a id="waP" href="#" target="_blank" rel="noopener" class="btn" style="width:100%;">تأكيد الموعد عبر واتساب المركز</a>
-      </div>
-    </div>
-  </section>
-  <footer>مركز بانوراما سكان للأشعة — 33/34 شارع حسب الله الكفراوي، دمياط الجديدة · ت: <span class="num">01115565752</span> · نموذج مقترح من Xzare</footer>
-  <script>
-    function sync(){
-      const s=document.getElementById('scan').value, d=document.getElementById('day').value||'قريباً', t=document.getElementById('time').value, n=document.getElementById('name').value.trim();
-      document.getElementById('oScan').textContent=s; document.getElementById('oDay').textContent=d; document.getElementById('oTime').textContent=t;
-      document.getElementById('waP').href=`https://wa.me/201115565752?text=${encodeURIComponent(`مساء الخير مركز بانوراما سكان بدمياط الجديدة، أرغب في حجز فحص:\n${n?'- الاسم: '+n+'\n':''}- نوع الفحص: ${s}\n- اليوم: ${d}\n- الفترة: ${t}`)}`;
-    }
-    ['scan','day','time','name'].forEach(id=>{ document.getElementById(id).addEventListener('input',sync); document.getElementById(id).addEventListener('change',sync); });
-    sync();
-    window.addEventListener('load',()=>{ if(window.gsap&&window.ScrollTrigger){ gsap.registerPlugin(ScrollTrigger); gsap.from('.hero-copy > *',{y:14,duration:0.65,stagger:0.08}); gsap.to('#pImg',{scale:1.05,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}}); } });
-  </script>
-</body>
-</html>
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><title>بانوراما سكان للأشعة — دمياط الجديدة</title><link href="https://fonts.googleapis.com/css2?family=Lalezar&family=IBM+Plex+Sans+Arabic:wght@300;400;600&display=swap" rel="stylesheet"><style>*{box-sizing:border-box;margin:0}html{overflow-x:clip;scroll-behavior:smooth}body{overflow-x:clip;-webkit-font-smoothing:antialiased}a{color:inherit;text-decoration:none}button,input,select{font:inherit;color:inherit;border-radius:0}button{background:none;border:0;cursor:pointer}img{display:block;max-width:100%}:focus-visible{outline:2px solid currentColor;outline-offset:4px}:root{--px:clamp(20px,5vw,84px)}
+body{font:400 18px/1.9 "IBM Plex Sans Arabic",sans-serif;background:#e9f0f4;color:#14303f}h1,h2{font-weight:600;line-height:1.35}
+.hero{position:relative;height:100svh;min-height:600px;overflow:hidden;--x:62%;cursor:ew-resize;touch-action:pan-y;background:#06141c}.hero i{position:absolute;inset:0;background:url(scan.webp) 50% 50%/cover}.hero .r{filter:invert(1) grayscale(1) contrast(1.35) brightness(.82);clip-path:inset(0 0 0 var(--x))}.hero .r+span{position:absolute;inset:0;background:#0a5f8c;mix-blend-mode:color;clip-path:inset(0 0 0 var(--x));opacity:.75}
+.ln{position:absolute;inset-block:0;left:var(--x);width:2px;background:#9ae3ff;box-shadow:0 0 30px 7px #5fcfff99}.ln::after{content:"";position:absolute;top:50%;left:-23px;width:48px;height:48px;border-radius:50%;background:#9ae3ff}.ln::before{content:"";position:absolute;z-index:1;top:calc(50% + 17px);left:-9px;width:14px;height:14px;border:solid #06141c;border-width:0 2px 0 2px;margin-left:2px}
+.top{position:absolute;z-index:4;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding:22px var(--px)}.top b{font-weight:600;font-size:22px;color:#fff}.top a{background:#fff;color:#14303f;padding:10px 26px;transition:background .2s}.top a:hover{background:#9ae3ff}.hc{position:absolute;z-index:3;inset-inline:0;bottom:0;padding:120px var(--px) 6vh;background:linear-gradient(0deg,#06141cf0,#06141c00);color:#fff;display:flex;justify-content:space-between;align-items:end;gap:40px;pointer-events:none}.hc h1{font-size:clamp(38px,5.4vw,92px)}.hc p{max-width:36ch}
+.bk{display:grid;grid-template-columns:1.2fr 1fr;min-height:100vh}.ls{padding:clamp(60px,8vw,130px) var(--px)}.ls h2{font-size:clamp(28px,3.2vw,52px);margin-bottom:24px}.ls button{display:block;width:100%;text-align:start;padding:19px 0;border-bottom:1px solid #14303f26;font-size:clamp(21px,2vw,31px);font-weight:300;transition:padding .35s,color .25s}.ls button:hover{color:#0a6c9e}.ls [aria-pressed=true]{font-weight:600;padding-inline-start:24px;color:#0a6c9e}
+.fm{background:#14303f;color:#e9f0f4;padding:clamp(60px,8vw,130px) clamp(20px,4vw,70px)}.fm .no{font-size:clamp(20px,1.7vw,26px);line-height:1.7;min-height:6.2em;border-inline-start:3px solid #9ae3ff;padding-inline-start:20px;margin-bottom:30px}.fm label{display:block;margin-bottom:22px;color:#a9c3d0}.fm input,.fm select{display:block;width:100%;min-height:50px;background:none;border:0;border-bottom:1px solid #a9c3d0;color:#fff;color-scheme:dark}.fm option{color:#14303f}.go{display:block;text-align:center;background:#9ae3ff;color:#14303f;font-weight:600;padding:15px;margin-top:30px;transition:background .2s}.go:hover{background:#fff}
+footer{padding:26px var(--px);font-size:15px;display:flex;flex-wrap:wrap;gap:4px 40px;justify-content:space-between}
+@media(max-width:860px){.hc{flex-direction:column;align-items:start;gap:8px}.hc h1{font-size:36px}.bk{grid-template-columns:1fr}}
+</style></head><body><main><section class="hero" id="h"><i role="img" aria-label="غرفة رنين مغناطيسي، صورة توضيحية"></i><i class="r"></i><span></span><div class="ln"></div><header class="top"><b>بانوراما سكان</b><a href="#bk">احجز فحص</a></header><div class="hc"><h1>نشوف اللي<br>ما يتشافش</h1><p>أشعة تشخيصية وتقارير معتمدة في الحي الثاني، دمياط الجديدة. حرّك خط الفحص على الصورة.</p></div></section>
+<section class="bk" id="bk"><div class="ls"><h2>الفحص المطلوب</h2><div id="l"></div></div><div class="fm"><p class="no" aria-live="polite"></p><label>الاسم<input id="n" autocomplete="name"></label><label>اليوم<input id="dy" type="date"></label><label>الفترة<select id="t"><option>الصبح</option><option>بعد الضهر</option><option>المسا</option></select></label><a class="go" target="_blank" rel="noopener">احجز على واتساب</a></div></section></main><footer><span>33/34 شارع حسب الله الكفراوي، المجاورة الثالثة، الدور الأول</span><bdi dir="ltr">01115565752</bdi><span>نموذج مقترح من XZARE، وليس الموقع الرسمي. الصورة توضيحية.</span></footer>
+<script>
+const $=s=>document.querySelector(s),E=[['أشعة مقطعية CT','لو الفحص بالصبغة، بلّغ المركز بأي حساسية أو مشاكل في الكلى. الصيام يتأكد معاك وقت الحجز.'],['رنين مغناطيسي MRI','بلّغ المركز لو عندك منظم ضربات قلب أو شرايح أو أي معدن في الجسم قبل الموعد.'],['سونار ودوبلر ملون','بعض الفحوصات محتاجة صيام أو شرب مية. المركز بيأكد لك حسب نوع السونار.'],['أشعة عادية وبانوراما أسنان','غالباً من غير تحضير. بلّغ المركز لو فيه حمل.'],['أشعة منزلية','ابعت العنوان وحالة المريض، والمركز يأكد إمكانية الزيارة.']];let k=0;E.forEach((e,i)=>{const b=document.createElement('button');b.type='button';b.textContent=e[0];b.onclick=()=>{k=i;up()};$('#l').append(b)});
+function up(){[...$('#l').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===k));$('.no').textContent=E[k][1];$('.go').href='https://wa.me/201115565752?text='+encodeURIComponent(`السلام عليكم بانوراما سكان، عايز أحجز فحص:\n- الفحص: ${E[k][0]}\n- الاسم: ${$('#n').value||'-'}\n- اليوم: ${$('#dy').value||'أقرب موعد'}\n- الفترة: ${$('#t').value}`)}document.addEventListener('input',up);up();
+const h=$('#h');let x=.62,tx=.62,u=-9e9;const mv=e=>{tx=(e.clientX-h.getBoundingClientRect().left)/h.clientWidth;u=performance.now()};h.addEventListener('pointermove',mv);h.addEventListener('pointerdown',mv);if(!matchMedia('(prefers-reduced-motion:reduce)').matches)(function f(t=0){if(scrollY<innerHeight){if(performance.now()-u>2500)tx=.5+Math.sin(t/2100)*.32;x+=(tx-x)*.07;h.style.setProperty('--x',x*100+'%')}requestAnimationFrame(f)})();
+</script></body></html>

@@ -1,110 +1,19 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>كتشن ديزاين للمطابخ والدريسنج روم — المنصورة</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet" />
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
-  <style>
-    :root { --bg:#FAF9F7; --paper:#FFFFFF; --ink:#262422; --cashmere:#9E8B76; --muted:#68625C; --line:#E7E2DC; }
-    * { box-sizing:border-box; margin:0; padding:0; }
-    body { background:var(--bg); color:var(--ink); font-family:'IBM Plex Sans Arabic',sans-serif; line-height:1.8; overflow-x:hidden; }
-    h1,h2,h3 { font-family:'Alexandria',sans-serif; }
-    .num { font-variant-numeric:tabular-nums; direction:ltr; unicode-bidi:embed; }
-    a { color:inherit; text-decoration:none; }
-    .bar { background:var(--ink); color:#D8D2CB; font-size:12px; text-align:center; padding:8px 16px; }
-    header { background:var(--paper); border-bottom:1px solid var(--line); position:sticky; top:0; z-index:40; }
-    .nav { max-width:1240px; margin:0 auto; padding:16px 24px; display:flex; align-items:center; justify-content:space-between; }
-    .brand { font-family:'Alexandria',sans-serif; font-weight:800; font-size:20px; }
-    .brand span { color:var(--cashmere); }
-    .btn { background:var(--ink); color:#fff; padding:10px 22px; font-size:14px; font-weight:600; border:none; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; }
-    .btn:hover { background:var(--cashmere); }
-    .hero { max-width:1240px; margin:0 auto; padding:52px 24px 68px; }
-    .hero-top { display:grid; grid-template-columns:1.15fr 0.85fr; gap:36px; align-items:end; margin-bottom:32px; }
-    .eyebrow { color:var(--cashmere); font-size:13px; font-weight:600; margin-bottom:10px; }
-    .hero h1 { font-size:clamp(30px,4vw,48px); line-height:1.36; }
-    .hero-img { background:var(--paper); border:1px solid var(--line); padding:10px; overflow:hidden; }
-    .hero-img img { width:100%; height:460px; object-fit:cover; display:block; }
-    .wrap { max-width:1240px; margin:0 auto; padding:72px 24px; border-top:1px solid var(--line); }
-    .chips { display:flex; flex-wrap:wrap; gap:10px; margin:20px 0 28px; }
-    .chip { border:1px solid var(--line); background:var(--paper); padding:10px 18px; cursor:pointer; font-family:inherit; font-size:14px; }
-    .chip.active { background:var(--ink); color:#fff; border-color:var(--ink); }
-    .builder { background:var(--paper); border:1px solid var(--line); padding:36px; display:grid; grid-template-columns:1.1fr 0.9fr; gap:34px; }
-    .field { margin-bottom:16px; }
-    .field label { display:block; font-size:13px; font-weight:600; margin-bottom:6px; }
-    .field select,.field input { width:100%; padding:11px 13px; border:1px solid var(--line); background:var(--bg); font-family:inherit; font-size:14px; }
-    .out { background:var(--bg); border:1px solid var(--line); padding:28px; display:flex; flex-direction:column; justify-content:space-between; gap:16px; }
-    .row { display:flex; justify-content:space-between; padding:9px 0; border-bottom:1px solid var(--line); font-size:14px; color:var(--muted); }
-    .row strong { color:var(--ink); }
-    footer { border-top:1px solid var(--line); padding:26px 24px; text-align:center; color:var(--muted); font-size:13px; background:var(--paper); }
-    @media (max-width:900px){ .hero-top,.builder{grid-template-columns:1fr;} }
-  </style>
-</head>
-<body>
-  <div class="bar">نموذج مقترح من Xzare — ليس الموقع الرسمي لمعرض كتشن ديزاين (المنصورة)</div>
-  <header>
-    <div class="nav">
-      <div class="brand">كتشن ديزاين <span>Kitchen Design</span></div>
-      <a class="btn" href="#config">احجز رفع مقاسات 3D</a>
-    </div>
-  </header>
-  <section class="hero">
-    <div class="hero-top">
-      <div>
-        <div class="eyebrow">شارع سامية الجمل الرئيسي، برج أبو الخير (بجوار آل شاما) — المنصورة</div>
-        <h1>مطابخ حديثة وغرف دريسنج روم مصممة بالمقاس لتناسب مساحتك بالملليمتر.</h1>
-      </div>
-      <div>
-        <p style="color:var(--muted); margin-bottom:18px;">تفصيل وتنفيذ مطابخ الأكريليك، البولي لاك، HPL، الخشامونيوم، والكلادينج بالإضافة إلى وحدات الـ Dressing Room بأعلى إكسسوارات سوفت كلوز.</p>
-        <a href="#config" class="btn">اختر خامة وتوزيع مطبخك</a>
-      </div>
-    </div>
-    <div class="hero-img"><img id="kImg" src="./hero.jpg" alt="مطابخ حديثة ودريسنج روم — كتشن ديزاين المنصورة" /></div>
-  </section>
-  <section class="wrap" id="config">
-    <h2 style="font-size:30px; margin-bottom:8px;">محدد خامة المطبخ وطلب المعاينة الـ 3D</h2>
-    <p style="color:var(--muted);">اختر الخامة المفضلة وشكل التوزيع لإرسال طلب معاينة ورفع مقاسات مباشرة لمعرض شارع سامية الجمل.</p>
-    <div class="chips" id="matChips">
-      <button class="chip active" data-val="أكريليك لامع / مط">أكريليك</button>
-      <button class="chip" data-val="بولي لاك إسباني">بولي لاك</button>
-      <button class="chip" data-val="HPL مضاد للرطوبة">HPL</button>
-      <button class="chip" data-val="خشامونيوم / ألوميتال">خشامونيوم</button>
-      <button class="chip" data-val="دريسنج روم (Dressing Room)">دريسنج روم</button>
-    </div>
-    <div class="builder">
-      <div>
-        <div class="field"><label for="laySel">شكل توزيع المطبخ / الغرفة</label><select id="laySel"><option value="حرف L">حرف L</option><option value="حرف U">حرف U</option><option value="خط مستقيم (مطبخ مدمج)">خط مستقيم</option><option value="مطبخ مفتوح بجزيرة (Island)">مطبخ بجزيرة (Island)</option></select></div>
-        <div class="field"><label for="mLen">الأمتار الطولية التقريبية</label><input type="number" id="mLen" value="6" min="2" max="30" /></div>
-        <div class="field"><label for="mCity">المنطقة</label><input type="text" id="mCity" value="المنصورة" /></div>
-      </div>
-      <div class="out">
-        <div>
-          <h3 style="margin-bottom:12px;">ملخص طلب المعاينة</h3>
-          <div class="row"><span>الخامة / النوع</span><strong id="oMat">أكريليك لامع / مط</strong></div>
-          <div class="row"><span>التوزيع</span><strong id="oLay">—</strong></div>
-          <div class="row"><span>الطول التقريبي</span><strong id="oLen" class="num">—</strong></div>
-          <div class="row"><span>المنطقة</span><strong id="oCity">—</strong></div>
-        </div>
-        <a id="waK" href="#" target="_blank" rel="noopener" class="btn" style="width:100%;">إرسال طلب المعاينة عبر واتساب</a>
-      </div>
-    </div>
-  </section>
-  <footer>كتشن ديزاين — شارع سامية الجمل الرئيسي، برج أبو الخير، المنصورة · ت: <span class="num">01000469879</span> / <span class="num">01001919050</span> · نموذج مقترح من Xzare</footer>
-  <script>
-    let mat = 'أكريليك لامع / مط';
-    function sync(){
-      const lay=document.getElementById('laySel').value, len=document.getElementById('mLen').value||'5', city=document.getElementById('mCity').value||'المنصورة';
-      document.getElementById('oMat').textContent=mat; document.getElementById('oLay').textContent=lay; document.getElementById('oLen').textContent=len+' متر تقريباً'; document.getElementById('oCity').textContent=city;
-      document.getElementById('waK').href=`https://wa.me/201000469879?text=${encodeURIComponent(`مساء الخير كتشن ديزاين المنصورة، أرغب في حجز معاينة ورفع مقاسات:\n- النوع/الخامة: ${mat}\n- التوزيع: ${lay}\n- الطول التقريبي: ${len} متر\n- المنطقة: ${city}`)}`;
-    }
-    document.querySelectorAll('.chip').forEach(b=>b.addEventListener('click',()=>{ document.querySelectorAll('.chip').forEach(x=>x.classList.remove('active')); b.classList.add('active'); mat=b.dataset.val; sync(); }));
-    ['laySel','mLen','mCity'].forEach(id=>{ document.getElementById(id).addEventListener('input',sync); document.getElementById(id).addEventListener('change',sync); });
-    sync();
-    window.addEventListener('load',()=>{ if(window.gsap&&window.ScrollTrigger){ gsap.registerPlugin(ScrollTrigger); gsap.from('.hero-top > *',{y:14,duration:0.65,stagger:0.08}); gsap.to('#kImg',{scale:1.05,ease:'none',scrollTrigger:{trigger:'.hero-img',start:'top bottom',end:'bottom top',scrub:true}}); } });
-  </script>
-</body>
-</html>
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><title>كتشن ديزاين — مطابخ ودريسنج روم، المنصورة</title><link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@300;500;700&display=swap" rel="stylesheet"><style>*{box-sizing:border-box;margin:0}html{overflow-x:clip;scroll-behavior:smooth}body{overflow-x:clip;-webkit-font-smoothing:antialiased}a{color:inherit;text-decoration:none}button,input,select{font:inherit;color:inherit;border-radius:0}button{background:none;border:0;cursor:pointer}img{display:block;max-width:100%}:focus-visible{outline:2px solid currentColor;outline-offset:4px}:root{--px:clamp(20px,5vw,84px)}
+body{font:300 17px/2 "Noto Kufi Arabic",sans-serif;background:#efe9df;color:#2b2620}h1,h2{font-weight:500;line-height:1.5}
+.top{display:flex;justify-content:space-between;align-items:center;padding:22px var(--px)}.top b{font-weight:700;font-size:21px}.top a{border-bottom:1px solid}
+.st{position:relative;margin:0 auto;width:min(100%,calc((100svh - 190px)*16/9));aspect-ratio:16/9;overflow:hidden;--c:#4d5b46}.st>*{position:absolute;inset:0;width:100%;height:100%}.tn{background:url(cab.webp) 0 0/100% 100%,var(--c);background-blend-mode:multiply;-webkit-mask:url(cab.webp) 0 0/100% 100%;mask:url(cab.webp) 0 0/100% 100%}.tn.nw{animation:w 1.1s cubic-bezier(.7,0,.2,1)}@keyframes w{from{clip-path:inset(0 0 0 100%)}to{clip-path:inset(0)}}
+.sh{background:linear-gradient(115deg,#fff0 40%,#ffffff70 50%,#fff0 60%) 0 0/260% 100%;-webkit-mask:url(cab.webp) 0 0/100% 100%;mask:url(cab.webp) 0 0/100% 100%;opacity:0;transition:opacity .4s}.sh.on{opacity:1}
+.pk{display:flex;justify-content:space-between;align-items:center;gap:20px 50px;padding:20px var(--px) 26px;flex-wrap:wrap}.pk h1{font-size:clamp(23px,2.3vw,38px)}.sw{display:flex;gap:14px}.sw button{width:48px;height:48px;border-radius:50%;background:var(--s);box-shadow:inset 0 0 0 1px #0002;transition:transform .25s,box-shadow .25s}.sw button:hover{transform:scale(1.1)}.sw [aria-pressed=true]{box-shadow:0 0 0 3px #efe9df,0 0 0 5px #2b2620}
+.mt{background:#2b2620;color:#efe9df;padding:clamp(60px,8vw,130px) var(--px)}.mt h2{font-size:clamp(28px,3.4vw,56px);margin-bottom:30px}.mt button{display:grid;grid-template-columns:1fr 1.5fr;gap:6px 40px;width:100%;text-align:start;padding:22px 0;border-top:1px solid #efe9df2e;transition:padding .4s,color .3s;color:#a69c8d}.mt button b{font-weight:500;font-size:clamp(22px,2.2vw,34px)}.mt button:hover{color:#efe9df}.mt [aria-pressed=true]{color:#efe9df;padding-inline-start:26px}
+.fm{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(36px,7vw,120px);padding:clamp(60px,8vw,130px) var(--px)}.fm h2{font-size:clamp(30px,4vw,64px)}.fm label{display:block;margin-bottom:26px}.fm select,.fm input:not([type=range]){display:block;width:100%;min-height:52px;border:0;border-bottom:1px solid #2b2620;background:none}.fm input[type=range]{width:100%;accent-color:#2b2620;height:38px}.go{display:inline-block;background:#2b2620;color:#efe9df;padding:14px 38px;transition:background .2s}.go:hover{background:#55493c}
+footer{border-top:1px solid #2b262026;padding:24px var(--px);font-size:14px;display:flex;flex-wrap:wrap;gap:4px 40px;justify-content:space-between}
+@media(max-width:860px){.st{width:100%;height:62svh;aspect-ratio:auto}.st>*{width:auto;height:100%;aspect-ratio:16/9;inset:0 auto 0 50%;transform:translateX(-58%);max-width:none}.mt button,.fm{grid-template-columns:1fr}.sw{gap:10px}}
+</style></head><body><header class="top"><b>كتشن ديزاين</b><a href="#fm">احجز رفع مقاسات</a></header><main><section><div class="st"><img src="kitchen.webp" alt="مطبخ حديث بخزاين ملونة، صورة توضيحية"><div class="tn" id="t1"></div><div class="tn" id="t2"></div><div class="sh" id="sh"></div></div><div class="pk"><h1>جرّب لون مطبخك: <span id="cn"></span></h1><div class="sw" role="group" aria-label="لون الخزاين"></div></div></section>
+<section class="mt"><h2>الخامة</h2><div id="ms"></div></section><section class="fm" id="fm"><h2>معاينة ورفع مقاسات 3D</h2><div><label>التوزيع<select id="la"><option>خط مستقيم</option><option>حرف L</option><option>حرف U</option><option>مطبخ بجزيرة</option><option>دريسنج روم</option></select></label><label>الطول التقريبي: <b id="ln"></b><input id="le" type="range" min="2" max="14" step=".5" value="5"></label><label>منطقتك<input id="ci" placeholder="المنصورة"></label><a class="go" target="_blank" rel="noopener">ابعت على واتساب</a></div></section></main><footer><span>شارع سامية الجمل الرئيسي، برج أبو الخير، المنصورة</span><bdi dir="ltr">01000469879</bdi><span>نموذج مقترح من XZARE، وليس الموقع الرسمي</span></footer>
+<script>
+const $=s=>document.querySelector(s),C=[['زيتي','#4d5b46'],['كحلي','#31435c'],['كريمي','#e6dccb'],['نبيتي','#6b2f33'],['رمادي دافي','#8d867c'],['أسود مطفي','#2d2c2c']],M=[['أكريليك','سطح لامع أو مط، ألوان ثابتة وسهل التنضيف.'],['بولي لاك','دهان ناعم من غير فواصل وأي لون تختاره.'],['HPL','بيستحمل الحرارة والخدش للاستخدام اليومي.'],['خشامونيوم','ألومنيوم بشكل الخشب، مناسب للرطوبة.'],['كلادينج','خفيف ومقاوم للمية.']];let c=0,m=0,t=0;
+C.forEach((x,i)=>{const b=document.createElement('button');b.type='button';b.style.setProperty('--s',x[1]);b.setAttribute('aria-label',x[0]);b.onclick=()=>{if(i===c)return;$(t?'#t2':'#t1').style.setProperty('--c',C[c][1]);c=i;const a=$('#t1'),z=$('#t2');a.style.setProperty('--c',z.style.getPropertyValue('--c')||C[0][1]);z.style.setProperty('--c',x[1]);z.classList.remove('nw');void z.offsetWidth;z.classList.add('nw');up()};$('.sw').append(b)});
+M.forEach((x,i)=>{const b=document.createElement('button');b.type='button';b.innerHTML=`<b>${x[0]}</b><span>${x[1]}</span>`;b.onclick=()=>{m=i;up()};$('#ms').append(b)});
+function up(){[...$('.sw').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===c));[...$('#ms').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===m));$('#sh').classList.toggle('on',m<2);$('#cn').textContent=C[c][0];$('#ln').textContent=$('#le').value+' متر';$('.go').href='https://wa.me/201000469879?text='+encodeURIComponent(`السلام عليكم كتشن ديزاين، عايز معاينة ورفع مقاسات:\n- اللون: ${C[c][0]}\n- الخامة: ${M[m][0]}\n- التوزيع: ${$('#la').value}\n- الطول: ${$('#le').value} متر\n- المنطقة: ${$('#ci').value||'المنصورة'}`)}document.addEventListener('input',up);$('#t2').style.setProperty('--c',C[0][1]);up();
+$('.st').addEventListener('pointermove',e=>{const r=$('.st').getBoundingClientRect();$('#sh').style.backgroundPosition=100-(e.clientX-r.left)/r.width*100+'% 0'});
+</script></body></html>
