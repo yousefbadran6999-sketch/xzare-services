@@ -1,78 +1,18 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>نظارات الرحمة — شارع الجلاء، المنصورة</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet" />
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
-  <style>
-    :root { --bg:#16181D; --surface:#20232B; --ink:#F4F5F7; --gold:#D4A853; --muted:#A0A6B3; --line:rgba(244,245,247,0.12); }
-    * { box-sizing:border-box; margin:0; padding:0; }
-    body { background:var(--bg); color:var(--ink); font-family:'IBM Plex Sans Arabic',sans-serif; line-height:1.8; overflow-x:hidden; }
-    h1,h2,h3 { font-family:'Alexandria',sans-serif; }
-    .num { font-variant-numeric:tabular-nums; direction:ltr; unicode-bidi:embed; }
-    a { color:inherit; text-decoration:none; }
-    .bar { background:#0D0E12; color:var(--muted); font-size:12px; text-align:center; padding:8px 16px; border-bottom:1px solid var(--line); }
-    header { background:rgba(22,24,29,0.94); border-bottom:1px solid var(--line); position:sticky; top:0; z-index:40; }
-    .nav { max-width:1200px; margin:0 auto; padding:16px 24px; display:flex; align-items:center; justify-content:space-between; }
-    .brand { font-family:'Alexandria',sans-serif; font-weight:800; font-size:21px; }
-    .brand span { color:var(--gold); }
-    .btn { background:var(--gold); color:#16181D; padding:10px 22px; font-size:14px; font-weight:700; border:none; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; }
-    .hero { max-width:1200px; margin:0 auto; padding:54px 24px 68px; display:grid; grid-template-columns:1.05fr 0.95fr; gap:44px; align-items:center; }
-    .eyebrow { color:var(--gold); font-size:13px; font-weight:700; margin-bottom:12px; }
-    .hero h1 { font-size:clamp(30px,4vw,46px); line-height:1.36; margin-bottom:18px; }
-    .hero p { color:var(--muted); margin-bottom:26px; }
-    .hero-img { border:1px solid var(--line); background:var(--surface); padding:8px; overflow:hidden; }
-    .hero-img img { width:100%; height:430px; object-fit:cover; display:block; }
-    .wrap { max-width:1200px; margin:0 auto; padding:70px 24px; border-top:1px solid var(--line); }
-    .shapes { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin:24px 0 28px; }
-    .sh { border:1px solid var(--line); background:var(--surface); color:var(--ink); padding:20px; cursor:pointer; text-align:right; font-family:inherit; }
-    .sh.active { border-color:var(--gold); }
-    .sh strong { display:block; font-family:'Alexandria',sans-serif; font-size:16px; margin-bottom:4px; }
-    .sh span { font-size:13px; color:var(--muted); }
-    .cta { background:var(--surface); border:1px solid var(--line); padding:26px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:16px; }
-    footer { border-top:1px solid var(--line); padding:26px 24px; text-align:center; color:var(--muted); font-size:13px; }
-    @media (max-width:900px){ .hero,.shapes{grid-template-columns:1fr;} }
-  </style>
-</head>
-<body>
-  <div class="bar">نموذج مقترح من Xzare — ليس الموقع الرسمي لنظارات الرحمة (شارع الجلاء، المنصورة)</div>
-  <header><div class="nav"><div class="brand">نظارات <span>الرحمة</span></div><a class="btn" href="#fit">اختر إطارك المناسب</a></div></header>
-  <section class="hero">
-    <div class="hero-copy">
-      <div class="eyebrow">شارع الجلاء (بجوار صيدلية الطرشوبي) — المنصورة</div>
-      <h1>إطارات طبية وشمسية مختارة بعناية وتجهيز فوري للعدسات في شارع الجلاء.</h1>
-      <p>ابعت صورة الكشف الطبي أو اختار شكل الإطار المناسب لوجهك وتواصل مباشرة مع فرع شارع الجلاء لتجهيز نظارتك.</p>
-      <a href="#fit" class="btn">اختر ستايل الإطار المناسب</a>
-    </div>
-    <div class="hero-img"><img id="rhImg" src="./hero.jpg" alt="نظارات الرحمة — شارع الجلاء المنصورة" /></div>
-  </section>
-  <section class="wrap" id="fit">
-    <h2 style="font-size:30px;">اختر نوع الإطار المطلوب للاستفسار</h2>
-    <div class="shapes">
-      <button class="sh active" data-val="إطار معدن خفيف (تيتانيوم)"><strong>معدن خفيف تيتانيوم</strong><span>مريح للاستخدام اليومي الطويل</span></button>
-      <button class="sh" data-val="إطار أسيتات عصري"><strong>أسيتات عصري</strong><span>تصميم بارز وألوان كلاسيكية</span></button>
-      <button class="sh" data-val="إطار طبي مع كليب شمس مغناطيسي"><strong>طبي + كليب شمس</strong><span>نظارتين في نظارة واحدة للقيادة</span></button>
-      <button class="sh" data-val="إطار مرن للأطفال"><strong>إطارات مرنة للأطفال</strong><span>ضد الكسر ومريحة للدراسة</span></button>
-    </div>
-    <div class="cta">
-      <div><div style="font-size:13px; color:var(--muted);">الإطار المختار:</div><strong id="selSh" style="font-size:19px;">إطار معدن خفيف (تيتانيوم)</strong></div>
-      <a id="waRh" href="#" target="_blank" rel="noopener" class="btn">اطلب صور الموديلات على واتساب</a>
-    </div>
-  </section>
-  <footer>نظارات الرحمة — شارع الجلاء بجوار صيدلية الطرشوبي، المنصورة · ت: <span class="num">01062121968</span> · نموذج مقترح من Xzare</footer>
-  <script>
-    function pick(v){
-      document.getElementById('selSh').textContent=v;
-      document.getElementById('waRh').href=`https://wa.me/201062121968?text=${encodeURIComponent(`مساء الخير نظارات الرحمة بشارع الجلاء، أرغب في مشاهدة موديلات: ${v}`)}`;
-    }
-    document.querySelectorAll('.sh').forEach(b=>b.addEventListener('click',()=>{ document.querySelectorAll('.sh').forEach(x=>x.classList.remove('active')); b.classList.add('active'); pick(b.dataset.val); }));
-    pick('إطار معدن خفيف (تيتانيوم)');
-    window.addEventListener('load',()=>{ if(window.gsap&&window.ScrollTrigger){ gsap.registerPlugin(ScrollTrigger); gsap.from('.hero-copy > *',{y:14,duration:0.65,stagger:0.08}); gsap.to('#rhImg',{scale:1.05,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}}); } });
-  </script>
-</body>
-</html>
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><title>نظارات الرحمة — المنصورة</title><link href="https://fonts.googleapis.com/css2?family=Gulzar&family=Readex+Pro:wght@200;400&display=swap" rel="stylesheet"><style>*{box-sizing:border-box;margin:0}html{overflow-x:clip;scroll-behavior:smooth}body{overflow-x:clip;-webkit-font-smoothing:antialiased}a{color:inherit;text-decoration:none}button,input,select{font:inherit;color:inherit;border-radius:0}button{background:none;border:0;cursor:pointer}img{display:block;max-width:100%}:focus-visible{outline:2px solid currentColor;outline-offset:4px}:root{--px:clamp(20px,5vw,84px)}
+body{font:200 17px/1.9 "Readex Pro",sans-serif;background:#e4e6df;color:#1e2a1c}h1,h2{font:400 1em/1.9 Gulzar}
+.h{height:240svh}.pn{position:sticky;top:0;height:100svh;overflow:hidden;color:#fff}.pn img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:68% 62%;transform:scale(calc(1.1 + .12*var(--k,0)))}.bk{filter:blur(calc(var(--k,0)*13px))}.fr{filter:blur(calc((1 - var(--k,0))*9px));-webkit-mask:radial-gradient(ellipse 30% 30% at var(--mx,52%) 64%,#000 62%,#0000);mask:radial-gradient(ellipse 30% 30% at var(--mx,52%) 64%,#000 62%,#0000)}.pn:after{content:"";position:absolute;inset:0;background:linear-gradient(#12200f8f,#12200f00 35%,#12200f00 62%,#12200fb3)}
+.tp{position:absolute;z-index:2;top:20px;inset-inline:var(--px);display:flex;justify-content:space-between;align-items:center;font-weight:400}.tp a{border-bottom:1px solid}.t{position:absolute;z-index:2;bottom:4vh;inset-inline-start:var(--px);font-size:clamp(42px,6vw,104px);transition:opacity .5s}.t.b{opacity:0}.fo .t.a{opacity:0}.fo .t.b{opacity:1}
+.mt{padding:clamp(56px,7vw,110px) var(--px);display:grid;grid-template-columns:1fr 1fr;gap:0 7vw}.mt h2{grid-column:1/-1;font-size:clamp(34px,4.4vw,74px)}.mt button{display:block;text-align:start;padding:24px 0;border-top:1px solid #1e2a1c40;transition:.3s;width:100%}.mt b{font-weight:400;font-size:clamp(23px,2.3vw,37px);display:flex;justify-content:space-between;align-items:center}.mt b:after{content:"";width:17px;height:17px;border-radius:50%;border:1.5px solid;transition:.3s}.mt [aria-pressed=true]{color:#41702f}.mt [aria-pressed=true] b:after{background:#41702f;box-shadow:0 0 0 5px #41702f33}
+.fm{background:#2c4424;color:#eef2e6;padding:clamp(50px,6vw,90px) var(--px);display:flex;flex-wrap:wrap;gap:28px;align-items:end}.fm label{flex:1 1 220px}.fm input,.fm select{display:block;width:100%;min-height:54px;border:0;border-bottom:1px solid;background:none}.fm option{color:#111}.go{background:#eef2e6;color:#2c4424;font-weight:400;padding:13px 42px;transition:.2s}.go:hover{background:#c9dab8}
+footer{padding:24px var(--px);display:flex;flex-wrap:wrap;gap:4px 40px;justify-content:space-between;font-size:14px}
+@media(max-width:800px){.pn img{object-position:51% 62%}.fr{-webkit-mask:radial-gradient(ellipse 75% 20% at 50% 63%,#000 62%,#0000);mask:radial-gradient(ellipse 75% 20% at 50% 63%,#000 62%,#0000)}.mt{grid-template-columns:1fr}}
+</style></head><body><main><section class="h" id="h"><div class="pn"><img class="bk" src="stone.webp" alt="نظارة شمس على حجر وسط خضرة، صورة توضيحية"><img class="fr" src="stone.webp" alt=""><header class="tp"><span>نظارات الرحمة</span><a href="#fm">اسأل</a></header><h1 class="t a">الدنيا أوضح</h1><p class="t b" style="font-family:Gulzar;line-height:1.9">لما نظارتك صح</p></div></section>
+<section class="mt"><h2>الفريم اللي يناسب يومك</h2><div id="A"></div><div id="B"></div></section>
+<section class="fm" id="fm"><label>محتاج<select id="w"><option>نظارة بروشتة</option><option>نظارة شمس</option><option>كشف نظر</option></select></label><label>الاسم<input id="n" autocomplete="name"></label><a class="go" target="_blank" rel="noopener">ابعت على واتساب</a></section></main>
+<footer><span>شارع الجلاء، بجوار صيدلية الطرشوبي، المنصورة</span><bdi dir="ltr">01062121968</bdi><span>نموذج مقترح من XZARE، وليس الموقع الرسمي. الصورة توضيحية</span></footer>
+<script>
+const $=s=>document.querySelector(s),M=[['تيتانيوم','خفيف ومرن، ومناسب للبشرة الحساسة.'],['أسيتات','ألوان أغنى وشكل أوضح على الوش.'],['كليب أون','نظارة نظر وشمس في فريم واحد.'],['أطفال','مرن ويستحمل اللعب.']];let m=0;
+M.forEach((x,i)=>{const b=document.createElement('button');b.type='button';b.innerHTML=`<b>${x[0]}</b>${x[1]}`;b.onclick=()=>{m=i;up()};x.b=b;$(i%2?'#B':'#A').append(b)});
+function up(){M.forEach((x,i)=>x.b.setAttribute('aria-pressed',i===m));$('.go').href='https://wa.me/201062121968?text='+encodeURIComponent(`السلام عليكم نظارات الرحمة:\n- الفريم: ${M[m][0]}\n- محتاج: ${$('#w').value}\n- الاسم: ${$('#n').value||'—'}`)}document.addEventListener('input',up);up();
+const h=$('#h');let c=0;(function f(){const k=Math.min(1,Math.max(0,scrollY/(h.offsetHeight-innerHeight)*1.3));c+=(k-c)*.1;h.style.setProperty('--k',c.toFixed(3));h.classList.toggle('fo',k>.5);requestAnimationFrame(f)})();
+</script></body></html>
