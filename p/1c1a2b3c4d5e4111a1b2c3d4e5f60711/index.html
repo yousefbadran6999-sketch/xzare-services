@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مكتب إتقان للعمارة والديكور — الزقازيق</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <style>
+    :root { --bg:#F5F6F4; --paper:#FFFFFF; --ink:#1E2421; --ochre:#B47B38; --muted:#5B635E; --line:#E0E3DF; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { background:var(--bg); color:var(--ink); font-family:'IBM Plex Sans Arabic',sans-serif; line-height:1.8; overflow-x:hidden; }
+    h1,h2,h3 { font-family:'Alexandria',sans-serif; }
+    .num { font-variant-numeric:tabular-nums; direction:ltr; unicode-bidi:embed; }
+    a { color:inherit; text-decoration:none; }
+    .bar { background:var(--ink); color:#D1D7D4; font-size:12px; text-align:center; padding:8px 16px; }
+    header { background:#fff; border-bottom:1px solid var(--line); position:sticky; top:0; z-index:40; }
+    .nav { max-width:1200px; margin:0 auto; padding:16px 24px; display:flex; align-items:center; justify-content:space-between; }
+    .brand { font-family:'Alexandria',sans-serif; font-weight:800; font-size:21px; }
+    .brand span { color:var(--ochre); }
+    .btn { background:var(--ink); color:#fff; padding:10px 22px; font-size:14px; font-weight:600; border:none; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; }
+    .btn:hover { background:var(--ochre); }
+    .hero { max-width:1200px; margin:0 auto; padding:54px 24px 68px; display:grid; grid-template-columns:1.05fr 0.95fr; gap:44px; align-items:center; }
+    .eyebrow { color:var(--ochre); font-size:13px; font-weight:700; margin-bottom:12px; }
+    .hero h1 { font-size:clamp(30px,4vw,46px); line-height:1.36; margin-bottom:18px; }
+    .hero p { color:var(--muted); margin-bottom:26px; }
+    .hero-img { background:#fff; border:1px solid var(--line); padding:10px; overflow:hidden; }
+    .hero-img img { width:100%; height:440px; object-fit:cover; display:block; }
+    .wrap { max-width:1200px; margin:0 auto; padding:70px 24px; border-top:1px solid var(--line); }
+    .box { background:#fff; border:1px solid var(--line); padding:34px; display:grid; grid-template-columns:1.15fr 0.85fr; gap:32px; margin-top:24px; }
+    .f-grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+    .field label { display:block; font-size:13px; font-weight:600; margin-bottom:6px; }
+    .field select,.field input { width:100%; padding:11px; border:1px solid var(--line); background:var(--bg); font-family:inherit; }
+    .out { background:var(--ink); color:#D5DCD8; padding:26px; display:flex; flex-direction:column; justify-content:space-between; gap:16px; }
+    footer { border-top:1px solid var(--line); padding:26px 24px; text-align:center; color:var(--muted); font-size:13px; background:#fff; }
+    @media (max-width:900px){ .hero,.box{grid-template-columns:1fr;} .f-grid{grid-template-columns:1fr;} }
+  </style>
+</head>
+<body>
+  <div class="bar">نموذج مقترح من Xzare — ليس الموقع الرسمي لمكتب إتقان للعمارة والديكور (الزقازيق)</div>
+  <header><div class="nav"><div class="brand">إتقان <span>للعمارة والديكور</span></div><a class="btn" href="#calc">احجز معاينة بالزقازيق</a></div></header>
+  <section class="hero">
+    <div class="hero-copy">
+      <div class="eyebrow">شارع العبور تقاطع شارع المحافظة، برج العبور 2000 — الزقازيق</div>
+      <h1>تصميم معماري وتشطيبات داخلية وخارجية بإشراف هندسي في الزقازيق.</h1>
+      <p>نقدم حلول التشطيب المتكامل والديكورات الحديثة للشقق والفلل والعيادات والمحلات التجارية في الزقازيق والشرقية بمقايسات دقيقة.</p>
+      <a href="#calc" class="btn">جهّز طلب المعاينة الآن</a>
+    </div>
+    <div class="hero-img"><img id="eImg" src="./hero.jpg" alt="مكتب إتقان للعمارة والديكور — الزقازيق" /></div>
+  </section>
+  <section class="wrap" id="calc">
+    <h2 style="font-size:30px;">محدد طلب المعاينة والمقايسة</h2>
+    <div class="box">
+      <div class="f-grid">
+        <div class="field"><label for="t">نوع الوحدة</label><select id="t"><option value="شقة سكنية">شقة سكنية</option><option value="فيلا / دوبلكس">فيلا / دوبلكس</option><option value="مقر تجاري / عيادة">مقر تجاري / عيادة</option></select></div>
+        <div class="field"><label for="a">المساحة التقريبية (م²)</label><input type="number" id="a" value="170" /></div>
+        <div class="field"><label for="s">نطاق التنفيذ</label><select id="s"><option value="تشطيب كامل على المفتاح">تشطيب كامل على المفتاح</option><option value="تصميم 3D وإشراف هندسي">تصميم 3D وإشراف هندسي</option><option value="تجديد وديكور داخلي">تجديد وديكور داخلي</option></select></div>
+        <div class="field"><label for="c">المنطقة</label><input type="text" id="c" value="الزقازيق — القومية / فلل الجامعة" /></div>
+      </div>
+      <div class="out">
+        <div><h3 style="color:#fff; margin-bottom:10px;">ملخص الطلب</h3><p id="oT" style="font-size:14px; line-height:1.9;"></p></div>
+        <a id="waE" href="#" target="_blank" rel="noopener" class="btn" style="background:var(--ochre); width:100%;">إرسال طلب المعاينة على واتساب</a>
+      </div>
+    </div>
+  </section>
+  <footer>مكتب إتقان للعمارة والديكور — برج العبور 2000، شارع العبور، الزقازيق · ت: <span class="num">01002586073</span> · نموذج مقترح من Xzare</footer>
+  <script>
+    function sync(){
+      const t=document.getElementById('t').value, a=document.getElementById('a').value||'150', s=document.getElementById('s').value, c=document.getElementById('c').value||'الزقازيق';
+      document.getElementById('oT').textContent=`${t} · ${a} م² · ${s} · ${c}`;
+      document.getElementById('waE').href=`https://wa.me/201002586073?text=${encodeURIComponent(`مساء الخير مكتب إتقان للعمارة والديكور بالزقازيق، أرغب في حجز معاينة:\n- الوحدة: ${t}\n- المساحة: ${a} م²\n- النطاق: ${s}\n- المنطقة: ${c}`)}`;
+    }
+    ['t','a','s','c'].forEach(id=>{ document.getElementById(id).addEventListener('input',sync); document.getElementById(id).addEventListener('change',sync); }); sync();
+    window.addEventListener('load',()=>{ if(window.gsap&&window.ScrollTrigger){ gsap.registerPlugin(ScrollTrigger); gsap.from('.hero-copy > *',{y:14,duration:0.65,stagger:0.08}); gsap.to('#eImg',{scale:1.05,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}}); } });
+  </script>
+</body>
+</html>
