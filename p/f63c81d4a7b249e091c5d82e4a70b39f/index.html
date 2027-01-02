@@ -1,181 +1,21 @@
-<!doctype html>
-<html lang="ar" dir="rtl">
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="robots" content="noindex, nofollow" />
-  <title>مصنع الخلد للرخام والجرانيت — شق الثعبان، القاهرة</title>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <style>
-    :root { --stone:#f5f3ef; --white:#ffffff; --basalt:#151515; --muted:#68655f; --line:#e2ded6; --ease:cubic-bezier(0.16,1,0.3,1); }
-    * { box-sizing:border-box; }
-    html,body { margin:0; padding:0; width:100%; overflow-x:clip; background:var(--stone); color:var(--basalt); font-family:"IBM Plex Sans Arabic",system-ui,sans-serif; font-size:16px; line-height:1.78; }
-    a { color:inherit; text-decoration:none; }
-    img { max-width:100%; display:block; }
-    button { font:inherit; }
-
-    .bar { background:var(--basalt); color:#d8d5ce; font-size:12px; text-align:center; padding:8px 14px; }
-    header { position:sticky; top:0; z-index:30; background:rgba(245,243,239,0.95); backdrop-filter:blur(10px); border-bottom:1px solid var(--line); }
-    .nav { max-width:1320px; margin-inline:auto; padding:18px 32px; display:flex; justify-content:space-between; align-items:center; gap:14px; }
-    .brand { font-size:20px; font-weight:700; }
-    .nav-r { display:flex; align-items:center; gap:20px; font-size:14px; font-weight:600; }
-    @media (max-width:720px){ .nav{padding:14px 18px;} .nav-r a.hm{display:none;} }
-    .btn { display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:10px 22px; border:1px solid var(--basalt); background:transparent; color:var(--basalt); font-size:14px; font-weight:600; cursor:pointer; transition:all .2s ease; }
-    .btn:hover { background:var(--basalt); color:var(--white); }
-    .btn-fill { background:var(--basalt); color:var(--white); }
-    .btn-fill:hover { background:#333; }
-
-    .hero { max-width:1320px; margin-inline:auto; padding:64px 32px 0; border-bottom:1px solid var(--line); }
-    .hero-top { display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,0.8fr); gap:40px; align-items:end; margin-bottom:44px; }
-    @media (max-width:860px){ .hero{padding:36px 18px 0;} .hero-top{grid-template-columns:1fr; gap:20px;} }
-    h1 { font-size:clamp(34px,4.8vw,60px); line-height:1.32; font-weight:700; margin:0; }
-    .hero-img-wrap { overflow:hidden; aspect-ratio:21/9; background:#dedbd4; }
-    .hero-img-wrap img { width:100%; height:100%; object-fit:cover; will-change:transform; }
-    @media (max-width:720px){ .hero-img-wrap{aspect-ratio:16/10;} }
-
-    .section { max-width:1320px; margin-inline:auto; padding:84px 32px; border-bottom:1px solid var(--line); }
-    @media (max-width:720px){ .section{padding:52px 18px;} }
-    h2 { font-size:clamp(28px,3.4vw,42px); line-height:1.35; margin:0 0 12px; }
-    .sub { color:var(--muted); max-width:56ch; margin:0 0 40px; }
-
-    .spec-grid { display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,0.9fr); gap:48px; align-items:start; }
-    @media (max-width:860px){ .spec-grid{grid-template-columns:1fr;} }
-    .grp { margin-bottom:24px; }
-    .grp-lbl { display:block; font-size:14px; font-weight:700; margin-bottom:10px; }
-    .pills { display:flex; flex-wrap:wrap; gap:8px; }
-    .pill { min-height:44px; padding:8px 16px; border:1px solid var(--line); background:var(--white); color:var(--basalt); font-size:14px; font-weight:600; cursor:pointer; transition:all .18s ease; }
-    .pill.active { background:var(--basalt); border-color:var(--basalt); color:var(--white); }
-    .sheet { background:var(--white); border:1px solid var(--line); padding:34px 28px; }
-    .row { display:flex; justify-content:space-between; padding:12px 0; border-bottom:1px solid var(--line); font-size:14px; }
-    .row span { color:var(--muted); }
-
-    footer { max-width:1320px; margin-inline:auto; padding:32px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; font-size:13px; color:var(--muted); }
-  </style>
-</head>
-<body>
-  <div class="bar" data-i18n="bar">نموذج مقترح من Xzare، مش الموقع الرسمي — مصنع الخلد للرخام والجرانيت (شق الثعبان، القاهرة)</div>
-  <header>
-    <div class="nav">
-      <div class="brand" data-i18n="brand">مصنع الخلد للرخام والجرانيت</div>
-      <div class="nav-r">
-        <a class="hm" href="#specifier" data-i18n="navSpec">محدد الألواح والتصدير</a>
-        <button class="btn" id="langBtn" type="button">EN</button>
-        <a class="btn btn-fill" href="#specifier" data-i18n="navRfq">طلب تسعير</a>
-      </div>
-    </div>
-  </header>
-
-  <main>
-    <section class="hero">
-      <div class="hero-top">
-        <h1 data-i18n="h1">رخام وجرانيت مصري فاخر للمشروعات والتصدير من شق الثعبان.</h1>
-        <div>
-          <p style="color:var(--muted);margin:0 0 22px;" data-i18n="lead">توريد ألواح وترابيع جلالة فص، صني منيا، وجرانيت مصري بتشطيبات معمارية دقيقة للمقاولين ومشروعات الفنادق وحاويات التصدير.</p>
-          <a class="btn btn-fill" href="#specifier" data-i18n="cta">جهّز مواصفات التوريد</a>
-        </div>
-      </div>
-      <div class="hero-img-wrap">
-        <img id="marbleImg" src="./marble_hero.jpg" width="1440" height="640" fetchpriority="high" alt="ألواح رخام مصري مصقول داخل معرض ومصنع الخلد" />
-      </div>
-    </section>
-
-    <section class="section" id="specifier">
-      <h2 class="js-up" data-i18n="specTitle">محدد الخامة والمقاس وطلب التسعير</h2>
-      <p class="sub js-up" data-i18n="specSub">اختر نوع الرخام أو الجرانيت والتشطيب والسماكة لتوليد طلب تسعير منسّق مباشرة على واتساب المصنع.</p>
-      <div class="spec-grid">
-        <div class="js-up">
-          <div class="grp">
-            <span class="grp-lbl" data-i18n="g1">نوع الخامة</span>
-            <div class="pills" data-k="stone">
-              <button class="pill active" type="button" data-v="جلالة فص (Galala Extra)">جلالة فص</button>
-              <button class="pill" type="button" data-v="صني منيا (Sunny Menia)">صني منيا</button>
-              <button class="pill" type="button" data-v="سيلفيا / تريستا">سيلفيا / تريستا</button>
-              <button class="pill" type="button" data-v="جرانيت مصري (جندولا / حلايب)">جرانيت مصري</button>
-            </div>
-          </div>
-          <div class="grp">
-            <span class="grp-lbl" data-i18n="g2">التشطيب السطحي</span>
-            <div class="pills" data-k="fin">
-              <button class="pill active" type="button" data-v="لامع مصقول (Polished)">لامع مصقول</button>
-              <button class="pill" type="button" data-v="مطفي ناعم (Honed)">مطفي (Honed)</button>
-              <button class="pill" type="button" data-v="فليم للخارجي (Flamed)">فليم للخارجي</button>
-            </div>
-          </div>
-          <div class="grp">
-            <span class="grp-lbl" data-i18n="g3">السماكة ونوع التوريد</span>
-            <div class="pills" data-k="thick">
-              <button class="pill active" type="button" data-v="ألواح 2 سم (توريد محلي)">ألواح 2 سم (محلي)</button>
-              <button class="pill" type="button" data-v="ألواح 3 سم / درج">ألواح 3 سم / درج</button>
-              <button class="pill" type="button" data-v="ترابيع مقاسات خاصة">ترابيع مقاسات خاصة</button>
-              <button class="pill" type="button" data-v="حاوية تصدير 20 قدم (Export)">حاوية تصدير 20 قدم</button>
-            </div>
-          </div>
-        </div>
-
-        <div class="sheet js-up">
-          <strong style="font-size:20px;display:block;margin-bottom:16px;" data-i18n="shTitle">بيان طلب التسعير</strong>
-          <div class="row"><span data-i18n="r1">الخامة</span><strong id="oStone">جلالة فص (Galala Extra)</strong></div>
-          <div class="row"><span data-i18n="r2">التشطيب</span><strong id="oFin">لامع مصقول (Polished)</strong></div>
-          <div class="row"><span data-i18n="r3">السماكة / التوريد</span><strong id="oThick">ألواح 2 سم (توريد محلي)</strong></div>
-          <div class="row"><span data-i18n="r4">المصنع</span><strong>مصنع الخلد — شق الثعبان، القاهرة</strong></div>
-          <button class="btn btn-fill" id="waMarbleBtn" type="button" style="width:100%;margin-top:24px;" data-i18n="waBtn">إرسال طلب التسعير عبر واتساب المصنع</button>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <span>مصنع الخلد للرخام والجرانيت — شق الثعبان، القاهرة · <bdi>01005191579</bdi></span>
-    <a href="https://xzare.pages.dev/" target="_blank" rel="noopener">نموذج مقترح من Xzare (<bdi>xzare.pages.dev</bdi>)</a>
-  </footer>
-
-  <script>
-    const mSt = { stone: "جلالة فص (Galala Extra)", fin: "لامع مصقول (Polished)", thick: "ألواح 2 سم (توريد محلي)" };
-    document.querySelectorAll(".pills").forEach(g => {
-      const k = g.dataset.k;
-      g.querySelectorAll(".pill").forEach(b => b.addEventListener("click", () => {
-        g.querySelectorAll(".pill").forEach(x => x.classList.remove("active"));
-        b.classList.add("active"); mSt[k] = b.dataset.v;
-        document.getElementById("oStone").textContent = mSt.stone;
-        document.getElementById("oFin").textContent = mSt.fin;
-        document.getElementById("oThick").textContent = mSt.thick;
-      }));
-    });
-    document.getElementById("waMarbleBtn").addEventListener("click", () => {
-      const msg = `السلام عليكم، طلب تسعير من مصنع الخلد للرخام والجرانيت:\n- الخامة: ${mSt.stone}\n- التشطيب: ${mSt.fin}\n- السماكة/التوريد: ${mSt.thick}`;
-      window.open("https://wa.me/201005191579?text=" + encodeURIComponent(msg), "_blank", "noopener");
-    });
-
-    const en = {
-      bar: "Proposed preview by Xzare (Not the official site) — El Khold Marble & Granite, Shaq El Thoaban, Cairo",
-      brand: "El Khold Marble & Granite", navSpec: "Slab Specifier", navRfq: "Request Quote",
-      h1: "Egyptian marble & granite slabs crafted for architecture and export.",
-      lead: "Direct quarry-to-project supply from Shaq El Thoaban, Cairo — Galala Extra, Sunny Menia, and Egyptian Granite slabs & tiles for contractors and international containers.",
-      cta: "Configure Stone RFQ", specTitle: "Slab & Export Container Specifier",
-      specSub: "Select stone variety, surface finish, and thickness to send a structured WhatsApp RFQ.",
-      g1: "Stone Variety", g2: "Surface Finish", g3: "Thickness & Logistics",
-      shTitle: "Quotation Summary", r1: "Stone", r2: "Finish", r3: "Format", r4: "Factory",
-      waBtn: "Send Stone RFQ via WhatsApp"
-    };
-    const ar = {}; document.querySelectorAll("[data-i18n]").forEach(e => ar[e.dataset.i18n] = e.innerHTML);
-    let lg = "ar";
-    document.getElementById("langBtn").addEventListener("click", () => {
-      lg = lg === "ar" ? "en" : "ar";
-      document.documentElement.lang = lg; document.documentElement.dir = lg === "ar" ? "rtl" : "ltr";
-      document.getElementById("langBtn").textContent = lg === "ar" ? "EN" : "عربي";
-      document.querySelectorAll("[data-i18n]").forEach(e => { if (en[e.dataset.i18n]) e.innerHTML = lg === "ar" ? ar[e.dataset.i18n] : en[e.dataset.i18n]; });
-    });
-
-    window.addEventListener("DOMContentLoaded", () => {
-      if (!window.gsap || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-      gsap.registerPlugin(ScrollTrigger);
-      gsap.to("#marbleImg", { scale: 1.09, yPercent: 8, ease: "none", scrollTrigger: { trigger: ".hero-img-wrap", start: "top bottom", end: "bottom top", scrub: true } });
-      gsap.utils.toArray(".js-up").forEach(el => gsap.from(el, { y: 28, opacity: 0, duration: 0.85, ease: "expo.out", scrollTrigger: { trigger: el, start: "top 86%", once: true } }));
-    });
-  </script>
-</body>
-</html>
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><title>الخلد للرخام والجرانيت — شق الثعبان</title><link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Noto+Sans+Arabic:wght@300;600&display=swap" rel="stylesheet"><style>*{box-sizing:border-box;margin:0}html{overflow-x:clip;scroll-behavior:smooth}body{overflow-x:clip;-webkit-font-smoothing:antialiased}a{color:inherit;text-decoration:none}button,input,select{font:inherit;color:inherit;border-radius:0}button{background:none;border:0;cursor:pointer}img{display:block;max-width:100%}:focus-visible{outline:2px solid currentColor;outline-offset:4px}:root{--px:clamp(20px,5vw,84px)}
+body{font:300 17px/1.85 "Noto Sans Arabic",sans-serif;background:#171512;color:#f6efe2}h1,h2{font:400 1em/1.25 Lalezar}[dir=ltr] h1,[dir=ltr] h2{letter-spacing:-.01em}
+.h{height:270svh}.pn{position:sticky;top:0;height:100svh;overflow:hidden}.sl{position:absolute;inset:0;background-size:cover;background-position:50%;transition:background-image .5s,filter .5s}.sl.cream{background-image:url(cream.webp)}.sl.granite{background-image:url(granite.webp)}
+.hf{position:absolute;inset:0;will-change:transform}.hf img{width:100%;height:100%;object-fit:cover}.hf:after{content:"";position:absolute;inset:0;background:linear-gradient(#17151299,#17151200 35%,#17151200 50%,#171512cc)}.hf.u{clip-path:polygon(0 0,100% 0,100% 42%,0 60%);transform:translateY(calc(var(--k,0)*-64%))}.hf.d{clip-path:polygon(0 60%,100% 42%,100% 100%,0 100%);transform:translateY(calc(var(--k,0)*62%))}
+.bl{position:absolute;inset:0;width:100%;height:100%;clip-path:inset(0 0 0 calc(100% - var(--c,0)*100%));pointer-events:none}.bl path{stroke:#fff;stroke-width:.35;fill:none;opacity:calc(1 - var(--k,0)*3);vector-effect:non-scaling-stroke;stroke-width:3px}
+.pn header{position:absolute;z-index:4;inset:18px var(--px) auto;display:flex;justify-content:space-between;align-items:center}.pn header button,.pn header a{background:#171512;color:#f6efe2;padding:7px 20px}.pn header div{display:flex;gap:10px}.pn>h1{position:absolute;z-index:3;bottom:5vh;inset-inline-start:var(--px);font-size:clamp(70px,12vw,210px);opacity:calc(1 - var(--k,0)*3)}
+.st{position:absolute;z-index:3;top:50%;inset-inline:var(--px);transform:translateY(-50%);text-align:center;opacity:calc(var(--k,0)*3 - 2);color:var(--ink,#2c2114)}.st h2{font-size:clamp(58px,10vw,180px)}.st p{font-size:clamp(18px,1.5vw,24px);font-weight:600;max-width:40ch;margin-inline:auto}
+.ch{display:grid;grid-template-columns:repeat(4,1fr);position:sticky;bottom:0;z-index:5;background:#171512}.ch button{padding:20px 8px;font-weight:600;border-top:4px solid #ffffff26;transition:.3s}.ch button:hover{background:#2b2721}.ch [aria-pressed=true]{border-color:#dcb77c;color:#dcb77c}
+.fm{padding:clamp(56px,7vw,110px) var(--px)}.fm h2{font-size:clamp(40px,5.4vw,92px);margin-bottom:22px}.fm div{display:flex;flex-wrap:wrap;gap:28px;align-items:end}.fm label{flex:1 1 180px}.fm select,.fm input{display:block;width:100%;min-height:54px;border:0;border-bottom:1.5px solid;background:none}.fm option{color:#171512}.go{background:#dcb77c;color:#171512;font-weight:600;padding:13px 44px;transition:.2s}.go:hover{background:#f6efe2}
+footer{padding:24px var(--px);display:flex;flex-wrap:wrap;gap:4px 40px;justify-content:space-between;font-size:14px;border-top:1px solid #f6efe226}
+@media(max-width:700px){.ch button{font-size:14px;padding:16px 2px}}
+</style></head><body><main><section class="h" id="h"><div class="pn"><div class="sl cream" id="s"></div><div class="st"><h2 id="n" aria-live="polite"></h2><p id="p"></p></div><div class="hf d"><img src="yard.webp" alt=""></div><div class="hf u"><img src="yard.webp" alt="ألواح رخام في ساحة مصنع، صورة توضيحية"></div><svg class="bl" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M100 42 0 60"/></svg><header><b data-t="l"></b><div><button type="button" id="l"></button><a href="#fm" data-t="a"></a></div></header><h1 data-t="h"></h1></div></section>
+<div class="ch" id="c"></div><section class="fm" id="fm"><h2 data-t="f"></h2><div><label><span data-t="x"></span><select id="x"></select></label><label><span data-t="y"></span><select id="y"></select></label><label><span data-t="m"></span><input id="m" inputmode="numeric"></label><a class="go" target="_blank" rel="noopener" data-t="g"></a></div></section></main>
+<footer><span data-t="w"></span><bdi dir="ltr">01005191579</bdi><span data-t="z"></span></footer>
+<script>
+const $=s=>document.querySelector(s),T={ar:{l:'الخلد للرخام والجرانيت',h:'من قلب الحجر',a:'اطلب تسعير',f:'فصّل لوحك',x:'التشطيب',y:'التوريد',m:'المساحة بالمتر',g:'ابعت للتسعير',w:'شق الثعبان، القاهرة',z:'نموذج مقترح من XZARE، وليس الموقع الرسمي. الصور توضيحية ولون الحجر بيختلف من بلوك لبلوك',X:['لامع مصقول','مطفي','فليم للخارجي'],Y:['ألواح 2 سم','ألواح 3 سم أو درج','ترابيع بمقاس خاص','حاوية تصدير 20 قدم'],S:[['جلالة فص','كريمي هادي، للأرضيات والسلالم والمداخل الواسعة.'],['صني منيا','أصفر شمسي، للواجهات والمشروعات الدافية.'],['تريستا','بيج رمادي، شخصيته واضحة في الحوائط والريسبشن.'],['جرانيت مصري','صلب وبيستحمل، للمطابخ والسلالم والخارجي.']],H:'السلام عليكم مصنع الخلد، عايز تسعير:'},en:{l:'El Khold Marble & Granite',h:'Cut from the core',a:'Get a quote',f:'Specify your slab',x:'Finish',y:'Supply',m:'Area in m²',g:'Send for pricing',w:'Shaq Al Thu’ban, Cairo',z:'Concept by XZARE, not the official website. Illustrative photos, stone colour varies by block',X:['Polished','Honed','Flamed, for outdoors'],Y:['2 cm slabs','3 cm slabs or steps','Cut to size tiles','20 ft export container'],S:[['Galala','Calm cream for floors, stairs and wide lobbies.'],['Sunny Menia','Sunny yellow for facades and warm projects.'],['Triesta','Grey beige, strong on walls and receptions.'],['Egyptian granite','Hard wearing, for kitchens, stairs and outdoors.']],H:'Hello El Khold, I need a quote:'}},V=[['cream','none','#33261a'],['cream','sepia(.75) saturate(2) hue-rotate(-6deg) brightness(.97)','#3a2506'],['cream','grayscale(.72) brightness(.84) contrast(1.25)','#1f1b17'],['granite','none','#fff']];let L='ar',s=0;
+function lang(){const t=T[L];document.documentElement.lang=L;document.documentElement.dir=L==='ar'?'rtl':'ltr';document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t[e.dataset.t]);$('#l').textContent=L==='ar'?'EN':'عربي';for(const k of['x','y']){const v=$('#'+k).selectedIndex;$('#'+k).innerHTML=t[k.toUpperCase()].map(o=>'<option>'+o+'</option>').join('');$('#'+k).selectedIndex=Math.max(0,v)}$('#c').innerHTML='';t.S.forEach((x,i)=>{const b=document.createElement('button');b.type='button';b.textContent=x[0];b.onclick=()=>{s=i;up();const h=$('#h'),y=h.offsetHeight-innerHeight;if(scrollY<y*.75)scrollTo({top:y*.9,behavior:'smooth'})};$('#c').append(b)});up()}
+function up(){const t=T[L],x=t.S[s],v=V[s];[...$('#c').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===s));$('#s').className='sl '+v[0];$('#s').style.filter=v[1];$('.st').style.setProperty('--ink',v[2]);$('#n').textContent=x[0];$('#p').textContent=x[1];$('.go').href='https://wa.me/201005191579?text='+encodeURIComponent(t.H+'\n- '+x[0]+' / '+$('#x').value+'\n- '+$('#y').value+'\n- '+($('#m').value||'—')+' m²')}
+$('#l').onclick=()=>{L=L==='ar'?'en':'ar';lang()};document.addEventListener('input',up);lang();new Image().src='granite.webp';
+const h=$('#h'),rm=matchMedia('(prefers-reduced-motion:reduce)').matches;let c=0;(function f(){const q=Math.min(1,scrollY/(h.offsetHeight-innerHeight)*1.15);c+=(q-c)*(rm?1:.13);h.style.setProperty('--c',Math.min(1,c/.25).toFixed(3));h.style.setProperty('--k',Math.max(0,(c-.25)/.75).toFixed(4));requestAnimationFrame(f)})();
+</script></body></html>
