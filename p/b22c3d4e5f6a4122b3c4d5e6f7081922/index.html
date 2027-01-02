@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مطعم أسماك الشامي — شارع 19، رأس البر</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <style>
+    :root { --bg:#FFFDF8; --paper:#FFFFFF; --ink:#102A43; --coral:#D64933; --sand:#F4EAD5; --muted:#566A7D; --line:#E7DEC8; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { background:var(--bg); color:var(--ink); font-family:'IBM Plex Sans Arabic',sans-serif; line-height:1.8; overflow-x:hidden; }
+    h1,h2,h3 { font-family:'Cairo',sans-serif; }
+    .num { font-variant-numeric:tabular-nums; direction:ltr; unicode-bidi:embed; }
+    a { color:inherit; text-decoration:none; }
+    .bar { background:var(--ink); color:#D1DFEC; font-size:12px; text-align:center; padding:8px 16px; }
+    header { background:#fff; border-bottom:1px solid var(--line); position:sticky; top:0; z-index:40; }
+    .nav { max-width:1200px; margin:0 auto; padding:15px 24px; display:flex; align-items:center; justify-content:space-between; }
+    .brand { font-family:'Cairo',sans-serif; font-weight:800; font-size:22px; }
+    .brand span { color:var(--coral); }
+    .btn { background:var(--coral); color:#fff; padding:10px 22px; font-size:14px; font-weight:600; border:none; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; }
+    .hero { max-width:1200px; margin:0 auto; padding:52px 24px 68px; display:grid; grid-template-columns:1fr 1.05fr; gap:40px; align-items:center; }
+    .eyebrow { color:var(--coral); font-size:13px; font-weight:700; margin-bottom:10px; }
+    .hero h1 { font-size:clamp(32px,4.2vw,50px); line-height:1.35; margin-bottom:18px; }
+    .hero p { color:var(--muted); margin-bottom:24px; }
+    .hero-img { background:var(--sand); padding:10px; border:1px solid var(--line); overflow:hidden; }
+    .hero-img img { width:100%; height:440px; object-fit:cover; display:block; }
+    .wrap { max-width:1200px; margin:0 auto; padding:68px 24px; border-top:1px solid var(--line); }
+    .grid { display:grid; grid-template-columns:1.25fr 0.75fr; gap:28px; margin-top:24px; }
+    .dishes { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+    .dish { background:#fff; border:1px solid var(--line); padding:18px; display:flex; flex-direction:column; justify-content:space-between; gap:10px; }
+    .dish button { background:var(--sand); border:1px solid var(--line); color:var(--ink); padding:8px; cursor:pointer; font-family:inherit; font-weight:600; }
+    .dish button:hover { background:var(--coral); color:#fff; border-color:var(--coral); }
+    .tray { background:var(--ink); color:#E4EEF7; padding:24px; }
+    .tray ul { list-style:none; margin:14px 0 18px; font-size:14px; }
+    .tray li { display:flex; justify-content:space-between; padding:7px 0; border-bottom:1px solid rgba(255,255,255,0.14); }
+    footer { border-top:1px solid var(--line); padding:26px 24px; text-align:center; color:var(--muted); font-size:13px; background:#fff; }
+    @media (max-width:900px){ .hero,.grid,.dishes{grid-template-columns:1fr;} }
+  </style>
+</head>
+<body>
+  <div class="bar">نموذج مقترح من Xzare — ليس الموقع الرسمي لمطعم أسماك الشامي (رأس البر)</div>
+  <header><div class="nav"><div class="brand">أسماك <span>الشامي</span> — رأس البر</div><a class="btn" href="#menu">اطلب صينية السمك الآن</a></div></header>
+  <section class="hero">
+    <div class="hero-copy">
+      <div class="eyebrow">شارع رقم 19 — رأس البر، دمياط</div>
+      <h1>أسماك البحر الدمياطي الطازجة يومياً — مشوي ومقلي وطواجن في قلب رأس البر.</h1>
+      <p>جهّز طلبك أو صينية عائلتك من صيد اليوم (دنيس، بوري، جمبري، سبيط، وطواجن سي فود) واستلمها سخنة من فرع شارع 19 أو اطلب توصيل داخل رأس البر.</p>
+      <a href="#menu" class="btn">اختر أصنافك على واتساب</a>
+    </div>
+    <div class="hero-img"><img id="sImg" src="./hero.jpg" alt="أسماك ومأكولات بحرية دمياطية — أسماك الشامي رأس البر" /></div>
+  </section>
+  <section class="wrap" id="menu">
+    <h2 style="font-size:32px;">تشكيلة صيد اليوم — شارع 19</h2>
+    <div class="grid">
+      <div class="dishes" id="dishes"></div>
+      <aside class="tray">
+        <h3 style="color:#fff; font-size:20px;">طلبك من الشامي</h3>
+        <ul id="trayList"><li>اختر الأصناف من القائمة</li></ul>
+        <a id="waS" href="https://wa.me/201227665051" target="_blank" rel="noopener" class="btn" style="width:100%;">إرسال الطلب لفرع شارع 19 عبر واتساب</a>
+      </aside>
+    </div>
+  </section>
+  <footer>مطعم أسماك الشامي — شارع 19، رأس البر، دمياط · ت: <span class="num">01227665051</span> · نموذج مقترح من Xzare</footer>
+  <script>
+    const items=['بوري مشوي ردة / سنجاري','دنيس زيت وليمون','جمبري مشوي / مقلي','طاجن سبيط بالصوص الأبيض أو الأحمر','شوربة سي فود مخلي بالكريمة','أرز صيادية دمياطي + سلطات وطحينة'];
+    const cart={};
+    const el=document.getElementById('dishes');
+    function draw(){
+      const ul=document.getElementById('trayList'), ks=Object.keys(cart);
+      if(!ks.length){ ul.innerHTML='<li>اختر الأصناف من القائمة</li>'; return; }
+      ul.innerHTML=ks.map(k=>`<li><span>${k}</span><strong class="num">× ${cart[k]}</strong></li>`).join('');
+      document.getElementById('waS').href=`https://wa.me/201227665051?text=${encodeURIComponent('مساء الخير مطعم أسماك الشامي رأس البر، طلب جديد:\n'+ks.map(k=>`- ${k} (${cart[k]})`).join('\n'))}`;
+    }
+    items.forEach(n=>{ const d=document.createElement('div'); d.className='dish'; d.innerHTML=`<h3>${n}</h3><button>+ أضف للطلب</button>`; d.querySelector('button').onclick=()=>{ cart[n]=(cart[n]||0)+1; draw(); }; el.appendChild(d); });
+    window.addEventListener('load',()=>{ if(window.gsap&&window.ScrollTrigger){ gsap.registerPlugin(ScrollTrigger); gsap.from('.hero-copy > *',{y:14,duration:0.65,stagger:0.08}); gsap.to('#sImg',{scale:1.05,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}}); } });
+  </script>
+</body>
+</html>

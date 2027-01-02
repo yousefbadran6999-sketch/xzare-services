@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>سوبر كارز المنصورة (Super Cars) — شارع سامية الجمل</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <style>
+    :root { --bg:#F8F9FA; --paper:#FFFFFF; --ink:#16181D; --emerald:#047857; --muted:#5A6270; --line:#E2E6EC; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { background:var(--bg); color:var(--ink); font-family:'IBM Plex Sans Arabic',sans-serif; line-height:1.8; overflow-x:hidden; }
+    h1,h2,h3 { font-family:'Cairo',sans-serif; }
+    .num { font-variant-numeric:tabular-nums; direction:ltr; unicode-bidi:embed; }
+    a { color:inherit; text-decoration:none; }
+    .bar { background:var(--ink); color:#CFD5DE; font-size:12px; text-align:center; padding:8px 16px; }
+    header { background:#fff; border-bottom:1px solid var(--line); position:sticky; top:0; z-index:40; }
+    .nav { max-width:1200px; margin:0 auto; padding:16px 24px; display:flex; align-items:center; justify-content:space-between; }
+    .brand { font-family:'Cairo',sans-serif; font-weight:800; font-size:21px; }
+    .brand span { color:var(--emerald); }
+    .btn { background:var(--emerald); color:#fff; padding:10px 22px; font-size:14px; font-weight:700; border:none; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; }
+    .hero { max-width:1200px; margin:0 auto; padding:52px 24px 68px; }
+    .hero-top { display:grid; grid-template-columns:1.15fr 0.85fr; gap:36px; align-items:end; margin-bottom:32px; }
+    .eyebrow { color:var(--emerald); font-size:13px; font-weight:700; margin-bottom:10px; }
+    .hero h1 { font-size:clamp(32px,4vw,48px); line-height:1.35; }
+    .hero-img { background:#fff; border:1px solid var(--line); padding:10px; overflow:hidden; }
+    .hero-img img { width:100%; height:440px; object-fit:cover; display:block; }
+    .wrap { max-width:1200px; margin:0 auto; padding:70px 24px; border-top:1px solid var(--line); }
+    .cards { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-top:24px; }
+    .card { background:#fff; border:1px solid var(--line); padding:26px; display:flex; flex-direction:column; justify-content:space-between; gap:14px; }
+    .card p { font-size:14px; color:var(--muted); }
+    footer { border-top:1px solid var(--line); padding:26px 24px; text-align:center; color:var(--muted); font-size:13px; background:#fff; }
+    @media (max-width:900px){ .hero-top,.cards{grid-template-columns:1fr;} }
+  </style>
+</head>
+<body>
+  <div class="bar">نموذج مقترح من Xzare — ليس الموقع الرسمي لمعرض سوبر كارز المنصورة</div>
+  <header><div class="nav"><div class="brand">Super <span>Cars</span> — سوبر كارز المنصورة</div><a class="btn" href="#services">تواصل مع المعرض</a></div></header>
+  <section class="hero">
+    <div class="hero-top">
+      <div>
+        <div class="eyebrow">شارع سامية الجمل (بجوار عمارة عصور) — المنصورة</div>
+        <h1>تشكيلة واسعة من السيارات الجديدة والمستعملة بحالة الزيرو في المنصورة.</h1>
+      </div>
+      <div>
+        <p style="color:var(--muted); margin-bottom:18px;">معاينة فورية بشارع سامية الجمل، فحص فني كامل، وتسهيلات بيع واستبدال وتقسيط مباشرة.</p>
+        <a href="https://wa.me/201092407408?text=%D9%85%D8%B3%D8%A7%D8%A1%20%D8%A7%D9%84%D8%AE%D9%8A%D8%B1%20%D8%B3%D9%88%D8%A8%D8%B1%20%D9%83%D8%A7%D8%B1%D8%B2%20%D8%A7%D9%84%D9%85%D9%86%D8%B5%D9%88%D8%B1%D8%A9%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D9%85%D8%B9%D8%B1%D9%81%D8%A9%20%D8%A7%D9%84%D8%B3%D9%8A%D8%A7%D8%B1%D8%A7%D8%AA%20%D8%A7%D9%84%D9%85%D8%AA%D8%A7%D8%AD%D8%A9%20%D8%AD%D8%A7%D9%84%D9%8A%D8%A7%D9%8B" target="_blank" rel="noopener" class="btn">اسأل عن السيارات المتاحة على واتساب</a>
+      </div>
+    </div>
+    <div class="hero-img"><img id="scImg" src="./hero.jpg" alt="سوبر كارز المنصورة — شارع سامية الجمل" /></div>
+  </section>
+  <section class="wrap" id="services">
+    <h2 style="font-size:30px;">خدمات معرض سوبر كارز المنصورة</h2>
+    <div class="cards">
+      <div class="card"><div><h3>سيارات زيرو تسليم فوري</h3><p>مختلف الماركات الأوروبية والكورية واليابانية بأفضل العروض في المنصورة.</p></div><a class="btn" href="https://wa.me/201092407408?text=%D9%85%D8%B3%D8%A7%D8%A1%20%D8%A7%D9%84%D8%AE%D9%8A%D8%B1%20%D8%B3%D9%88%D8%A8%D8%B1%20%D9%83%D8%A7%D8%B1%D8%B2%D8%8C%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%A7%D9%84%D8%B3%D9%8A%D8%A7%D8%B1%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B2%D9%8A%D8%B1%D9%88%20%D8%A7%D9%84%D9%85%D8%AA%D8%A7%D8%AD%D8%A9" target="_blank" rel="noopener">استفسر الآن</a></div>
+      <div class="card"><div><h3>مستعمل كسر زيرو مفحوص</h3><p>سيارات فابريكا بالكامل بتقارير فحص دقيقة قبل التعاقد.</p></div><a class="btn" href="https://wa.me/201092407408?text=%D9%85%D8%B3%D8%A7%D8%A1%20%D8%A7%D9%84%D8%AE%D9%8A%D8%B1%20%D8%B3%D9%88%D8%A8%D8%B1%20%D9%83%D8%A7%D8%B1%D8%B2%D8%8C%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%A7%D9%84%D8%B3%D9%8A%D8%A7%D8%B1%D8%A7%D8%AA%20%D9%83%D8%B3%D8%B1%20%D8%A7%D9%84%D8%B2%D9%8A%D8%B1%D9%88" target="_blank" rel="noopener">استفسر الآن</a></div>
+      <div class="card"><div><h3>استبدال وتقسيط مباشر</h3><p>قيّم سيارتك الحالية واستبدلها بأعلى فئة بأنظمة سداد مرنة.</p></div><a class="btn" href="https://wa.me/201092407408?text=%D9%85%D8%B3%D8%A7%D8%A1%20%D8%A7%D9%84%D8%AE%D9%8A%D8%B1%20%D8%B3%D9%88%D8%A8%D8%B1%20%D9%83%D8%A7%D8%B1%D8%B2%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%AA%D9%82%D9%8A%D9%8A%D9%85%20%D9%88%D8%A7%D8%B3%D8%AA%D8%A8%D8%AF%D8%A7%D9%84%20%D8%B3%D9%8A%D8%A7%D8%B1%D8%AA%D9%8A" target="_blank" rel="noopener">اطلب تقييم</a></div>
+    </div>
+  </section>
+  <footer>معرض سوبر كارز المنصورة — شارع سامية الجمل بجوار عمارة عصور، المنصورة · ت: <span class="num">01092407408</span> · نموذج مقترح من Xzare</footer>
+  <script>window.addEventListener('load',()=>{ if(window.gsap&&window.ScrollTrigger){ gsap.registerPlugin(ScrollTrigger); gsap.from('.hero-top > *',{y:14,duration:0.65,stagger:0.08}); gsap.to('#scImg',{scale:1.05,ease:'none',scrollTrigger:{trigger:'.hero-img',start:'top bottom',end:'bottom top',scrub:true}}); } });</script>
+</body>
+</html>

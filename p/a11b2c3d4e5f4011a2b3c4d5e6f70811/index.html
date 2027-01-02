@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>وي ديزاين (We Design) — تصميم داخلي وتشطيبات بالإسكندرية</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <style>
+    :root { --bg:#F5F7FA; --paper:#FFFFFF; --sea:#0E2A47; --brass:#B08D57; --muted:#566575; --line:#DCE3EB; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { background:var(--bg); color:var(--sea); font-family:'IBM Plex Sans Arabic',sans-serif; line-height:1.8; overflow-x:hidden; }
+    h1,h2,h3 { font-family:'Alexandria',sans-serif; }
+    .num { font-variant-numeric:tabular-nums; direction:ltr; unicode-bidi:embed; }
+    a { color:inherit; text-decoration:none; }
+    .bar { background:var(--sea); color:#C9D7E6; font-size:12px; text-align:center; padding:8px 16px; }
+    header { background:#fff; border-bottom:1px solid var(--line); position:sticky; top:0; z-index:40; }
+    .nav { max-width:1240px; margin:0 auto; padding:16px 24px; display:flex; align-items:center; justify-content:space-between; }
+    .brand { font-family:'Alexandria',sans-serif; font-weight:800; font-size:20px; }
+    .brand span { color:var(--brass); }
+    .btn { background:var(--sea); color:#fff; padding:10px 22px; font-size:14px; font-weight:600; border:none; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; }
+    .btn:hover { background:var(--brass); }
+    .hero { max-width:1240px; margin:0 auto; padding:54px 24px 68px; display:grid; grid-template-columns:1.05fr 0.95fr; gap:44px; align-items:center; }
+    .eyebrow { color:var(--brass); font-size:13px; font-weight:600; margin-bottom:12px; }
+    .hero h1 { font-size:clamp(30px,4vw,48px); line-height:1.36; margin-bottom:18px; }
+    .hero p { color:var(--muted); margin-bottom:26px; }
+    .hero-img { background:#fff; border:1px solid var(--line); padding:10px; overflow:hidden; }
+    .hero-img img { width:100%; height:450px; object-fit:cover; display:block; }
+    .wrap { max-width:1240px; margin:0 auto; padding:72px 24px; border-top:1px solid var(--line); }
+    .box { background:#fff; border:1px solid var(--line); padding:36px; display:grid; grid-template-columns:1.15fr 0.85fr; gap:34px; margin-top:24px; }
+    .f-grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+    .field label { display:block; font-size:13px; font-weight:600; margin-bottom:6px; }
+    .field select,.field input { width:100%; padding:11px 13px; border:1px solid var(--line); background:var(--bg); font-family:inherit; font-size:14px; }
+    .out { background:var(--sea); color:#D6E2EE; padding:28px; display:flex; flex-direction:column; justify-content:space-between; gap:16px; }
+    .row { display:flex; justify-content:space-between; padding:9px 0; border-bottom:1px solid rgba(255,255,255,0.14); font-size:14px; }
+    .row strong { color:#fff; }
+    footer { border-top:1px solid var(--line); padding:26px 24px; text-align:center; color:var(--muted); font-size:13px; background:#fff; }
+    @media (max-width:900px){ .hero,.box{grid-template-columns:1fr;} .f-grid{grid-template-columns:1fr;} }
+  </style>
+</head>
+<body>
+  <div class="bar">نموذج مقترح من Xzare — ليس الموقع الرسمي لشركة وي ديزاين (We Design — الإسكندرية)</div>
+  <header><div class="nav"><div class="brand">We Design <span>وي ديزاين</span></div><a class="btn" href="#calc">احجز معاينة بالإسكندرية</a></div></header>
+  <section class="hero">
+    <div class="hero-copy">
+      <div class="eyebrow">شارع بورسعيد، الشاطبي — الإسكندرية</div>
+      <h1>تصميم داخلي وتشطيبات معمارية متكاملة للشقق والفلل والمقرات بالإسكندرية.</h1>
+      <p>نقدم حلول التصميم المعماري الـ 3D والتنفيذ الهندسي المقاوم لرطوبة البحر مع متابعة دقيقة للخامات ومواعيد التسليم في جميع أحياء الإسكندرية.</p>
+      <a href="#calc" class="btn">جهّز طلب المعاينة الآن</a>
+    </div>
+    <div class="hero-img"><img id="hImg" src="./hero.jpg" alt="تصميم داخلي وتشطيبات — وي ديزاين الإسكندرية" /></div>
+  </section>
+  <section class="wrap" id="calc">
+    <h2 style="font-size:30px;">محدد تفاصيل وحدتك بالإسكندرية</h2>
+    <div class="box">
+      <div class="f-grid">
+        <div class="field"><label for="dist">المنطقة بالإسكندرية</label><select id="dist"><option value="سموحة / رشدي / كفر عبده">سموحة / رشدي / كفر عبده</option><option value="الشاطبي / محطة الرمل / الكورنيش">الشاطبي / محطة الرمل / الكورنيش</option><option value="ميامي / سيدي بشر / المعمورة">ميامي / سيدي بشر / المعمورة</option><option value="الساحل الشمالي / كينج مريوط">الساحل الشمالي / كينج مريوط</option></select></div>
+        <div class="field"><label for="type">نوع الوحدة</label><select id="type"><option value="شقة سكنية">شقة سكنية</option><option value="فيلا / شاليه">فيلا / شاليه</option><option value="عيادة / مكتب / كافيه">عيادة / مكتب / كافيه</option></select></div>
+        <div class="field"><label for="area">المساحة التقريبية (م²)</label><input type="number" id="area" value="180" /></div>
+        <div class="field"><label for="tier">مستوى التشطيب</label><select id="tier"><option value="تصميم 3D + تشطيب سوبر لوكس">تصميم 3D + تشطيب سوبر لوكس</option><option value="تشطيب ألترا مودرن على المفتاح">تشطيب ألترا مودرن على المفتاح</option></select></div>
+      </div>
+      <div class="out">
+        <div>
+          <h3 style="color:#fff; margin-bottom:12px;">ملخص المعاينة</h3>
+          <div class="row"><span>المنطقة</span><strong id="oDist">—</strong></div>
+          <div class="row"><span>الوحدة</span><strong id="oType">—</strong></div>
+          <div class="row"><span>المساحة</span><strong id="oArea" class="num">—</strong></div>
+          <div class="row"><span>المستوى</span><strong id="oTier">—</strong></div>
+        </div>
+        <a id="waW" href="#" target="_blank" rel="noopener" class="btn" style="background:var(--brass); width:100%;">إرسال طلب المعاينة على واتساب</a>
+      </div>
+    </div>
+  </section>
+  <footer>وي ديزاين (We Design) — شارع بورسعيد، الشاطبي، الإسكندرية · واتساب: <span class="num">01226856250</span> · نموذج مقترح من Xzare</footer>
+  <script>
+    function sync(){
+      const d=document.getElementById('dist').value, t=document.getElementById('type').value, a=document.getElementById('area').value||'150', r=document.getElementById('tier').value;
+      document.getElementById('oDist').textContent=d; document.getElementById('oType').textContent=t; document.getElementById('oArea').textContent=a+' م²'; document.getElementById('oTier').textContent=r;
+      document.getElementById('waW').href=`https://wa.me/201226856250?text=${encodeURIComponent(`مساء الخير شركة وي ديزاين بالإسكندرية، أرغب في حجز معاينة:\n- المنطقة: ${d}\n- الوحدة: ${t}\n- المساحة: ${a} م²\n- المستوى: ${r}`)}`;
+    }
+    ['dist','type','area','tier'].forEach(id=>{ document.getElementById(id).addEventListener('input',sync); document.getElementById(id).addEventListener('change',sync); });
+    sync();
+    window.addEventListener('load',()=>{ if(window.gsap&&window.ScrollTrigger){ gsap.registerPlugin(ScrollTrigger); gsap.from('.hero-copy > *',{y:14,duration:0.65,stagger:0.08}); gsap.to('#hImg',{scale:1.05,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}}); } });
+  </script>
+</body>
+</html>

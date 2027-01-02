@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مركز سيجما سكان للأشعة التشخيصية والتداخلية — دمياط الجديدة</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <style>
+    :root { --bg:#FFFFFF; --soft:#F3F4F8; --ink:#1E2438; --indigo:#3B4CCA; --muted:#5C6378; --line:#E1E4EE; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { background:var(--bg); color:var(--ink); font-family:'IBM Plex Sans Arabic',sans-serif; line-height:1.8; overflow-x:hidden; }
+    h1,h2,h3 { font-family:'Alexandria',sans-serif; }
+    .num { font-variant-numeric:tabular-nums; direction:ltr; unicode-bidi:embed; }
+    a { color:inherit; text-decoration:none; }
+    .bar { background:var(--soft); color:var(--muted); font-size:12px; text-align:center; padding:8px 16px; border-bottom:1px solid var(--line); }
+    header { background:#fff; border-bottom:1px solid var(--line); position:sticky; top:0; z-index:40; }
+    .nav { max-width:1200px; margin:0 auto; padding:16px 24px; display:flex; align-items:center; justify-content:space-between; }
+    .brand { font-family:'Alexandria',sans-serif; font-weight:800; font-size:20px; }
+    .brand span { color:var(--indigo); }
+    .btn { background:var(--indigo); color:#fff; padding:10px 22px; font-size:14px; font-weight:600; border:none; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; }
+    .hero { max-width:1200px; margin:0 auto; padding:52px 24px 68px; }
+    .hero-top { display:grid; grid-template-columns:1.15fr 0.85fr; gap:36px; align-items:end; margin-bottom:32px; }
+    .eyebrow { color:var(--indigo); font-size:13px; font-weight:700; margin-bottom:10px; }
+    .hero h1 { font-size:clamp(30px,4vw,46px); line-height:1.36; }
+    .hero-img { background:var(--soft); border:1px solid var(--line); padding:10px; overflow:hidden; }
+    .hero-img img { width:100%; height:420px; object-fit:cover; display:block; }
+    .wrap { max-width:1200px; margin:0 auto; padding:70px 24px; border-top:1px solid var(--line); }
+    .cards { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin:24px 0 28px; }
+    .c-btn { border:1px solid var(--line); background:var(--soft); padding:20px; cursor:pointer; text-align:right; font-family:inherit; }
+    .c-btn.active { border-color:var(--indigo); background:#EEF0FC; }
+    .c-btn strong { display:block; font-family:'Alexandria',sans-serif; font-size:16px; margin-bottom:4px; }
+    .c-btn span { font-size:13px; color:var(--muted); }
+    .cta { background:var(--soft); border:1px solid var(--line); padding:26px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:16px; }
+    footer { border-top:1px solid var(--line); padding:26px 24px; text-align:center; color:var(--muted); font-size:13px; }
+    @media (max-width:900px){ .hero-top,.cards{grid-template-columns:1fr;} }
+  </style>
+</head>
+<body>
+  <div class="bar">نموذج مقترح من Xzare — ليس الموقع الرسمي لمركز سيجما سكان (دمياط الجديدة)</div>
+  <header><div class="nav"><div class="brand">سيجما <span>سكان</span> — Sigma Scan</div><a class="btn" href="#dept">احجز فحصك الآن</a></div></header>
+  <section class="hero">
+    <div class="hero-top">
+      <div>
+        <div class="eyebrow">أول شارع الصعيدي الجديد (بجوار صيدلية د. سارة الصعيدي) — دمياط الجديدة</div>
+        <h1>مركز سيجما سكان للأشعة التشخيصية والتداخلية بأحدث أجهزة التصوير الطبي.</h1>
+      </div>
+      <div>
+        <p style="color:var(--muted); margin-bottom:18px;">خدمات الأشعة التشخيصية، الأشعة التداخلية، الدوبلر، والسونار بإشراف استشاريين وتقارير سريعة ودقيقة.</p>
+        <a href="#dept" class="btn">اختر القسم واحجز على واتساب</a>
+      </div>
+    </div>
+    <div class="hero-img"><img id="sgImg" src="./hero.jpg" alt="الأشعة التشخيصية والتداخلية — سيجما سكان دمياط الجديدة" /></div>
+  </section>
+  <section class="wrap" id="dept">
+    <h2 style="font-size:30px;">اختر قسم الفحص للحجز السريع</h2>
+    <div class="cards">
+      <button class="c-btn active" data-val="الأشعة التداخلية"><strong>الأشعة التداخلية</strong><span>إجراءات دقيقة موجهة بالسونار والمقطعية</span></button>
+      <button class="c-btn" data-val="الأشعة المقطعية والرنين"><strong>المقطعية والرنين</strong><span>تصوير عالي الدقة وتقارير استشاريين</span></button>
+      <button class="c-btn" data-val="السونار والدوبلر الملون"><strong>السونار والدوبلر</strong><span>فحص الأوعية الدموية والبطن والحمل</span></button>
+      <button class="c-btn" data-val="الأشعة المنزلية السريعة"><strong>خدمة الأشعة المنزلية</strong><span>فريق طبي يصل إلى المنزل في دمياط الجديدة</span></button>
+    </div>
+    <div class="cta">
+      <div><div style="font-size:13px; color:var(--muted);">القسم المختار:</div><strong id="selD" style="font-size:19px;">الأشعة التداخلية</strong></div>
+      <a id="waSg" href="#" target="_blank" rel="noopener" class="btn">تأكيد الحجز عبر واتساب</a>
+    </div>
+  </section>
+  <footer>مركز سيجما سكان للأشعة — أول شارع الصعيدي الجديد، دمياط الجديدة · ت: <span class="num">01223700543</span> · نموذج مقترح من Xzare</footer>
+  <script>
+    function pick(v){
+      document.getElementById('selD').textContent=v;
+      document.getElementById('waSg').href=`https://wa.me/201223700543?text=${encodeURIComponent(`مساء الخير مركز سيجما سكان بدمياط الجديدة، أرغب في الاستفسار وحجز موعد بقسم: ${v}`)}`;
+    }
+    document.querySelectorAll('.c-btn').forEach(b=>b.addEventListener('click',()=>{ document.querySelectorAll('.c-btn').forEach(x=>x.classList.remove('active')); b.classList.add('active'); pick(b.dataset.val); }));
+    pick('الأشعة التداخلية');
+    window.addEventListener('load',()=>{ if(window.gsap&&window.ScrollTrigger){ gsap.registerPlugin(ScrollTrigger); gsap.from('.hero-top > *',{y:14,duration:0.65,stagger:0.08}); gsap.to('#sgImg',{scale:1.05,ease:'none',scrollTrigger:{trigger:'.hero-img',start:'top bottom',end:'bottom top',scrub:true}}); } });
+  </script>
+</body>
+</html>

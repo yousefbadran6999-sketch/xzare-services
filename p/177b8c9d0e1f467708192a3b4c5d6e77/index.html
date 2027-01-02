@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ريد جيم (Red Gym) — شارع المحجوب، دمياط الجديدة</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <style>
+    :root { --bg:#141111; --surface:#1E1919; --ink:#F6F2F2; --red:#DC2626; --muted:#A89F9F; --line:rgba(246,242,242,0.12); }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { background:var(--bg); color:var(--ink); font-family:'IBM Plex Sans Arabic',sans-serif; line-height:1.8; overflow-x:hidden; }
+    h1,h2,h3 { font-family:'Alexandria',sans-serif; }
+    .num { font-variant-numeric:tabular-nums; direction:ltr; unicode-bidi:embed; }
+    a { color:inherit; text-decoration:none; }
+    .bar { background:#0B0909; color:var(--muted); font-size:12px; text-align:center; padding:8px 16px; border-bottom:1px solid var(--line); }
+    header { background:rgba(20,17,17,0.94); border-bottom:1px solid var(--line); position:sticky; top:0; z-index:40; }
+    .nav { max-width:1200px; margin:0 auto; padding:16px 24px; display:flex; align-items:center; justify-content:space-between; }
+    .brand { font-family:'Alexandria',sans-serif; font-weight:800; font-size:21px; }
+    .brand span { color:var(--red); }
+    .btn { background:var(--red); color:#fff; padding:10px 22px; font-size:14px; font-weight:700; border:none; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; }
+    .hero { max-width:1200px; margin:0 auto; padding:54px 24px 68px; display:grid; grid-template-columns:1.05fr 0.95fr; gap:44px; align-items:center; }
+    .eyebrow { color:var(--red); font-size:13px; font-weight:700; margin-bottom:12px; }
+    .hero h1 { font-size:clamp(32px,4.2vw,50px); line-height:1.34; margin-bottom:18px; }
+    .hero p { color:var(--muted); margin-bottom:26px; }
+    .hero-img { border:1px solid var(--line); background:var(--surface); padding:8px; overflow:hidden; }
+    .hero-img img { width:100%; height:430px; object-fit:cover; display:block; }
+    .wrap { max-width:1200px; margin:0 auto; padding:70px 24px; border-top:1px solid var(--line); }
+    .bmi { background:var(--surface); border:1px solid var(--line); padding:34px; display:grid; grid-template-columns:1.1fr 0.9fr; gap:32px; margin-top:24px; }
+    .f-grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+    .field label { display:block; font-size:13px; color:var(--muted); margin-bottom:6px; }
+    .field input,.field select { width:100%; padding:11px; background:var(--bg); color:var(--ink); border:1px solid var(--line); font-family:inherit; }
+    .out { background:var(--bg); border:1px solid var(--line); padding:26px; display:flex; flex-direction:column; justify-content:space-between; gap:16px; }
+    footer { border-top:1px solid var(--line); padding:26px 24px; text-align:center; color:var(--muted); font-size:13px; }
+    @media (max-width:900px){ .hero,.bmi{grid-template-columns:1fr;} .f-grid{grid-template-columns:1fr;} }
+  </style>
+</head>
+<body>
+  <div class="bar">نموذج مقترح من Xzare — ليس الموقع الرسمي لـ ريد جيم (دمياط الجديدة)</div>
+  <header><div class="nav"><div class="brand">RED <span>GYM</span> — دمياط الجديدة</div><a class="btn" href="#calc">ابدأ تمرينك الآن</a></div></header>
+  <section class="hero">
+    <div class="hero-copy">
+      <div class="eyebrow">نهاية شارع المحجوب (بجوار مطعم جولدن سبون) — دمياط الجديدة</div>
+      <h1>طاقة، التزام، ونتائج حقيقية في ريد جيم بدمياط الجديدة.</h1>
+      <p>أجهزة تدريب احترافية، متابعة أوزان وتكنيك، وبرامج تضخيم أو تنشيف تناسب مستواك من أول يوم في شارع المحجوب.</p>
+      <a href="#calc" class="btn">احسب مؤشر جسمك وابدأ</a>
+    </div>
+    <div class="hero-img"><img id="rImg" src="./hero.jpg" alt="ريد جيم — نهاية شارع المحجوب دمياط الجديدة" /></div>
+  </section>
+  <section class="wrap" id="calc">
+    <h2 style="font-size:30px;">حاسبة مؤشر الجسم (BMI) وطلب الاشتراك</h2>
+    <div class="bmi">
+      <div class="f-grid">
+        <div class="field"><label for="wt">الوزن (كجم)</label><input type="number" id="wt" value="78" /></div>
+        <div class="field"><label for="ht">الطول (سم)</label><input type="number" id="ht" value="176" /></div>
+        <div class="field"><label for="gl">هدفك الأساسي</label><select id="gl"><option value="تضخيم عضلي">تضخيم عضلي</option><option value="تنشيف وحرق دهون">تنشيف وحرق دهون</option><option value="لياقة عامة">لياقة عامة</option></select></div>
+        <div class="field"><label for="du">مدة الاشتراك المفضلة</label><select id="du"><option value="شهر واحد">شهر واحد</option><option value="3 شهور">3 شهور</option><option value="6 شهور">6 شهور</option></select></div>
+      </div>
+      <div class="out">
+        <div>
+          <div style="font-size:13px; color:var(--muted);">مؤشر كتلة الجسم التقديري:</div>
+          <strong id="bmiVal" class="num" style="font-size:34px; color:var(--red);">25.2</strong>
+          <p id="bmiNote" style="font-size:14px; color:var(--muted); margin-top:6px;">جاهز لبرنامج التمرين المناسب لهدفك.</p>
+        </div>
+        <a id="waR" href="#" target="_blank" rel="noopener" class="btn" style="width:100%;">ارسل بياناتك للاستفسار عن الاشتراك على واتساب</a>
+      </div>
+    </div>
+  </section>
+  <footer>ريد جيم (Red Gym) — نهاية شارع المحجوب، بجوار مطعم جولدن سبون، دمياط الجديدة · ت: <span class="num">01093891867</span> · نموذج مقترح من Xzare</footer>
+  <script>
+    function sync(){
+      const w=Number(document.getElementById('wt').value)||75, h=(Number(document.getElementById('ht').value)||175)/100;
+      const bmi=(w/(h*h)).toFixed(1), gl=document.getElementById('gl').value, du=document.getElementById('du').value;
+      document.getElementById('bmiVal').textContent=bmi;
+      document.getElementById('waR').href=`https://wa.me/201093891867?text=${encodeURIComponent(`مساء الخير ريد جيم بدمياط الجديدة، أرغب في الاشتراك:\n- الهدف: ${gl}\n- المدة: ${du}\n- مؤشر BMI: ${bmi}`)}`;
+    }
+    ['wt','ht','gl','du'].forEach(id=>{ document.getElementById(id).addEventListener('input',sync); document.getElementById(id).addEventListener('change',sync); });
+    sync();
+    window.addEventListener('load',()=>{ if(window.gsap&&window.ScrollTrigger){ gsap.registerPlugin(ScrollTrigger); gsap.from('.hero-copy > *',{y:14,duration:0.65,stagger:0.08}); gsap.to('#rImg',{scale:1.05,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}}); } });
+  </script>
+</body>
+</html>
