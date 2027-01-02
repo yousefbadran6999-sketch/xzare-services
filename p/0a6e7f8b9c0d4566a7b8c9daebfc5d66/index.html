@@ -1,65 +1,17 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>أوتيكا ستور (Ottica Store) — حي الجامعة، المنصورة</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet" />
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
-  <style>
-    :root { --bg:#FBF9F6; --paper:#FFFFFF; --ink:#191919; --terracotta:#C0563B; --muted:#66605B; --line:#E7E1DA; }
-    * { box-sizing:border-box; margin:0; padding:0; }
-    body { background:var(--bg); color:var(--ink); font-family:'IBM Plex Sans Arabic',sans-serif; line-height:1.8; overflow-x:hidden; }
-    h1,h2,h3 { font-family:'Alexandria',sans-serif; }
-    .num { font-variant-numeric:tabular-nums; direction:ltr; unicode-bidi:embed; }
-    a { color:inherit; text-decoration:none; }
-    .bar { background:var(--ink); color:#D8D2CB; font-size:12px; text-align:center; padding:8px 16px; }
-    header { background:#fff; border-bottom:1px solid var(--line); position:sticky; top:0; z-index:40; }
-    .nav { max-width:1200px; margin:0 auto; padding:16px 24px; display:flex; align-items:center; justify-content:space-between; }
-    .brand { font-family:'Alexandria',sans-serif; font-weight:800; font-size:21px; }
-    .brand span { color:var(--terracotta); }
-    .btn { background:var(--terracotta); color:#fff; padding:10px 22px; font-size:14px; font-weight:600; border:none; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; }
-    .hero { max-width:1200px; margin:0 auto; padding:52px 24px 68px; }
-    .hero-top { display:grid; grid-template-columns:1.15fr 0.85fr; gap:36px; align-items:end; margin-bottom:32px; }
-    .eyebrow { color:var(--terracotta); font-size:13px; font-weight:700; margin-bottom:10px; }
-    .hero h1 { font-size:clamp(30px,4vw,48px); line-height:1.35; }
-    .hero-img { background:#fff; border:1px solid var(--line); padding:10px; overflow:hidden; }
-    .hero-img img { width:100%; height:430px; object-fit:cover; display:block; }
-    .wrap { max-width:1200px; margin:0 auto; padding:70px 24px; border-top:1px solid var(--line); }
-    .grid { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-top:24px; }
-    .card { background:#fff; border:1px solid var(--line); padding:26px; display:flex; flex-direction:column; justify-content:space-between; gap:14px; }
-    footer { border-top:1px solid var(--line); padding:26px 24px; text-align:center; color:var(--muted); font-size:13px; background:#fff; }
-    @media (max-width:900px){ .hero-top,.grid{grid-template-columns:1fr;} }
-  </style>
-</head>
-<body>
-  <div class="bar">نموذج مقترح من Xzare — ليس الموقع الرسمي لـ أوتيكا ستور (Ottica Store — المنصورة)</div>
-  <header><div class="nav"><div class="brand">Ottica <span>Store</span> — حي الجامعة</div><a class="btn" href="#col">تصفح المجموعات</a></div></header>
-  <section class="hero">
-    <div class="hero-top">
-      <div>
-        <div class="eyebrow">شارع عبد الرحمن بن عوف، حي الجامعة (أمام كنتاكي) — المنصورة</div>
-        <h1>بوتيك نظارات شمسية وطبية بستايل إيطالي عصري في قلب حي الجامعة.</h1>
-      </div>
-      <div>
-        <p style="color:var(--muted); margin-bottom:18px;">أحدث موديلات الشنابر الشبابية والعدسات الملونة وعدسات الحماية من الشاشات أمام كنتاكي حي الجامعة.</p>
-        <a href="https://wa.me/201007035690?text=%D9%85%D8%B3%D8%A7%D8%A1%20%D8%A7%D9%84%D8%AE%D9%8A%D8%B1%20%D8%A3%D9%88%D8%AA%D9%8A%D9%83%D8%A7%20%D8%B3%D8%AA%D9%88%D8%B1%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D9%85%D8%B4%D8%A7%D9%87%D8%AF%D8%A9%20%D8%A3%D8%AD%D8%AF%D8%AB%20%D9%85%D9%88%D8%AF%D9%8A%D9%84%D8%A7%D8%AA%20%D8%A7%D9%84%D9%86%D8%B8%D8%A7%D8%B1%D8%A7%D8%AA" target="_blank" rel="noopener" class="btn">اطلب الكتالوج على واتساب</a>
-      </div>
-    </div>
-    <div class="hero-img"><img id="otImg" src="./hero.jpg" alt="أوتيكا ستور للنظارات — حي الجامعة المنصورة" /></div>
-  </section>
-  <section class="wrap" id="col">
-    <h2 style="font-size:30px;">مجموعات أوتيكا ستور</h2>
-    <div class="grid">
-      <div class="card"><div><h3>نظارات شمسية بولارايزد</h3><p style="color:var(--muted); font-size:14px;">حماية UV400 كاملة وتصاميم شبابية حديثة.</p></div><a class="btn" href="https://wa.me/201007035690?text=%D9%85%D8%B3%D8%A7%D8%A1%20%D8%A7%D9%84%D8%AE%D9%8A%D8%B1%20%D8%A3%D9%88%D8%AA%D9%8A%D9%83%D8%A7%20%D8%B3%D8%AA%D9%88%D8%B1%D8%8C%20%D9%85%D9%87%D8%AA%D9%85%20%D8%A8%D8%A7%D9%84%D9%86%D8%B8%D8%A7%D8%B1%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B4%D9%85%D8%B3%D9%8A%D8%A9" target="_blank" rel="noopener">اطلب الصور</a></div>
-      <div class="card"><div><h3>نظارات طبية وعدسات Blue Cut</h3><p style="color:var(--muted); font-size:14px;">مثالية لطلاب الجامعة والعمل على اللابتوب.</p></div><a class="btn" href="https://wa.me/201007035690?text=%D9%85%D8%B3%D8%A7%D8%A1%20%D8%A7%D9%84%D8%AE%D9%8A%D8%B1%20%D8%A3%D9%88%D8%AA%D9%8A%D9%83%D8%A7%20%D8%B3%D8%AA%D9%88%D8%B1%D8%8C%20%D9%85%D9%87%D8%AA%D9%85%20%D8%A8%D8%B9%D8%AF%D8%B3%D8%A7%D8%AA%20Blue%20Cut" target="_blank" rel="noopener">اسأل الآن</a></div>
-      <div class="card"><div><h3>عدسات لاصقة أصلية</h3><p style="color:var(--muted); font-size:14px;">يومية وشهرية طبية وملونة بترطيب عالٍ.</p></div><a class="btn" href="https://wa.me/201007035690?text=%D9%85%D8%B3%D8%A7%D8%A1%20%D8%A7%D9%84%D8%AE%D9%8A%D8%B1%20%D8%A3%D9%88%D8%AA%D9%8A%D9%83%D8%A7%20%D8%B3%D8%AA%D9%88%D8%B1%D8%8C%20%D9%85%D9%87%D8%AA%D9%85%20%D8%A8%D8%A7%D9%84%D8%B9%D8%AF%D8%B3%D8%A7%D8%AA%20%D8%A7%D9%84%D9%84%D8%A7%D8%B5%D9%82%D8%A9" target="_blank" rel="noopener">اسأل الآن</a></div>
-    </div>
-  </section>
-  <footer>أوتيكا ستور (Ottica Store) — شارع عبد الرحمن بن عوف أمام كنتاكي، حي الجامعة، المنصورة · ت: <span class="num">01007035690</span> · نموذج مقترح من Xzare</footer>
-  <script>window.addEventListener('load',()=>{ if(window.gsap&&window.ScrollTrigger){ gsap.registerPlugin(ScrollTrigger); gsap.from('.hero-top > *',{y:14,duration:0.65,stagger:0.08}); gsap.to('#otImg',{scale:1.05,ease:'none',scrollTrigger:{trigger:'.hero-img',start:'top bottom',end:'bottom top',scrub:true}}); } });</script>
-</body>
-</html>
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><title>Ottica Store — نظارات في حي الجامعة، المنصورة</title><link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700&family=Outfit:wght@300;600&display=swap" rel="stylesheet"><style>*{box-sizing:border-box;margin:0}html{overflow-x:clip;scroll-behavior:smooth}body{overflow-x:clip;-webkit-font-smoothing:antialiased}a{color:inherit;text-decoration:none}button,input,select{font:inherit;color:inherit;border-radius:0}button{background:none;border:0;cursor:pointer}img{display:block;max-width:100%}:focus-visible{outline:2px solid currentColor;outline-offset:4px}:root{--px:clamp(20px,5vw,84px)}
+body{font:400 17px/1.9 Almarai,sans-serif;background:#c9d6c0;color:#1d2a20}h1,h2,h3{font-weight:700;line-height:1.35}
+.top{display:flex;justify-content:space-between;align-items:center;padding:24px var(--px)}.top b{font:600 25px Outfit}.top a{border-bottom:1.5px solid}
+.hd{display:flex;justify-content:space-between;align-items:end;gap:20px 50px;padding:clamp(14px,3vh,40px) var(--px) 26px}.hd h1{font-size:clamp(34px,4.6vw,78px);max-width:15ch}.fl{display:flex;gap:24px;flex:none}.fl button{padding:8px 0;border-bottom:2px solid #0000;color:#4c5d50}.fl [aria-pressed=true]{color:#1d2a20;border-color:#1d2a20}
+.g{display:grid;grid-template-columns:repeat(4,1fr);gap:0;padding:0 calc(var(--px) - 20px)}.g button{position:relative;aspect-ratio:1.55;background:url(frames.webp);background-size:431% auto;background-position:var(--x) var(--y);transition:opacity .5s,transform .7s cubic-bezier(.2,.8,.2,1);-webkit-mask:linear-gradient(90deg,#0000,#000 14%,#000 86%,#0000),linear-gradient(#0000,#000 14%,#000 86%,#0000);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,#0000,#000 14%,#000 86%,#0000) intersect,linear-gradient(#0000,#000 14%,#000 86%,#0000)}.g button:hover{transform:scale(1.13);z-index:2}.g button.no{opacity:.1}.g button::after{content:"";position:absolute;width:13px;height:13px;border-radius:50%;background:#1d2a20;bottom:11%;left:50%;margin-left:-6px;transform:scale(0);transition:transform .35s cubic-bezier(.3,1.6,.5,1)}.g [aria-pressed=true]::after{transform:scale(1)}
+.bar{position:sticky;bottom:0;z-index:6;background:#1d2a20;color:#e6ede2;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:16px var(--px)}.bar a{background:#cdd8c8;color:#1d2a20;padding:11px 30px;font-weight:700;transition:background .2s;white-space:nowrap}.bar a:hover{background:#fff}
+.sv{background:#f2f5ef;padding:clamp(70px,9vw,150px) var(--px);display:grid;grid-template-columns:repeat(3,1fr);gap:40px clamp(24px,4vw,70px)}.sv h3{font-size:clamp(23px,2.2vw,34px);margin-bottom:8px}.sv a{display:inline-block;margin-top:14px;border-bottom:1.5px solid}
+.ad{background:#f2f5ef;padding:0 var(--px) clamp(70px,9vw,150px)}.ad h2{font-size:clamp(32px,4.8vw,82px);max-width:17ch}.ad p{margin-top:12px}footer{background:#f2f5ef;border-top:1px solid #1d2a2022;padding:24px var(--px);font-size:14px}
+@media(max-width:860px){.hd{flex-direction:column;align-items:start}.g{grid-template-columns:repeat(2,1fr);padding:0 6px}.sv{grid-template-columns:1fr}.bar{font-size:15px}}
+</style></head><body><header class="top"><b dir="ltr">Ottica Store</b><a href="#ad">المكان</a></header><main><section class="hd"><h1>اختار اللي شبهك</h1><div class="fl" role="group" aria-label="نوع النظارة"><button type="button">الكل</button><button type="button">شمسي</button><button type="button">طبي</button></div></section><section class="g" aria-label="موديلات، اختار اللي يعجبك"></section><div class="bar"><span id="s" aria-live="polite"></span><a id="w" target="_blank" rel="noopener">اسأل على واتساب</a></div>
+<section class="sv"><div><h3>شمسية بولارايزد</h3><p>حماية UV400 كاملة وتصاميم شبابية.</p></div><div><h3>طبية و Blue Cut</h3><p>لطلاب الجامعة والشغل على اللابتوب.</p></div><div><h3>عدسات لاصقة</h3><p>يومية وشهرية، طبية وملونة.</p><a target="_blank" rel="noopener" href="https://wa.me/201007035690">اسأل عنها</a></div></section><section class="ad" id="ad"><h2>أمام كنتاكي، شارع عبد الرحمن بن عوف</h2><p>حي الجامعة، المنصورة</p></section></main><footer>نموذج مقترح من XZARE، وليس الموقع الرسمي لأوتيكا ستور. الموديلات توضيحية.</footer>
+<script>
+const $=s=>document.querySelector(s),M=[['تورتواز كلاسيك',0],['سوداء عريضة',1],['كريستال شفاف',0],['أفياتور عسلي',1],['كحلي',0],['عسلي بعدسة خضرا',1],['دهبي رفيع',0],['كلوب ماستر',1],['بيج شفاف',1],['كحلي دايرة',1],['سوداء مربعة',0],['دهبي مضلّع',0]],X=[.038,.270,.503,.732],Y=[.11,.378,.642],pick=new Set;let f=0;
+M.forEach((m,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label',m[0]);b.style.setProperty('--x',X[i%4]/.768*100+'%');b.style.setProperty('--y',Y[i/4|0]/.734*100+'%');b.onclick=()=>{pick.has(i)?pick.delete(i):pick.add(i);up()};$('.g').append(b)});
+const B=[...$('.g').children],F=[...$('.fl').children];F.forEach((b,i)=>b.onclick=()=>{f=i;up()});function up(){F.forEach((b,i)=>b.setAttribute('aria-pressed',i===f));B.forEach((b,i)=>{b.setAttribute('aria-pressed',pick.has(i));b.classList.toggle('no',f>0&&M[i][1]!==(f===1?1:0))});const n=[...pick].map(i=>M[i][0]);$('#s').textContent=n.length?'عجبك: '+n.join('، '):'دوس على أي نظارة تعجبك';$('#w').href='https://wa.me/201007035690?text='+encodeURIComponent('السلام عليكم Ottica Store، '+(n.length?'عجبتني الستايلات دي:\n- '+n.join('\n- ')+'\nممكن صور المتاح؟':'ممكن أشوف الموديلات المتاحة؟'))}up();
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches&&B[0].animate)B.forEach((b,i)=>b.animate([{transform:`translate(${Math.sin(i*2.4)*46}vw,${Math.cos(i*1.7)*50}vh) rotate(${Math.sin(i*3)*70}deg)`,opacity:0},{transform:'none',opacity:1}],{duration:1500+i*50,easing:'cubic-bezier(.16,1,.3,1)',fill:'backwards'}));
+</script></body></html>

@@ -1,50 +1,15 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>راغب للبصريات — سيتي جراند مول، دمياط الجديدة</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet" />
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
-  <style>
-    :root { --bg:#F8F6F2; --paper:#FFFFFF; --ink:#221E1B; --bronze:#8E653E; --muted:#686058; --line:#E5DDD3; }
-    * { box-sizing:border-box; margin:0; padding:0; }
-    body { background:var(--bg); color:var(--ink); font-family:'IBM Plex Sans Arabic',sans-serif; line-height:1.82; overflow-x:hidden; }
-    h1,h2,h3 { font-family:'Amiri',serif; font-weight:700; }
-    .num { font-variant-numeric:tabular-nums; direction:ltr; unicode-bidi:embed; }
-    a { color:inherit; text-decoration:none; }
-    .bar { background:var(--ink); color:#DDD4CA; font-size:12px; text-align:center; padding:8px 16px; }
-    header { background:#fff; border-bottom:1px solid var(--line); position:sticky; top:0; z-index:40; }
-    .nav { max-width:1200px; margin:0 auto; padding:16px 24px; display:flex; align-items:center; justify-content:space-between; }
-    .brand { font-family:'Amiri',serif; font-size:26px; font-weight:700; }
-    .brand span { color:var(--bronze); }
-    .btn { background:var(--bronze); color:#fff; padding:10px 22px; font-size:14px; font-weight:600; border:none; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; }
-    .hero { max-width:1200px; margin:0 auto; padding:54px 24px 68px; display:grid; grid-template-columns:1fr 1.05fr; gap:44px; align-items:center; }
-    .eyebrow { color:var(--bronze); font-size:13px; font-weight:700; margin-bottom:12px; }
-    .hero h1 { font-size:clamp(36px,4.5vw,54px); line-height:1.32; margin-bottom:18px; }
-    .hero p { color:var(--muted); margin-bottom:26px; }
-    .hero-img { background:#fff; border:1px solid var(--line); padding:10px; overflow:hidden; }
-    .hero-img img { width:100%; height:440px; object-fit:cover; display:block; }
-    footer { border-top:1px solid var(--line); padding:26px 24px; text-align:center; color:var(--muted); font-size:13px; background:#fff; }
-    @media (max-width:900px){ .hero{grid-template-columns:1fr;} }
-  </style>
-</head>
-<body>
-  <div class="bar">نموذج مقترح من Xzare — ليس الموقع الرسمي لـ راغب للبصريات (سيتي جراند مول، دمياط الجديدة)</div>
-  <header><div class="nav"><div class="brand">راغب <span>للبصريات</span></div><a class="btn" href="https://wa.me/201271971613" target="_blank" rel="noopener">تواصل مع المعرض</a></div></header>
-  <section class="hero">
-    <div class="hero-copy">
-      <div class="eyebrow">شارع جمال عبد الناصر، المنطقة المركزية، داخل سيتي جراند مول — دمياط الجديدة</div>
-      <h1>نظارات فاخرة وعدسات طبية أصلية داخل سيتي جراند مول بدمياط الجديدة.</h1>
-      <p>زور معرض راغب للبصريات في سيتي جراند مول أو تواصل معنا على واتساب لمعرفة أحدث الموديلات الشمسية والطبية وتجهيز العدسات.</p>
-      <a href="https://wa.me/201271971613?text=%D9%85%D8%B3%D8%A7%D8%A1%20%D8%A7%D9%84%D8%AE%D9%8A%D8%B1%20%D8%B1%D8%A7%D8%BA%D8%A8%20%D9%84%D9%84%D8%A8%D8%B5%D8%B1%D9%8A%D8%A7%D8%AA%20%D8%A8%D8%B3%D9%8A%D8%AA%D9%8A%20%D8%AC%D8%B1%D8%A7%D9%86%D8%AF%20%D9%85%D9%88%D9%84%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%A7%D9%84%D9%86%D8%B8%D8%A7%D8%B1%D8%A7%D8%AA" target="_blank" rel="noopener" class="btn">تواصل معنا عبر واتساب</a>
-    </div>
-    <div class="hero-img"><img id="rgImg" src="./hero.jpg" alt="راغب للبصريات — سيتي جراند مول دمياط الجديدة" /></div>
-  </section>
-  <footer>راغب للبصريات — شارع جمال عبد الناصر، سيتي جراند مول، دمياط الجديدة · ت: <span class="num">01271971613</span> · نموذج مقترح من Xzare</footer>
-  <script>window.addEventListener('load',()=>{ if(window.gsap&&window.ScrollTrigger){ gsap.registerPlugin(ScrollTrigger); gsap.from('.hero-copy > *',{y:14,duration:0.65,stagger:0.08}); gsap.to('#rgImg',{scale:1.05,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}}); } });</script>
-</body>
-</html>
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><title>راغب للبصريات — سيتي جراند مول، دمياط الجديدة</title><link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@400;500;600&display=swap" rel="stylesheet"><style>*{box-sizing:border-box;margin:0}html{overflow-x:clip;scroll-behavior:smooth}body{overflow-x:clip;-webkit-font-smoothing:antialiased}a{color:inherit;text-decoration:none}button,input,select{font:inherit;color:inherit;border-radius:0}button{background:none;border:0;cursor:pointer}img{display:block;max-width:100%}:focus-visible{outline:2px solid currentColor;outline-offset:4px}:root{--px:clamp(20px,5vw,84px)}
+body{font:400 19px/1.9 "El Messiri",sans-serif;background:#2a1b12;color:#f0e2cd}h1,h2{font-weight:500;line-height:1.3}
+.hero{height:280vh}.pin{position:sticky;top:0;height:100svh;overflow:hidden}.ph{position:absolute;inset:0;background:url(boutique.webp) 50% 60%/cover;transform-origin:33% 78%;will-change:transform}.sh{position:absolute;inset:0;background:radial-gradient(ellipse at 33% 62%,#2a1b1200 30%,#2a1b12d9)}
+.dr{position:absolute;inset-block:0;width:50.2%;z-index:6;background:linear-gradient(90deg,#3b2618,#4a3120 45%,#33200f);transition:transform 1.9s cubic-bezier(.75,0,.15,1) .35s}.dr::after{content:"";position:absolute;inset-block:0;width:2px;background:#d9b988}.a{right:0}.a::after{left:0}.b{left:0}.b::after{right:0}.open .a{transform:translateX(100%)}.open .b{transform:translateX(-100%)}.mk{position:absolute;z-index:7;inset:0;display:grid;place-items:center;font-size:clamp(50px,9vw,150px);color:#e7cda3;pointer-events:none;transition:opacity .6s .2s}.open .mk{opacity:0}
+.top{position:absolute;z-index:5;inset:0 0 auto;display:flex;justify-content:space-between;padding:26px var(--px)}.top b{font-weight:600;font-size:26px}.top a{border-bottom:1px solid #d9b988}
+.t{position:absolute;z-index:4;inset-inline-start:var(--px);top:50%;transform:translateY(-50%);width:min(560px,42vw)}.t h1{font-size:clamp(40px,5.4vw,92px)}.t p{margin-top:16px;max-width:34ch}.t2{opacity:0}.t2 h2{font-size:clamp(36px,4.6vw,78px)}
+.v{text-align:center;padding:clamp(90px,13vw,220px) var(--px)}.v h2{font-size:clamp(36px,5.6vw,96px)}.v p{margin:18px auto 0;max-width:46ch;color:#d3bfa3}.ch{display:flex;justify-content:center;flex-wrap:wrap;gap:12px 34px;margin:44px 0}.ch button{font-size:22px;color:#b39c7d;border-bottom:1px solid #0000;padding:6px 2px;transition:.25s}.ch button:hover{color:#f0e2cd}.ch [aria-pressed=true]{color:#f0e2cd;border-color:#d9b988}.go{display:inline-block;background:#e7cda3;color:#2a1b12;font-weight:600;padding:14px 46px;transition:background .25s}.go:hover{background:#fff3dc}
+footer{border-top:1px solid #f0e2cd22;padding:26px var(--px);display:flex;flex-wrap:wrap;gap:4px 40px;justify-content:space-between;font-size:16px;color:#b39c7d}
+@media(max-width:860px){.ph{background-position:22% 50%;transform-origin:40% 80%}.sh{background:linear-gradient(#2a1b12e6,#2a1b1200 62%)}.t{top:104px;transform:none;width:auto;inset-inline-end:20px}}@media(prefers-reduced-motion:reduce){.dr,.mk{display:none}.hero{height:100svh}}
+</style></head><body><main><section class="hero"><div class="pin" id="pin"><div class="ph" role="img" aria-label="بوتيك نظارات، صورة توضيحية"></div><div class="sh"></div><header class="top"><b>راغب للبصريات</b><a href="#v">زورنا</a></header><div class="t t1"><h1>اتفضل، المعرض فاتح لك</h1><p>نظارات فاخرة وعدسات طبية أصلية، جوه سيتي جراند مول.</p></div><div class="t t2"><h2>قرّب، وشوف الشغل</h2><p>موديلات شمسية وطبية، وتجهيز العدسات على مقاسك.</p></div><div class="dr a"></div><div class="dr b"></div><div class="mk" aria-hidden="true">راغب</div></div></section>
+<section class="v" id="v"><h2>سيتي جراند مول</h2><p>شارع جمال عبد الناصر، المنطقة المركزية، دمياط الجديدة</p><div class="ch" role="group" aria-label="بتدور على إيه"></div><a class="go" target="_blank" rel="noopener">كلّم المعرض على واتساب</a></section></main><footer><bdi dir="ltr">01271971613</bdi><span>نموذج مقترح من XZARE، وليس الموقع الرسمي. الصورة توضيحية.</span></footer>
+<script>
+const $=s=>document.querySelector(s),K=['نظارة شمسية','نظارة طبية','تجهيز عدسات'];let k=0;K.forEach((t,i)=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.onclick=()=>{k=i;up()};$('.ch').append(b)});function up(){[...$('.ch').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===k));$('.go').href='https://wa.me/201271971613?text='+encodeURIComponent(`السلام عليكم راغب للبصريات، بدور على ${K[k]} وعايز أعرف المتاح في معرض سيتي جراند مول.`)}up();
+requestAnimationFrame(()=>requestAnimationFrame(()=>$('#pin').classList.add('open')));if(!matchMedia('(prefers-reduced-motion:reduce)').matches){let q=0;(function f(){const r=$('.hero').getBoundingClientRect();if(r.bottom>0){const p=Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)));q+=(p-q)*.1;$('.ph').style.transform=`scale(${1+q*q*1.5})`;$('.t1').style.opacity=1-Math.min(1,q*3.4);$('.t2').style.opacity=Math.max(0,Math.min(1,(q-.55)*4))}requestAnimationFrame(f)})()}
+</script></body></html>
