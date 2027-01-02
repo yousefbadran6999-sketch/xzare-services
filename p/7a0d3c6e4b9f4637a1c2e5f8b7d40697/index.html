@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>قلعة الأثاث الدمياطي — طريق بورسعيد، دمياط</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <style>
+    :root { --bg:#FFFFFF; --soft:#F6F3EF; --ink:#1E1B18; --taupe:#7C5C42; --muted:#635C55; --line:#E7E0D8; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { background:var(--bg); color:var(--ink); font-family:'IBM Plex Sans Arabic',sans-serif; line-height:1.8; overflow-x:hidden; }
+    h1,h2,h3 { font-family:'Cairo',sans-serif; }
+    .num { font-variant-numeric:tabular-nums; direction:ltr; unicode-bidi:embed; }
+    a { color:inherit; text-decoration:none; }
+    .bar { background:var(--soft); color:var(--muted); font-size:12px; text-align:center; padding:8px 16px; border-bottom:1px solid var(--line); }
+    header { background:#fff; border-bottom:1px solid var(--line); position:sticky; top:0; z-index:40; }
+    .nav { max-width:1240px; margin:0 auto; padding:16px 24px; display:flex; align-items:center; justify-content:space-between; }
+    .brand { font-family:'Cairo',sans-serif; font-weight:800; font-size:21px; }
+    .brand span { color:var(--taupe); }
+    .btn { background:var(--taupe); color:#fff; padding:10px 22px; font-size:14px; font-weight:600; border:none; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; }
+    .hero { max-width:1240px; margin:0 auto; padding:52px 24px 68px; }
+    .hero-top { display:grid; grid-template-columns:1.15fr 0.85fr; gap:36px; align-items:end; margin-bottom:32px; }
+    .eyebrow { color:var(--taupe); font-size:13px; font-weight:600; margin-bottom:10px; }
+    .hero h1 { font-size:clamp(32px,4vw,48px); line-height:1.35; }
+    .hero-img { background:var(--soft); border:1px solid var(--line); padding:10px; overflow:hidden; }
+    .hero-img img { width:100%; height:450px; object-fit:cover; display:block; }
+    .wrap { max-width:1240px; margin:0 auto; padding:72px 24px; border-top:1px solid var(--line); }
+    .pkg { background:var(--soft); border:1px solid var(--line); padding:36px; display:grid; grid-template-columns:1.15fr 0.85fr; gap:34px; margin-top:24px; }
+    .checks { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+    .chk { background:#fff; border:1px solid var(--line); padding:14px; display:flex; align-items:center; gap:10px; cursor:pointer; font-size:14px; font-weight:600; }
+    .out { background:var(--ink); color:#E6DFD7; padding:28px; display:flex; flex-direction:column; justify-content:space-between; gap:16px; }
+    footer { border-top:1px solid var(--line); padding:26px 24px; text-align:center; color:var(--muted); font-size:13px; }
+    @media (max-width:900px){ .hero-top,.pkg{grid-template-columns:1fr;} .checks{grid-template-columns:1fr;} }
+  </style>
+</head>
+<body>
+  <div class="bar">نموذج مقترح من Xzare — ليس الموقع الرسمي لقلعة الأثاث الدمياطي</div>
+  <header>
+    <div class="nav">
+      <div class="brand">قلعة <span>الأثاث الدمياطي</span></div>
+      <a class="btn" href="#bridal">كوّن باقة العرائس</a>
+    </div>
+  </header>
+  <section class="hero">
+    <div class="hero-top">
+      <div>
+        <div class="eyebrow">طريق بورسعيد / طريق دمياط الرئيسي — دمياط</div>
+        <h1>أطقم عرائس وموبيليا دمياطية أصيلة بالشحن المباشر لجميع محافظات مصر.</h1>
+      </div>
+      <div>
+        <p style="color:var(--muted); margin-bottom:18px;">اختار الغرف المطلوبة لشقتك واطلب صور وفيديوهات من داخل المعرض مباشرة قبل النزول لدمياط أو للحجز أونلاين.</p>
+        <a href="#bridal" class="btn">كوّن باقة غرف شقتك الآن</a>
+      </div>
+    </div>
+    <div class="hero-img"><img id="qImg" src="./hero.jpg" alt="أطقم عرائس وموبيليا دمياطية — قلعة الأثاث الدمياطي" /></div>
+  </section>
+  <section class="wrap" id="bridal">
+    <h2 style="font-size:32px;">منشئ باقة العرائس والشحن للمحافظات</h2>
+    <div class="pkg">
+      <div>
+        <div class="checks" id="chkBox">
+          <label class="chk"><input type="checkbox" value="غرفة نوم رئيسية" checked /> غرفة نوم رئيسية</label>
+          <label class="chk"><input type="checkbox" value="غرفة سفرة" checked /> غرفة سفرة</label>
+          <label class="chk"><input type="checkbox" value="غرفة أطفال / شباب" /> غرفة أطفال / شباب</label>
+          <label class="chk"><input type="checkbox" value="صالون فاخر" checked /> صالون فاخر</label>
+          <label class="chk"><input type="checkbox" value="أنتريه / ركنة" /> أنتريه / ركنة</label>
+          <label class="chk"><input type="checkbox" value="ترابيزات وكونسول" /> ترابيزات وكونسول</label>
+        </div>
+        <div style="margin-top:16px;">
+          <label for="govIn" style="display:block; font-size:13px; font-weight:600; margin-bottom:6px;">محافظة الشحن</label>
+          <input id="govIn" type="text" value="القاهرة / الجيزة / الدلتا" style="width:100%; padding:11px; border:1px solid var(--line); font-family:inherit;" />
+        </div>
+      </div>
+      <div class="out">
+        <div>
+          <h3 style="color:#fff; margin-bottom:12px;">ملخص باقة الشقة</h3>
+          <p id="selList" style="font-size:14px; line-height:1.9;"></p>
+        </div>
+        <a id="waQ" href="#" target="_blank" rel="noopener" class="btn" style="width:100%;">إرسال الباقة لطلب الصور على واتساب</a>
+      </div>
+    </div>
+  </section>
+  <footer>قلعة الأثاث الدمياطي — طريق دمياط / بورسعيد · واتساب: <span class="num">01061333426</span> · نموذج مقترح من Xzare</footer>
+  <script>
+    function sync(){
+      const items=[...document.querySelectorAll('#chkBox input:checked')].map(i=>i.value);
+      const gov=document.getElementById('govIn').value||'مصر';
+      document.getElementById('selList').textContent = (items.length ? items.join(' · ') : 'اختر غرفة واحدة على الأقل') + ' — الشحن إلى: ' + gov;
+      document.getElementById('waQ').href=`https://wa.me/201061333426?text=${encodeURIComponent(`مساء الخير قلعة الأثاث الدمياطي، أرغب في صور وموديلات الباقة التالية:\n- الغرف: ${items.join('، ')}\n- الشحن إلى: ${gov}`)}`;
+    }
+    document.querySelectorAll('#chkBox input').forEach(i=>i.addEventListener('change',sync));
+    document.getElementById('govIn').addEventListener('input',sync);
+    sync();
+    window.addEventListener('load',()=>{ if(window.gsap&&window.ScrollTrigger){ gsap.registerPlugin(ScrollTrigger); gsap.from('.hero-top > *',{y:14,duration:0.65,stagger:0.08}); gsap.to('#qImg',{scale:1.05,ease:'none',scrollTrigger:{trigger:'.hero-img',start:'top bottom',end:'bottom top',scrub:true}}); } });
+  </script>
+</body>
+</html>

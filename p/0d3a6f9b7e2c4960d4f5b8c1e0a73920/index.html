@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مكتب الفتح للديكور والتشطيبات — المنصورة</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <style>
+    :root { --bg:#F3F6F6; --paper:#FFFFFF; --slate:#15252B; --teal:#0F766E; --muted:#56676D; --line:#D9E2E5; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { background:var(--bg); color:var(--slate); font-family:'IBM Plex Sans Arabic',sans-serif; line-height:1.8; overflow-x:hidden; }
+    h1,h2,h3 { font-family:'Cairo',sans-serif; }
+    .num { font-variant-numeric:tabular-nums; direction:ltr; unicode-bidi:embed; }
+    a { color:inherit; text-decoration:none; }
+    .bar { background:var(--slate); color:#C8D8DD; font-size:12px; text-align:center; padding:8px 16px; }
+    header { background:#fff; border-bottom:1px solid var(--line); position:sticky; top:0; z-index:40; }
+    .nav { max-width:1240px; margin:0 auto; padding:16px 24px; display:flex; align-items:center; justify-content:space-between; }
+    .brand { font-family:'Cairo',sans-serif; font-weight:800; font-size:21px; }
+    .brand span { color:var(--teal); }
+    .btn { background:var(--teal); color:#fff; padding:10px 22px; font-size:14px; font-weight:600; border:none; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; }
+    .hero { max-width:1240px; margin:0 auto; padding:54px 24px 68px; display:grid; grid-template-columns:1.05fr 0.95fr; gap:44px; align-items:center; }
+    .eyebrow { color:var(--teal); font-size:13px; font-weight:600; margin-bottom:12px; }
+    .hero h1 { font-size:clamp(30px,4vw,48px); line-height:1.35; margin-bottom:18px; }
+    .hero p { color:var(--muted); margin-bottom:26px; }
+    .hero-img { background:#fff; border:1px solid var(--line); padding:10px; overflow:hidden; }
+    .hero-img img { width:100%; height:450px; object-fit:cover; display:block; }
+    .wrap { max-width:1240px; margin:0 auto; padding:72px 24px; border-top:1px solid var(--line); }
+    .panel { background:#fff; border:1px solid var(--line); padding:36px; display:grid; grid-template-columns:1.15fr 0.85fr; gap:34px; margin-top:24px; }
+    .checks { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+    .chk { background:var(--bg); border:1px solid var(--line); padding:14px; display:flex; align-items:center; gap:10px; cursor:pointer; font-size:14px; font-weight:600; }
+    .out { background:var(--slate); color:#D5E2E6; padding:28px; display:flex; flex-direction:column; justify-content:space-between; gap:16px; }
+    footer { border-top:1px solid var(--line); padding:26px 24px; text-align:center; color:var(--muted); font-size:13px; background:#fff; }
+    @media (max-width:900px){ .hero,.panel{grid-template-columns:1fr;} .checks{grid-template-columns:1fr;} }
+  </style>
+</head>
+<body>
+  <div class="bar">نموذج مقترح من Xzare — ليس الموقع الرسمي لمكتب الفتح للديكور (المنصورة)</div>
+  <header>
+    <div class="nav">
+      <div class="brand">مكتب <span>الفتح</span> للديكور</div>
+      <a class="btn" href="#check">حدد بنود التشطيب</a>
+    </div>
+  </header>
+  <section class="hero">
+    <div class="hero-copy">
+      <div class="eyebrow">منطقة مجمع مشعل — أول المنصورة</div>
+      <h1>تجهيز وتشطيب شامل للشقق والشركات بتنسيق ألوان وإضاءة وأرضيات متكاملة.</h1>
+      <p>مكتب الفتح للديكور بالمنصورة يتولى تجهيز وحدتك السكنية أو مقر شركتك ببنود واضحة، خامات مضمونة، وإشراف مستمر حتى التسليم.</p>
+      <a href="#check" class="btn">اختر بنود التشطيب المطلوبة</a>
+    </div>
+    <div class="hero-img"><img id="eImg" src="./hero.jpg" alt="تجهيز وتشطيب شقق وشركات — مكتب الفتح للديكور المنصورة" /></div>
+  </section>
+  <section class="wrap" id="check">
+    <h2 style="font-size:30px;">قائمة بنود التشطيب السريعة</h2>
+    <div class="panel">
+      <div class="checks" id="cList">
+        <label class="chk"><input type="checkbox" value="تأسيس كهرباء وسباكة" checked /> تأسيس كهرباء وسباكة</label>
+        <label class="chk"><input type="checkbox" value="جبس بورد وإضاءة مخفية" checked /> جبس بورد وإضاءة مخفية</label>
+        <label class="chk"><input type="checkbox" value="أرضيات بورسلين / باركيه" checked /> أرضيات بورسلين / باركيه</label>
+        <label class="chk"><input type="checkbox" value="دهانات وتنسيق ألوان" checked /> دهانات وتنسيق ألوان</label>
+        <label class="chk"><input type="checkbox" value="تجهيز مقر شركة / مكتب" /> تجهيز مقر شركة / مكتب</label>
+        <label class="chk"><input type="checkbox" value="تجاليد خشب وبديل رخام" /> تجاليد خشب وبديل رخام</label>
+      </div>
+      <div class="out">
+        <div>
+          <h3 style="color:#fff; margin-bottom:12px;">ملخص البنود المختارة</h3>
+          <p id="outTxt" style="font-size:14px; line-height:1.9;"></p>
+        </div>
+        <a id="waE" href="#" target="_blank" rel="noopener" class="btn" style="width:100%;">إرسال البنود لطلب معاينة على واتساب</a>
+      </div>
+    </div>
+  </section>
+  <footer>مكتب الفتح للديكور — منطقة مجمع مشعل، أول المنصورة · ت: <span class="num">01007989539</span> · نموذج مقترح من Xzare</footer>
+  <script>
+    function sync(){
+      const items=[...document.querySelectorAll('#cList input:checked')].map(i=>i.value);
+      document.getElementById('outTxt').textContent = items.length ? items.join(' · ') : 'اختر بنداً واحداً على الأقل';
+      document.getElementById('waE').href=`https://wa.me/201007989539?text=${encodeURIComponent(`مساء الخير مكتب الفتح للديكور بالمنصورة، أرغب في معاينة ومقايسة للبنود التالية:\n- ${items.join('\n- ')}`)}`;
+    }
+    document.querySelectorAll('#cList input').forEach(i=>i.addEventListener('change',sync));
+    sync();
+    window.addEventListener('load',()=>{ if(window.gsap&&window.ScrollTrigger){ gsap.registerPlugin(ScrollTrigger); gsap.from('.hero-copy > *',{y:14,duration:0.65,stagger:0.08}); gsap.to('#eImg',{scale:1.05,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}}); } });
+  </script>
+</body>
+</html>

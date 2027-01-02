@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ديزاينز للتصميم والتشطيب (Dezignz) — المنصورة</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <style>
+    :root { --bg:#FFFFFF; --soft:#F5F5F4; --ink:#111315; --sand:#B8925A; --muted:#5E6368; --line:#E5E7EB; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { background:var(--bg); color:var(--ink); font-family:'IBM Plex Sans Arabic',sans-serif; line-height:1.8; overflow-x:hidden; }
+    h1,h2,h3 { font-family:'Alexandria',sans-serif; }
+    .num { font-variant-numeric:tabular-nums; direction:ltr; unicode-bidi:embed; }
+    a { color:inherit; text-decoration:none; }
+    .bar { background:var(--soft); color:var(--muted); font-size:12px; text-align:center; padding:8px 16px; border-bottom:1px solid var(--line); }
+    header { background:#fff; border-bottom:1px solid var(--line); position:sticky; top:0; z-index:40; }
+    .nav { max-width:1240px; margin:0 auto; padding:16px 24px; display:flex; align-items:center; justify-content:space-between; }
+    .brand { font-family:'Alexandria',sans-serif; font-weight:800; font-size:21px; }
+    .brand span { color:var(--sand); }
+    .btn { background:var(--ink); color:#fff; padding:10px 22px; font-size:14px; font-weight:600; border:none; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; }
+    .btn:hover { background:var(--sand); }
+    .hero { max-width:1240px; margin:0 auto; padding:54px 24px 68px; display:grid; grid-template-columns:1.1fr 0.9fr; gap:44px; align-items:center; }
+    .eyebrow { color:var(--sand); font-size:13px; font-weight:600; margin-bottom:12px; }
+    .hero h1 { font-size:clamp(32px,4.2vw,50px); line-height:1.35; margin-bottom:18px; }
+    .hero p { color:var(--muted); margin-bottom:26px; }
+    .hero-img { background:var(--soft); border:1px solid var(--line); padding:10px; overflow:hidden; }
+    .hero-img img { width:100%; height:460px; object-fit:cover; display:block; }
+    .wrap { max-width:1240px; margin:0 auto; padding:72px 24px; border-top:1px solid var(--line); }
+    .styles { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin:24px 0 28px; }
+    .st-btn { border:1px solid var(--line); background:var(--soft); padding:20px; cursor:pointer; text-align:right; font-family:inherit; }
+    .st-btn.active { border-color:var(--ink); background:#fff; box-shadow:inset 0 0 0 1px var(--ink); }
+    .st-btn strong { display:block; font-family:'Alexandria',sans-serif; font-size:17px; margin-bottom:4px; }
+    .st-btn span { font-size:13px; color:var(--muted); }
+    .bar-cta { background:var(--soft); border:1px solid var(--line); padding:26px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:16px; }
+    footer { border-top:1px solid var(--line); padding:26px 24px; text-align:center; color:var(--muted); font-size:13px; }
+    @media (max-width:900px){ .hero,.styles{grid-template-columns:1fr;} }
+  </style>
+</head>
+<body>
+  <div class="bar">نموذج مقترح من Xzare — ليس الموقع الرسمي لاستوديو ديزاينز (Dezignz — المنصورة)</div>
+  <header>
+    <div class="nav">
+      <div class="brand">Dezignz <span>ديزاينز</span></div>
+      <a class="btn" href="#mood">حدد ستايل وحدتك</a>
+    </div>
+  </header>
+  <section class="hero">
+    <div class="hero-copy">
+      <div class="eyebrow">شارع سعيد العشري / شارع جيهان — أول المنصورة</div>
+      <h1>تصميم داخلي وتشطيبات سكنية وتجارية بذوق عصري هادئ وتنفيذ مطابق للتصميم.</h1>
+      <p>استوديو ديزاينز بالمنصورة يقدم حلول التصميم المعماري الداخلي وتنفيذ التشطيبات المتكاملة للشقق والفلل والعيادات والمحلات التجارية.</p>
+      <a href="#mood" class="btn">اختر الستايل المفضل لوحدتك</a>
+    </div>
+    <div class="hero-img"><img id="dImg" src="./hero.jpg" alt="تصميم داخلي مودرن — ديزاينز المنصورة" /></div>
+  </section>
+  <section class="wrap" id="mood">
+    <h2 style="font-size:30px;">محدد الطراز المعماري لوحدتك</h2>
+    <div class="styles">
+      <button class="st-btn active" data-val="مودرن مينيمال (Modern Minimal)"><strong>مودرن مينيمال</strong><span>خطوط نظيفة وألوان محايدة مريحة</span></button>
+      <button class="st-btn" data-val="نيو كلاسيك (Neo-Classic)"><strong>نيو كلاسيك</strong><span>بانوهات جدارية ولمسات رخام فاخرة</span></button>
+      <button class="st-btn" data-val="دافئ عضوي (Warm Organic)"><strong>دافئ عضوي</strong><span>أخشاب طبيعية وإضاءة دافئة</span></button>
+      <button class="st-btn" data-val="تجاري / إداري (Commercial)"><strong>تجاري وإداري</strong><span>عيادات ومكاتب بهوية معمارية مميزة</span></button>
+    </div>
+    <div class="bar-cta">
+      <div><div style="font-size:13px; color:var(--muted);">الطراز المختار:</div><strong id="selM" style="font-size:19px;">مودرن مينيمال (Modern Minimal)</strong></div>
+      <a id="waD" href="#" target="_blank" rel="noopener" class="btn">اطلب عرض تصميم ومعاينة على واتساب</a>
+    </div>
+  </section>
+  <footer>ديزاينز للتصميم والتشطيب (Dezignz) — شارع سعيد العشري / جيهان، أول المنصورة · ت: <span class="num">01008580904</span> · نموذج مقترح من Xzare</footer>
+  <script>
+    function pick(v){
+      document.getElementById('selM').textContent=v;
+      document.getElementById('waD').href=`https://wa.me/201008580904?text=${encodeURIComponent(`مساء الخير استوديو ديزاينز بالمنصورة، أرغب في تصميم وتشطيب وحدتي بطراز: ${v}`)}`;
+    }
+    document.querySelectorAll('.st-btn').forEach(b=>b.addEventListener('click',()=>{ document.querySelectorAll('.st-btn').forEach(x=>x.classList.remove('active')); b.classList.add('active'); pick(b.dataset.val); }));
+    pick('مودرن مينيمال (Modern Minimal)');
+    window.addEventListener('load',()=>{ if(window.gsap&&window.ScrollTrigger){ gsap.registerPlugin(ScrollTrigger); gsap.from('.hero-copy > *',{y:14,duration:0.65,stagger:0.08}); gsap.to('#dImg',{scale:1.05,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}}); } });
+  </script>
+</body>
+</html>

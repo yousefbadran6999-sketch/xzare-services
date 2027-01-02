@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>كتشن ديزاين للمطابخ والدريسنج روم — المنصورة</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <style>
+    :root { --bg:#FAF9F7; --paper:#FFFFFF; --ink:#262422; --cashmere:#9E8B76; --muted:#68625C; --line:#E7E2DC; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { background:var(--bg); color:var(--ink); font-family:'IBM Plex Sans Arabic',sans-serif; line-height:1.8; overflow-x:hidden; }
+    h1,h2,h3 { font-family:'Alexandria',sans-serif; }
+    .num { font-variant-numeric:tabular-nums; direction:ltr; unicode-bidi:embed; }
+    a { color:inherit; text-decoration:none; }
+    .bar { background:var(--ink); color:#D8D2CB; font-size:12px; text-align:center; padding:8px 16px; }
+    header { background:var(--paper); border-bottom:1px solid var(--line); position:sticky; top:0; z-index:40; }
+    .nav { max-width:1240px; margin:0 auto; padding:16px 24px; display:flex; align-items:center; justify-content:space-between; }
+    .brand { font-family:'Alexandria',sans-serif; font-weight:800; font-size:20px; }
+    .brand span { color:var(--cashmere); }
+    .btn { background:var(--ink); color:#fff; padding:10px 22px; font-size:14px; font-weight:600; border:none; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; }
+    .btn:hover { background:var(--cashmere); }
+    .hero { max-width:1240px; margin:0 auto; padding:52px 24px 68px; }
+    .hero-top { display:grid; grid-template-columns:1.15fr 0.85fr; gap:36px; align-items:end; margin-bottom:32px; }
+    .eyebrow { color:var(--cashmere); font-size:13px; font-weight:600; margin-bottom:10px; }
+    .hero h1 { font-size:clamp(30px,4vw,48px); line-height:1.36; }
+    .hero-img { background:var(--paper); border:1px solid var(--line); padding:10px; overflow:hidden; }
+    .hero-img img { width:100%; height:460px; object-fit:cover; display:block; }
+    .wrap { max-width:1240px; margin:0 auto; padding:72px 24px; border-top:1px solid var(--line); }
+    .chips { display:flex; flex-wrap:wrap; gap:10px; margin:20px 0 28px; }
+    .chip { border:1px solid var(--line); background:var(--paper); padding:10px 18px; cursor:pointer; font-family:inherit; font-size:14px; }
+    .chip.active { background:var(--ink); color:#fff; border-color:var(--ink); }
+    .builder { background:var(--paper); border:1px solid var(--line); padding:36px; display:grid; grid-template-columns:1.1fr 0.9fr; gap:34px; }
+    .field { margin-bottom:16px; }
+    .field label { display:block; font-size:13px; font-weight:600; margin-bottom:6px; }
+    .field select,.field input { width:100%; padding:11px 13px; border:1px solid var(--line); background:var(--bg); font-family:inherit; font-size:14px; }
+    .out { background:var(--bg); border:1px solid var(--line); padding:28px; display:flex; flex-direction:column; justify-content:space-between; gap:16px; }
+    .row { display:flex; justify-content:space-between; padding:9px 0; border-bottom:1px solid var(--line); font-size:14px; color:var(--muted); }
+    .row strong { color:var(--ink); }
+    footer { border-top:1px solid var(--line); padding:26px 24px; text-align:center; color:var(--muted); font-size:13px; background:var(--paper); }
+    @media (max-width:900px){ .hero-top,.builder{grid-template-columns:1fr;} }
+  </style>
+</head>
+<body>
+  <div class="bar">نموذج مقترح من Xzare — ليس الموقع الرسمي لمعرض كتشن ديزاين (المنصورة)</div>
+  <header>
+    <div class="nav">
+      <div class="brand">كتشن ديزاين <span>Kitchen Design</span></div>
+      <a class="btn" href="#config">احجز رفع مقاسات 3D</a>
+    </div>
+  </header>
+  <section class="hero">
+    <div class="hero-top">
+      <div>
+        <div class="eyebrow">شارع سامية الجمل الرئيسي، برج أبو الخير (بجوار آل شاما) — المنصورة</div>
+        <h1>مطابخ حديثة وغرف دريسنج روم مصممة بالمقاس لتناسب مساحتك بالملليمتر.</h1>
+      </div>
+      <div>
+        <p style="color:var(--muted); margin-bottom:18px;">تفصيل وتنفيذ مطابخ الأكريليك، البولي لاك، HPL، الخشامونيوم، والكلادينج بالإضافة إلى وحدات الـ Dressing Room بأعلى إكسسوارات سوفت كلوز.</p>
+        <a href="#config" class="btn">اختر خامة وتوزيع مطبخك</a>
+      </div>
+    </div>
+    <div class="hero-img"><img id="kImg" src="./hero.jpg" alt="مطابخ حديثة ودريسنج روم — كتشن ديزاين المنصورة" /></div>
+  </section>
+  <section class="wrap" id="config">
+    <h2 style="font-size:30px; margin-bottom:8px;">محدد خامة المطبخ وطلب المعاينة الـ 3D</h2>
+    <p style="color:var(--muted);">اختر الخامة المفضلة وشكل التوزيع لإرسال طلب معاينة ورفع مقاسات مباشرة لمعرض شارع سامية الجمل.</p>
+    <div class="chips" id="matChips">
+      <button class="chip active" data-val="أكريليك لامع / مط">أكريليك</button>
+      <button class="chip" data-val="بولي لاك إسباني">بولي لاك</button>
+      <button class="chip" data-val="HPL مضاد للرطوبة">HPL</button>
+      <button class="chip" data-val="خشامونيوم / ألوميتال">خشامونيوم</button>
+      <button class="chip" data-val="دريسنج روم (Dressing Room)">دريسنج روم</button>
+    </div>
+    <div class="builder">
+      <div>
+        <div class="field"><label for="laySel">شكل توزيع المطبخ / الغرفة</label><select id="laySel"><option value="حرف L">حرف L</option><option value="حرف U">حرف U</option><option value="خط مستقيم (مطبخ مدمج)">خط مستقيم</option><option value="مطبخ مفتوح بجزيرة (Island)">مطبخ بجزيرة (Island)</option></select></div>
+        <div class="field"><label for="mLen">الأمتار الطولية التقريبية</label><input type="number" id="mLen" value="6" min="2" max="30" /></div>
+        <div class="field"><label for="mCity">المنطقة</label><input type="text" id="mCity" value="المنصورة" /></div>
+      </div>
+      <div class="out">
+        <div>
+          <h3 style="margin-bottom:12px;">ملخص طلب المعاينة</h3>
+          <div class="row"><span>الخامة / النوع</span><strong id="oMat">أكريليك لامع / مط</strong></div>
+          <div class="row"><span>التوزيع</span><strong id="oLay">—</strong></div>
+          <div class="row"><span>الطول التقريبي</span><strong id="oLen" class="num">—</strong></div>
+          <div class="row"><span>المنطقة</span><strong id="oCity">—</strong></div>
+        </div>
+        <a id="waK" href="#" target="_blank" rel="noopener" class="btn" style="width:100%;">إرسال طلب المعاينة عبر واتساب</a>
+      </div>
+    </div>
+  </section>
+  <footer>كتشن ديزاين — شارع سامية الجمل الرئيسي، برج أبو الخير، المنصورة · ت: <span class="num">01000469879</span> / <span class="num">01001919050</span> · نموذج مقترح من Xzare</footer>
+  <script>
+    let mat = 'أكريليك لامع / مط';
+    function sync(){
+      const lay=document.getElementById('laySel').value, len=document.getElementById('mLen').value||'5', city=document.getElementById('mCity').value||'المنصورة';
+      document.getElementById('oMat').textContent=mat; document.getElementById('oLay').textContent=lay; document.getElementById('oLen').textContent=len+' متر تقريباً'; document.getElementById('oCity').textContent=city;
+      document.getElementById('waK').href=`https://wa.me/201000469879?text=${encodeURIComponent(`مساء الخير كتشن ديزاين المنصورة، أرغب في حجز معاينة ورفع مقاسات:\n- النوع/الخامة: ${mat}\n- التوزيع: ${lay}\n- الطول التقريبي: ${len} متر\n- المنطقة: ${city}`)}`;
+    }
+    document.querySelectorAll('.chip').forEach(b=>b.addEventListener('click',()=>{ document.querySelectorAll('.chip').forEach(x=>x.classList.remove('active')); b.classList.add('active'); mat=b.dataset.val; sync(); }));
+    ['laySel','mLen','mCity'].forEach(id=>{ document.getElementById(id).addEventListener('input',sync); document.getElementById(id).addEventListener('change',sync); });
+    sync();
+    window.addEventListener('load',()=>{ if(window.gsap&&window.ScrollTrigger){ gsap.registerPlugin(ScrollTrigger); gsap.from('.hero-top > *',{y:14,duration:0.65,stagger:0.08}); gsap.to('#kImg',{scale:1.05,ease:'none',scrollTrigger:{trigger:'.hero-img',start:'top bottom',end:'bottom top',scrub:true}}); } });
+  </script>
+</body>
+</html>

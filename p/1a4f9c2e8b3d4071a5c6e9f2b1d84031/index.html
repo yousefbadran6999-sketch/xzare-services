@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>العدل للديكور الحديث — المنصورة</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <style>
+    :root { --bg:#F7F5F0; --paper:#FFFFFF; --olive:#22332B; --olive-dark:#18251F; --wood:#8C6239; --muted:#5B635E; --line:#E2DED5; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { background:var(--bg); color:var(--olive); font-family:'IBM Plex Sans Arabic',sans-serif; line-height:1.8; overflow-x:hidden; }
+    h1,h2,h3 { font-family:'Cairo',sans-serif; }
+    .num { font-variant-numeric:tabular-nums; direction:ltr; unicode-bidi:embed; }
+    a { color:inherit; text-decoration:none; }
+    .bar { background:var(--olive); color:#D5DDD8; font-size:12px; text-align:center; padding:8px 16px; }
+    header { background:var(--paper); border-bottom:1px solid var(--line); position:sticky; top:0; z-index:40; }
+    .nav { max-width:1240px; margin:0 auto; padding:16px 24px; display:flex; align-items:center; justify-content:space-between; }
+    .brand { font-family:'Cairo',sans-serif; font-weight:800; font-size:21px; }
+    .brand span { color:var(--wood); }
+    .btn { background:var(--olive); color:#fff; padding:10px 22px; font-size:14px; font-weight:600; border:none; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; }
+    .btn:hover { background:var(--olive-dark); }
+    .hero { max-width:1240px; margin:0 auto; padding:56px 24px 68px; display:grid; grid-template-columns:1.05fr 0.95fr; gap:44px; align-items:center; }
+    .eyebrow { color:var(--wood); font-size:13px; font-weight:600; margin-bottom:12px; }
+    .hero h1 { font-size:clamp(32px,4vw,50px); line-height:1.35; margin-bottom:18px; }
+    .hero p { color:var(--muted); margin-bottom:26px; }
+    .hero-img { background:var(--paper); border:1px solid var(--line); padding:10px; overflow:hidden; }
+    .hero-img img { width:100%; height:470px; object-fit:cover; display:block; }
+    .wrap { max-width:1240px; margin:0 auto; padding:72px 24px; border-top:1px solid var(--line); }
+    .grid-3 { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-top:28px; }
+    .card { background:var(--paper); border:1px solid var(--line); padding:26px; }
+    .card h3 { font-size:19px; margin-bottom:8px; }
+    .card p { font-size:14px; color:var(--muted); }
+    .est { background:var(--paper); border:1px solid var(--line); padding:36px; display:grid; grid-template-columns:1.15fr 0.85fr; gap:34px; margin-top:28px; }
+    .f-grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+    .field label { display:block; font-size:13px; font-weight:600; margin-bottom:6px; }
+    .field select,.field input { width:100%; padding:11px 13px; border:1px solid var(--line); background:var(--bg); font-family:inherit; font-size:14px; }
+    .out { background:var(--olive); color:#E1E8E4; padding:28px; display:flex; flex-direction:column; justify-content:space-between; gap:18px; }
+    .out h3 { color:#fff; font-size:20px; }
+    .row { display:flex; justify-content:space-between; padding:9px 0; border-bottom:1px solid rgba(255,255,255,0.14); font-size:14px; }
+    .row strong { color:#fff; }
+    .btn-wood { background:var(--wood); color:#fff; width:100%; }
+    footer { border-top:1px solid var(--line); padding:26px 24px; text-align:center; color:var(--muted); font-size:13px; background:var(--paper); }
+    @media (max-width:920px){ .hero,.grid-3,.est{grid-template-columns:1fr;} .f-grid{grid-template-columns:1fr;} }
+  </style>
+</head>
+<body>
+  <div class="bar">نموذج مقترح من Xzare — ليس الموقع الرسمي لشركة العدل للديكور الحديث</div>
+  <header>
+    <div class="nav">
+      <div class="brand">العدل <span>للديكور الحديث</span></div>
+      <a class="btn" href="#calc">احجز معاينة ميدانية</a>
+    </div>
+  </header>
+  <section class="hero">
+    <div class="hero-copy">
+      <div class="eyebrow">أول شارع الترعة من عبدالسلام عارف — المنصورة</div>
+      <h1>تصميم وتنفيذ الديكورات الداخلية والخارجية والتشطيب الحديث في المنصورة.</h1>
+      <p>نقدم حلولاً مبتكرة في التشطيب المتكامل، توزيع الإضاءة، بدائل الرخام والأخشاب، والواجهات الحديثة بإشراف هندسي كامل ومواعيد تسليم دقيقة.</p>
+      <a href="#calc" class="btn">جهّز بيانات وحدتك للمعاينة</a>
+    </div>
+    <div class="hero-img"><img id="hImg" src="./hero.jpg" alt="ديكورات داخلية وتشطيب حديث — العدل للديكور الحديث المنصورة" /></div>
+  </section>
+  <section class="wrap">
+    <h2 style="font-size:32px;">تخصصاتنا في التشطيب والديكور</h2>
+    <div class="grid-3">
+      <div class="card"><h3>تشطيب شقق وفلل على المفتاح</h3><p>تأسيس كهرباء وسباكة، محارة، جبس بورد، دهانات، وأرضيات بخامات معتمدة.</p></div>
+      <div class="card"><h3>ديكورات داخلية حديثة</h3><p>تجاليد خشب، بديل رخام، إضاءة مخفية، وتصميم ثلاثي الأبعاد قبل التنفيذ.</p></div>
+      <div class="card"><h3>واجهات ومقرات تجارية</h3><p>تصميم وتنفيذ ديكورات العيادات، الكافيهات، والمكاتب الإدارية في المنصورة والدقهلية.</p></div>
+    </div>
+  </section>
+  <section class="wrap" id="calc">
+    <h2 style="font-size:32px;">حاسبة طلب المعاينة والمقايسة</h2>
+    <div class="est">
+      <div class="f-grid">
+        <div class="field"><label for="uType">نوع الوحدة</label><select id="uType"><option value="شقة سكنية">شقة سكنية</option><option value="فيلا / دوبلكس">فيلا / دوبلكس</option><option value="عيادة / مكتب / محل">عيادة / مكتب / محل</option></select></div>
+        <div class="field"><label for="uScope">نطاق العمل</label><select id="uScope"><option value="تشطيب كامل من الطوب الأحمر">تشطيب كامل من الطوب الأحمر</option><option value="ديكور وتجديد شقة قائمة">ديكور وتجديد شقة قائمة</option><option value="تصميم 3D وإشراف">تصميم 3D وإشراف</option></select></div>
+        <div class="field"><label for="uArea">المساحة التقريبية (م²)</label><input type="number" id="uArea" value="160" /></div>
+        <div class="field"><label for="uLoc">المنطقة</label><input type="text" id="uLoc" value="المنصورة — حي الجامعة / المشاية" /></div>
+      </div>
+      <div class="out">
+        <div>
+          <h3 style="margin-bottom:14px;">ملخص طلب المعاينة</h3>
+          <div class="row"><span>الوحدة</span><strong id="oType">—</strong></div>
+          <div class="row"><span>النطاق</span><strong id="oScope">—</strong></div>
+          <div class="row"><span>المساحة</span><strong id="oArea" class="num">—</strong></div>
+          <div class="row"><span>المنطقة</span><strong id="oLoc">—</strong></div>
+        </div>
+        <a id="waBtn" href="#" target="_blank" rel="noopener" class="btn btn-wood">إرسال طلب المعاينة على واتساب</a>
+      </div>
+    </div>
+  </section>
+  <footer>العدل للديكور الحديث — أول شارع الترعة من عبدالسلام عارف، المنصورة · واتساب: <span class="num">01000056591</span> · نموذج مقترح من Xzare</footer>
+  <script>
+    function sync(){
+      const t=document.getElementById('uType').value, s=document.getElementById('uScope').value, a=document.getElementById('uArea').value||'150', l=document.getElementById('uLoc').value||'المنصورة';
+      document.getElementById('oType').textContent=t; document.getElementById('oScope').textContent=s; document.getElementById('oArea').textContent=a+' م²'; document.getElementById('oLoc').textContent=l;
+      document.getElementById('waBtn').href=`https://wa.me/201000056591?text=${encodeURIComponent(`مساء الخير العدل للديكور الحديث، أرغب في حجز معاينة:\n- الوحدة: ${t}\n- النطاق: ${s}\n- المساحة: ${a} م²\n- المنطقة: ${l}`)}`;
+    }
+    ['uType','uScope','uArea','uLoc'].forEach(id=>{ document.getElementById(id).addEventListener('input',sync); document.getElementById(id).addEventListener('change',sync); });
+    sync();
+    window.addEventListener('load',()=>{ if(window.gsap&&window.ScrollTrigger){ gsap.registerPlugin(ScrollTrigger); gsap.from('.hero-copy > *',{y:14,duration:0.65,stagger:0.08}); gsap.to('#hImg',{scale:1.05,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}}); } });
+  </script>
+</body>
+</html>
