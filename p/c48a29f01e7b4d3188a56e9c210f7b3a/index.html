@@ -1,0 +1,622 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>ذا بان آند مور — سماش برجر حي الجامعة، المنصورة | نموذج مقترح من Xzare</title>
+  <meta name="description" content="نموذج مقترح من Xzare لصفحة طلب سريع وبون مطبخ تفاعلي لمطعم ذا بان آند مور أمام بوابة توشكى بحي الجامعة، المنصورة." />
+  <meta property="og:title" content="ذا بان آند مور — نموذج منيو وطلب سريع من Xzare" />
+  <meta property="og:description" content="ركّب السماش برجر وشاهد بون المطبخ يتجهز أمامك وأرسله مباشرة على واتساب المطعم." />
+  <meta property="og:type" content="website" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Restaurant",
+    "name": "ذا بان آند مور (The Bun & More)",
+    "servesCuisine": "Smash Burgers, Fries, Milkshakes",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "حي الجامعة، أمام بوابة توشكى باستاد المنصورة الرياضي",
+      "addressLocality": "المنصورة",
+      "addressCountry": "EG"
+    },
+    "telephone": "+201002922686"
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Changa:wght@600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #fffdf9;
+      --surface: #ffffff;
+      --ticket-bg: #fffaf0;
+      --ink: #181615;
+      --muted: #59524c;
+      --red: #c82a1e;
+      --red-dark: #a01f15;
+      --cheddar: #f2b705;
+      --border: #e5dccf;
+      --focus: #c82a1e;
+      --radius-sm: 4px;
+      --radius-md: 10px;
+      --space-1: 8px;
+      --space-2: 16px;
+      --space-3: 24px;
+      --space-4: 40px;
+      --space-5: 64px;
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    * { box-sizing: border-box; }
+    ::selection { background: var(--cheddar); color: var(--ink); }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "IBM Plex Sans Arabic", system-ui, sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    button:focus-visible, a:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+    .proposal-bar {
+      background: var(--ink);
+      color: var(--bg);
+      font-size: 13px;
+      text-align: center;
+      padding: 10px var(--space-2);
+    }
+
+    /* Solid Grill-Jet Top Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--bg);
+      border-bottom: 2px solid var(--ink);
+    }
+    .nav {
+      max-width: 1240px;
+      margin-inline: auto;
+      padding: 14px var(--space-3);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-2);
+    }
+    .brand {
+      font-family: "Changa", sans-serif;
+      font-size: 24px;
+      font-weight: 800;
+      line-height: 1;
+      color: var(--ink);
+    }
+    .brand-sub {
+      display: block;
+      font-family: "IBM Plex Sans Arabic", sans-serif;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .nav-actions { display: flex; align-items: center; gap: 12px; }
+    .nav-link { font-weight: 600; font-size: 15px; padding: 10px 8px; }
+    @media (max-width: 640px) { .nav-link { display: none; } .nav { padding: 12px var(--space-2); } }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 10px 20px;
+      font: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      border: 2px solid var(--ink);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+      transition: background .18s var(--ease), color .18s var(--ease), transform .15s var(--ease);
+    }
+    .btn:hover { background: var(--ink); color: var(--bg); }
+    .btn:active { transform: translateY(1px); }
+    .btn-red { background: var(--red); border-color: var(--red); color: var(--surface); }
+    .btn-red:hover { background: var(--red-dark); border-color: var(--red-dark); color: var(--surface); }
+    .btn-cheddar { background: var(--cheddar); border-color: var(--ink); color: var(--ink); }
+    .btn-cheddar:hover { background: var(--ink); color: var(--cheddar); }
+
+    /* Neo-Diner Editorial Hero (No text overlay on photo, zero centered card grid) */
+    .hero {
+      max-width: 1240px;
+      margin-inline: auto;
+      padding: var(--space-4) var(--space-3);
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: var(--space-4);
+      align-items: center;
+      border-bottom: 2px solid var(--ink);
+    }
+    @media (max-width: 860px) {
+      .hero { grid-template-columns: 1fr; padding: var(--space-3) var(--space-2); gap: var(--space-3); }
+    }
+    h1 {
+      font-family: "Changa", sans-serif;
+      font-size: clamp(34px, 5vw, 58px);
+      font-weight: 800;
+      line-height: 1.15;
+      margin: 0 0 var(--space-2);
+    }
+    .hero-copy p {
+      font-size: 17px;
+      color: var(--muted);
+      max-width: 46ch;
+      margin: 0 0 var(--space-3);
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .hero-photo {
+      border: 2px solid var(--ink);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: var(--ink);
+    }
+    .hero-photo img { width: 100%; height: auto; aspect-ratio: 4/3; object-fit: cover; display: block; }
+
+    /* Main Workspace: Builder + Menu (Right) & Sticky Thermal Kitchen Ticket (Left) */
+    .diner-shell {
+      max-width: 1240px;
+      margin-inline: auto;
+      padding: var(--space-5) var(--space-3);
+      display: grid;
+      grid-template-columns: 1.35fr 0.85fr;
+      gap: var(--space-4);
+      align-items: start;
+    }
+    @media (max-width: 960px) {
+      .diner-shell { grid-template-columns: 1fr; padding: var(--space-4) var(--space-2); }
+    }
+    h2 {
+      font-family: "Changa", sans-serif;
+      font-size: clamp(26px, 3.4vw, 38px);
+      font-weight: 800;
+      line-height: 1.2;
+      margin: 0 0 var(--space-1);
+    }
+    .section-desc { color: var(--muted); margin: 0 0 var(--space-3); max-width: 54ch; }
+
+    /* Interactive Smash Burger Builder */
+    .builder-box {
+      background: var(--surface);
+      border: 2px solid var(--ink);
+      border-radius: var(--radius-md);
+      padding: var(--space-3);
+      margin-bottom: var(--space-5);
+    }
+    .step-group { margin-bottom: var(--space-3); }
+    .step-title { font-weight: 700; font-size: 16px; margin-bottom: 10px; display: block; }
+    .choice-row { display: flex; flex-wrap: wrap; gap: 10px; }
+    .choice-btn {
+      min-height: 44px;
+      padding: 8px 16px;
+      font: inherit;
+      font-size: 15px;
+      font-weight: 600;
+      background: var(--bg);
+      color: var(--ink);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: border-color .15s ease, background .15s ease;
+    }
+    .choice-btn:hover { border-color: var(--ink); }
+    .choice-btn[aria-pressed="true"] {
+      background: var(--cheddar);
+      border-color: var(--ink);
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    /* Fast Menu Board (No PDF, No Scattered Images) */
+    .menu-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: var(--space-3); }
+    .tab-btn {
+      min-height: 44px;
+      padding: 8px 18px;
+      font: inherit;
+      font-weight: 700;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .tab-btn[aria-selected="true"] {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: var(--bg);
+    }
+    .menu-list { display: grid; gap: 14px; }
+    .menu-row {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 18px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+    .menu-row h3 { margin: 0 0 4px; font-size: 18px; font-weight: 700; }
+    .menu-row p { margin: 0; font-size: 14px; color: var(--muted); }
+    @media (max-width: 520px) { .menu-row { flex-direction: column; align-items: stretch; } }
+
+    .sides-banner {
+      margin-top: var(--space-4);
+      border: 2px solid var(--ink);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: var(--surface);
+    }
+    .sides-banner img { width: 100%; height: auto; aspect-ratio: 16/9; object-fit: cover; display: block; }
+    .sides-caption { padding: 16px 20px; font-size: 15px; font-weight: 600; }
+
+    /* SIGNATURE ELEMENT: Live Serrated Thermal Kitchen Ticket */
+    .ticket-wrap { position: sticky; top: 92px; }
+    .ticket {
+      background: var(--ticket-bg);
+      border: 2px solid var(--ink);
+      border-bottom: none;
+      padding: 24px 22px 20px;
+      position: relative;
+    }
+    .ticket::after {
+      content: "";
+      display: block;
+      position: absolute;
+      inset-inline: -2px;
+      bottom: -14px;
+      height: 14px;
+      background:
+        linear-gradient(135deg, var(--ticket-bg) 50%, transparent 50%) 0 0 / 16px 14px repeat-x,
+        linear-gradient(225deg, var(--ticket-bg) 50%, transparent 50%) 0 0 / 16px 14px repeat-x;
+      filter: drop-shadow(0 2px 0 var(--ink));
+    }
+    .ticket-head {
+      border-bottom: 2px dashed var(--ink);
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+    .ticket-head strong { font-family: "Changa", sans-serif; font-size: 22px; }
+    .ticket-items { list-style: none; margin: 0 0 18px; padding: 0; display: grid; gap: 10px; min-height: 84px; }
+    .ticket-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      padding-bottom: 10px;
+      border-bottom: 1px dashed var(--border);
+      font-size: 15px;
+      animation: printLine .32s var(--ease) both;
+    }
+    @keyframes printLine {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .ticket-empty {
+      color: var(--muted);
+      font-size: 14px;
+      padding: 18px 0;
+      text-align: center;
+      border: 1px dashed var(--border);
+    }
+    .remove-btn {
+      min-width: 36px; min-height: 36px;
+      border: 1px solid var(--border); background: var(--surface); color: var(--red);
+      font-weight: 700; cursor: pointer; border-radius: var(--radius-sm);
+    }
+    .ticket-meta {
+      font-size: 13px; color: var(--muted);
+      border-top: 2px dashed var(--ink); padding-top: 12px; margin-bottom: 16px;
+    }
+
+    /* Location & Hours Footer Strip */
+    .location-band {
+      border-top: 2px solid var(--ink);
+      background: var(--surface);
+      padding: var(--space-4) var(--space-3);
+    }
+    .loc-inner {
+      max-width: 1240px;
+      margin-inline: auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: var(--space-3);
+    }
+    .loc-inner h3 { font-family: "Changa", sans-serif; font-size: 20px; margin: 0 0 6px; }
+    .loc-inner p { margin: 0; color: var(--muted); font-size: 15px; }
+
+    footer {
+      max-width: 1240px;
+      margin-inline: auto;
+      padding: 24px var(--space-3);
+      font-size: 13px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="proposal-bar">نموذج مقترح من Xzare، مش الموقع الرسمي — مخصص لمطعم ذا بان آند مور (المنصورة)</div>
+
+  <header>
+    <div class="nav">
+      <a class="brand" href="#top">
+        ذا بان آند مور
+        <span class="brand-sub">أمام بوابة توشكى — حي الجامعة، المنصورة</span>
+      </a>
+      <div class="nav-actions">
+        <a class="nav-link" href="#builder">ركّب برجرك</a>
+        <a class="nav-link" href="#menu">المنيو</a>
+        <a class="btn btn-cheddar" href="#ticketSection">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 2v20l3-2 3 2 3-2 3 2 4-2V2z"/><path d="M8 7h8M8 11h8M8 15h5"/></svg>
+          <span id="navCount">البون (0)</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-copy">
+        <h1>سماش برجر طازج من الشواية لبابك في حي الجامعة.</h1>
+        <p>
+          بدل ما تدور في صور منيو قديمة أو تستنى الرد على الأسعار، اختار السماش برجر والصوصات من هنا وابعث بون طلبك جاهز فوراً على واتساب المطعم.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-red" href="#builder">ركّب طلبك دلوقتي</a>
+          <a class="btn" href="#menu">تصفح المنيو السريع</a>
+        </div>
+      </div>
+      <div class="hero-photo">
+        <img src="./hero_smash.jpg" width="800" height="600" fetchpriority="high" alt="دبل سماش تشيز برجر على خبز بريوش محمص" />
+      </div>
+    </section>
+
+    <div class="diner-shell">
+      <div>
+        <section id="builder" aria-labelledby="builderHeading">
+          <h2 id="builderHeading">ركّب السماش برجر على مزاجك</h2>
+          <p class="section-desc">اختار حجم اللحم والجبنة والصوص والإضافات — وكل اختيار بيتسجل فوراً في بون المطبخ.</p>
+
+          <div class="builder-box">
+            <div class="step-group">
+              <span class="step-title">حجم السماش برجر</span>
+              <div class="choice-row" data-opt="patty">
+                <button class="choice-btn" type="button" aria-pressed="false" data-val="سنجل سماش">سنجل سماش</button>
+                <button class="choice-btn" type="button" aria-pressed="true" data-val="دبل سماش">دبل سماش</button>
+                <button class="choice-btn" type="button" aria-pressed="false" data-val="تربل سماش">تربل سماش</button>
+              </div>
+            </div>
+
+            <div class="step-group">
+              <span class="step-title">الجبنة</span>
+              <div class="choice-row" data-opt="cheese">
+                <button class="choice-btn" type="button" aria-pressed="true" data-val="شيدر أمريكي سايح">شيدر أمريكي سايح</button>
+                <button class="choice-btn" type="button" aria-pressed="false" data-val="دبل شيدر">دبل شيدر</button>
+                <button class="choice-btn" type="button" aria-pressed="false" data-val="بدون جبنة">بدون جبنة</button>
+              </div>
+            </div>
+
+            <div class="step-group">
+              <span class="step-title">الصوص المميز</span>
+              <div class="choice-row" data-opt="sauce">
+                <button class="choice-btn" type="button" aria-pressed="true" data-val="صوص ذا بان الخاص">صوص ذا بان الخاص</button>
+                <button class="choice-btn" type="button" aria-pressed="false" data-val="باربيكيو مدخن">باربيكيو مدخن</button>
+                <button class="choice-btn" type="button" aria-pressed="false" data-val="سبايسي هالبينو">سبايسي هالبينو</button>
+              </div>
+            </div>
+
+            <div class="step-group">
+              <span class="step-title">الإضافة</span>
+              <div class="choice-row" data-opt="extra">
+                <button class="choice-btn" type="button" aria-pressed="true" data-val="بصل مكرمل ومخلل">بصل مكرمل ومخلل</button>
+                <button class="choice-btn" type="button" aria-pressed="false" data-val="بيف بيكون مقرمش">بيف بيكون مقرمش</button>
+                <button class="choice-btn" type="button" aria-pressed="false" data-val="مشروم سوتيه">مشروم سوتيه</button>
+              </div>
+            </div>
+
+            <button class="btn btn-red" id="addCustomBtn" type="button" style="width:100%;">
+              أضف الساندوتش إلى بون المطبخ
+            </button>
+          </div>
+        </section>
+
+        <section id="menu" aria-labelledby="menuHeading">
+          <h2 id="menuHeading">المنيو السريع</h2>
+          <p class="section-desc">الأسعار النهائية لكل صنف [يتأكد مع العميل] وتُحدّث من المنيو الرسمي للمطعم.</p>
+
+          <div class="menu-tabs" role="tablist" aria-label="أقسام المنيو">
+            <button class="tab-btn" role="tab" aria-selected="true" data-cat="burgers" type="button">السماش برجر</button>
+            <button class="tab-btn" role="tab" aria-selected="false" data-cat="sides" type="button">الفرايز والإضافات</button>
+            <button class="tab-btn" role="tab" aria-selected="false" data-cat="drinks" type="button">الميلك شيك والمشروبات</button>
+          </div>
+
+          <div class="menu-list" id="menuList" aria-live="polite"></div>
+
+          <div class="sides-banner">
+            <img src="./loaded_fries.jpg" width="800" height="450" loading="lazy" alt="فرايز مقرمشة بصوص الشيدر والهالبينو مع ميلك شيك" />
+            <div class="sides-caption">فرايز متبّلة بصوص الشيدر الساخن والهالبينو — أضفها لبونك مع أي ساندوتش.</div>
+          </div>
+        </section>
+      </div>
+
+      <aside class="ticket-wrap" id="ticketSection" aria-labelledby="ticketHeading">
+        <div class="ticket">
+          <div class="ticket-head">
+            <strong id="ticketHeading">بون المطبخ الحي</strong>
+            <span style="font-size:13px;color:var(--muted);">فرع بوابة توشكى</span>
+          </div>
+
+          <ul class="ticket-items" id="ticketItems">
+            <li class="ticket-empty">البون فاضي حالياً — اختار برجر أو صنف من المنيو ليظهر هنا فوراً.</li>
+          </ul>
+
+          <div class="ticket-meta">
+            <div>الاستلام أو الدليفري: حي الجامعة والمنصورة</div>
+            <div>تأكيد السعر النهائي والتوصيل عبر واتساب المطعم</div>
+          </div>
+
+          <button class="btn btn-red" id="sendWaBtn" type="button" style="width:100%;" disabled>
+            ابعت البون على واتساب ذا بان آند مور
+          </button>
+          <p id="ticketError" style="color:var(--red);font-size:13px;margin:8px 0 0;display:none;" role="alert">أضف صنفاً واحداً على الأقل قبل الإرسال.</p>
+        </div>
+      </aside>
+    </div>
+
+    <section class="location-band" aria-label="بيانات الفرع">
+      <div class="loc-inner">
+        <div>
+          <h3>العنوان</h3>
+          <p>حي الجامعة، أمام بوابة توشكى الخاصة باستاد المنصورة الرياضي (بجوار Mr. Fit)، المنصورة.</p>
+        </div>
+        <div>
+          <h3>مواعيد العمل</h3>
+          <p>يومياً [يتأكد مع العميل] — تيك أواي ودليفري مباشر.</p>
+        </div>
+        <div>
+          <h3>التواصل السريع</h3>
+          <p>واتساب ودليفري: <bdi>01002922686</bdi></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>نموذج مقترح من Xzare، مش الموقع الرسمي</span>
+    <a href="https://xzare.pages.dev/" target="_blank" rel="noopener"><bdi>xzare.pages.dev</bdi></a>
+  </footer>
+
+  <script>
+    const menuData = {
+      burgers: [
+        { name: "كلاسيك سماش برجر", desc: "شريحة لحم بقري سماش، شيدر، بصل مكرمل، مخلل، وصوص ذا بان على خبز بريوش." },
+        { name: "مشروم سويس سماش", desc: "دبل سماش مع مشروم سوتيه وجبنة سايحة وصوص كريمي." },
+        { name: "سبايسي توشكى سماش", desc: "سماش برجر مقرمش الحواف مع هالبينو وصوص حار مدخن." }
+      ],
+      sides: [
+        { name: "تشيزي هالبينو فرايز", desc: "بطاطس متبّلة مقرمشة مغطاة بصوص شيدر دافئ وشرائح هالبينو." },
+        { name: "حلقات بصل مقرمشة", desc: "حلقات بصل ذهبية تُقدّم مع صوص باربيكيو." }
+      ],
+      drinks: [
+        { name: "ميلك شيك فانيليا أو شوكولاتة", desc: "ميلك شيك كثيف وبارد يُحضّر طازجاً مع الطلب." },
+        { name: "مشروب غازي بارد", desc: "اختيارات المشروبات المتاحة يومياً [يتأكد مع العميل]." }
+      ]
+    };
+
+    const builderState = {
+      patty: "دبل سماش",
+      cheese: "شيدر أمريكي سايح",
+      sauce: "صوص ذا بان الخاص",
+      extra: "بصل مكرمل ومخلل"
+    };
+
+    document.querySelectorAll(".choice-row").forEach(row => {
+      const key = row.dataset.opt;
+      row.querySelectorAll(".choice-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          row.querySelectorAll(".choice-btn").forEach(b => b.setAttribute("aria-pressed", "false"));
+          btn.setAttribute("aria-pressed", "true");
+          builderState[key] = btn.dataset.val;
+        });
+      });
+    });
+
+    const ticket = [];
+    const ticketItems = document.getElementById("ticketItems");
+    const sendWaBtn = document.getElementById("sendWaBtn");
+    const navCount = document.getElementById("navCount");
+    const ticketError = document.getElementById("ticketError");
+
+    function renderTicket() {
+      navCount.textContent = `البون (${ticket.length})`;
+      sendWaBtn.disabled = ticket.length === 0;
+      ticketError.style.display = "none";
+      if (!ticket.length) {
+        ticketItems.innerHTML = '<li class="ticket-empty">البون فاضي حالياً — اختار برجر أو صنف من المنيو ليظهر هنا فوراً.</li>';
+        return;
+      }
+      ticketItems.innerHTML = "";
+      ticket.forEach((item, idx) => {
+        const li = document.createElement("li");
+        li.className = "ticket-item";
+        li.innerHTML = `<div><strong>${item.title}</strong>${item.detail ? `<div style="font-size:13px;color:var(--muted);">${item.detail}</div>` : ""}</div><button class="remove-btn" type="button" aria-label="حذف ${item.title}">×</button>`;
+        li.querySelector("button").addEventListener("click", () => {
+          ticket.splice(idx, 1);
+          renderTicket();
+        });
+        ticketItems.appendChild(li);
+      });
+    }
+
+    document.getElementById("addCustomBtn").addEventListener("click", (e) => {
+      ticket.push({
+        title: `برجر مخصص (${builderState.patty})`,
+        detail: `${builderState.cheese} + ${builderState.sauce} + ${builderState.extra}`
+      });
+      renderTicket();
+      const b = e.currentTarget;
+      b.textContent = "تمت الإضافة للبون";
+      setTimeout(() => { b.textContent = "أضف الساندوتش إلى بون المطبخ"; }, 850);
+    });
+
+    const menuList = document.getElementById("menuList");
+    function renderMenu(cat) {
+      menuList.innerHTML = "";
+      menuData[cat].forEach(item => {
+        const row = document.createElement("article");
+        row.className = "menu-row";
+        row.innerHTML = `<div><h3>${item.name}</h3><p>${item.desc}</p></div><button class="btn" type="button">أضف للبون</button>`;
+        row.querySelector("button").addEventListener("click", (e) => {
+          ticket.push({ title: item.name, detail: "" });
+          renderTicket();
+          const b = e.currentTarget;
+          b.textContent = "أُضيف";
+          setTimeout(() => { b.textContent = "أضف للبون"; }, 750);
+        });
+        menuList.appendChild(row);
+      });
+    }
+    renderMenu("burgers");
+
+    document.querySelectorAll(".tab-btn").forEach(tab => {
+      tab.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(t => t.setAttribute("aria-selected", "false"));
+        tab.setAttribute("aria-selected", "true");
+        renderMenu(tab.dataset.cat);
+      });
+    });
+
+    sendWaBtn.addEventListener("click", () => {
+      if (!ticket.length) { ticketError.style.display = "block"; return; }
+      const lines = ticket.map((t, i) => `${i + 1}) ${t.title}${t.detail ? " — " + t.detail : ""}`);
+      const msg = "السلام عليكم، طلب من مطعم ذا بان آند مور (فرع بوابة توشكى):\n" + lines.join("\n") + "\n\nيرجى تأكيد السعر ووقت التوصيل.";
+      window.open("https://wa.me/201002922686?text=" + encodeURIComponent(msg), "_blank", "noopener");
+    });
+  </script>
+</body>
+</html>
