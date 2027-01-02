@@ -1,50 +1,20 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>الرشيدي للبصريات — المنطقة المركزية، دمياط الجديدة</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet" />
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
-  <style>
-    :root { --bg:#F2F6F4; --paper:#FFFFFF; --forest:#14362B; --mint:#16A34A; --muted:#54655E; --line:#D6E2DC; }
-    * { box-sizing:border-box; margin:0; padding:0; }
-    body { background:var(--bg); color:var(--forest); font-family:'IBM Plex Sans Arabic',sans-serif; line-height:1.8; overflow-x:hidden; }
-    h1,h2,h3 { font-family:'Cairo',sans-serif; }
-    .num { font-variant-numeric:tabular-nums; direction:ltr; unicode-bidi:embed; }
-    a { color:inherit; text-decoration:none; }
-    .bar { background:var(--forest); color:#CBE0D7; font-size:12px; text-align:center; padding:8px 16px; }
-    header { background:#fff; border-bottom:1px solid var(--line); position:sticky; top:0; z-index:40; }
-    .nav { max-width:1200px; margin:0 auto; padding:16px 24px; display:flex; align-items:center; justify-content:space-between; }
-    .brand { font-family:'Cairo',sans-serif; font-weight:800; font-size:21px; }
-    .brand span { color:var(--mint); }
-    .btn { background:var(--forest); color:#fff; padding:10px 22px; font-size:14px; font-weight:600; border:none; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; }
-    .hero { max-width:1200px; margin:0 auto; padding:54px 24px 68px; display:grid; grid-template-columns:1.05fr 0.95fr; gap:44px; align-items:center; }
-    .eyebrow { color:var(--mint); font-size:13px; font-weight:700; margin-bottom:12px; }
-    .hero h1 { font-size:clamp(30px,4vw,46px); line-height:1.36; margin-bottom:18px; }
-    .hero p { color:var(--muted); margin-bottom:26px; }
-    .hero-img { background:#fff; border:1px solid var(--line); padding:10px; overflow:hidden; }
-    .hero-img img { width:100%; height:430px; object-fit:cover; display:block; }
-    footer { border-top:1px solid var(--line); padding:26px 24px; text-align:center; color:var(--muted); font-size:13px; background:#fff; }
-    @media (max-width:900px){ .hero{grid-template-columns:1fr;} }
-  </style>
-</head>
-<body>
-  <div class="bar">نموذج مقترح من Xzare — ليس الموقع الرسمي للرشيدي للبصريات (دمياط الجديدة)</div>
-  <header><div class="nav"><div class="brand">الرشيدي <span>للبصريات</span></div><a class="btn" href="https://wa.me/201091909003" target="_blank" rel="noopener">تواصل واتساب</a></div></header>
-  <section class="hero">
-    <div class="hero-copy">
-      <div class="eyebrow">المنطقة المركزية، خلف كلية العلوم — دمياط الجديدة</div>
-      <h1>نظارات طبية وشمسية وتجهيز عدسات سريع لطلاب وأهالي دمياط الجديدة.</h1>
-      <p>أمام منطقتك مباشرة خلف كلية العلوم: إطارات خفيفة، عدسات حماية من الشاشات والمذاكرة، وخدمة سريعة على واتساب.</p>
-      <a href="https://wa.me/201091909003?text=%D9%85%D8%B3%D8%A7%D8%A1%20%D8%A7%D9%84%D8%AE%D9%8A%D8%B1%20%D8%A7%D9%84%D8%B1%D8%B4%D9%8A%D8%AF%D9%8A%20%D9%84%D9%84%D8%A8%D8%B5%D8%B1%D9%8A%D8%A7%D8%AA%20%D8%A8%D8%AF%D9%85%D9%8A%D8%A7%D8%B7%20%D8%A7%D9%84%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%A7%D9%84%D9%86%D8%B8%D8%A7%D8%B1%D8%A7%D8%AA" target="_blank" rel="noopener" class="btn">اسأل عبر واتساب الآن</a>
-    </div>
-    <div class="hero-img"><img id="rsImg" src="./hero.jpg" alt="الرشيدي للبصريات — خلف كلية العلوم دمياط الجديدة" /></div>
-  </section>
-  <footer>الرشيدي للبصريات — المنطقة المركزية خلف كلية العلوم، دمياط الجديدة · ت: <span class="num">01091909003</span> · نموذج مقترح من Xzare</footer>
-  <script>window.addEventListener('load',()=>{ if(window.gsap&&window.ScrollTrigger){ gsap.registerPlugin(ScrollTrigger); gsap.from('.hero-copy > *',{y:14,duration:0.65,stagger:0.08}); gsap.to('#rsImg',{scale:1.05,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}}); } });</script>
-</body>
-</html>
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><title>الرشيدي للبصريات — دمياط الجديدة</title><link href="https://fonts.googleapis.com/css2?family=Markazi+Text:wght@400;600&family=Almarai:wght@300;400&display=swap" rel="stylesheet"><style>*{box-sizing:border-box;margin:0}html{overflow-x:clip;scroll-behavior:smooth}body{overflow-x:clip;-webkit-font-smoothing:antialiased}a{color:inherit;text-decoration:none}button,input,select{font:inherit;color:inherit;border-radius:0}button{background:none;border:0;cursor:pointer}img{display:block;max-width:100%}:focus-visible{outline:2px solid currentColor;outline-offset:4px}:root{--px:clamp(20px,5vw,84px)}
+body{font:300 17px/1.9 Almarai,sans-serif;background:#2a160c;color:#f6e7d6}h1,h2{font-family:"Markazi Text",serif;font-weight:600;line-height:1.1}
+.h{height:520svh}.pn{position:sticky;top:0;height:100svh;overflow:hidden}.cm{position:absolute;inset:0;will-change:transform;transform-origin:0 0}.cm img{position:absolute;max-width:none;width:100%;height:100%;object-fit:cover}
+.pn:after{content:"";position:absolute;inset:0;background:linear-gradient(270deg,#2a160cd9,#2a160c00 52%);pointer-events:none}.tp{position:absolute;z-index:3;top:24px;inset-inline:var(--px);display:flex;justify-content:space-between;align-items:center}.tp b{font:600 32px "Markazi Text"}.tp a{border:1px solid #f6e7d6;padding:9px 24px}
+.tx{position:absolute;z-index:2;inset-inline-start:var(--px);bottom:12vh;width:min(38vw,520px)}.tx article{position:absolute;bottom:0;width:100%;opacity:0;visibility:hidden;transition:opacity .45s,visibility .45s}.tx article.on{opacity:1;visibility:visible}.tx h1,.tx h2{font-size:clamp(50px,6.4vw,116px)}.tx p{max-width:34ch;margin-top:12px}.tx button{margin-top:20px;border-bottom:1px solid;padding:6px 0;font-weight:400}
+.fm{background:#f6e7d6;color:#2a160c;padding:clamp(64px,9vw,140px) var(--px);display:grid;grid-template-columns:1fr 1fr;gap:40px 8vw}.fm h2{font-size:clamp(44px,6vw,104px)}.fm p{max-width:40ch;margin-top:12px}.fm select,.fm input{display:block;width:100%;min-height:56px;border:0;border-bottom:1px solid;background:none;margin-bottom:24px}.go{display:block;text-align:center;background:#7a3c17;color:#fff;padding:16px;font-weight:400;transition:background .2s}.go:hover{background:#5b2b0f}
+footer{padding:28px var(--px);display:flex;flex-wrap:wrap;gap:4px 40px;justify-content:space-between;font-size:14px}
+@media(max-width:800px){.cm img{-webkit-mask:linear-gradient(#0000,#000 9%,#000 91%,#0000);mask:linear-gradient(#0000,#000 9%,#000 91%,#0000)}.pn:after{background:linear-gradient(0deg,#2a160c 18%,#2a160c00 60%)}.tx{width:auto;inset-inline:var(--px);bottom:9vh}.fm{grid-template-columns:1fr}}
+</style></head><body><main><section class="h" id="h"><div class="pn"><header class="tp"><b>الرشيدي للبصريات</b><a href="#fm">اسأل</a></header><div class="cm"><img src="desk.webp" alt="خمس نظارات على مكتب خشب، صورة توضيحية"></div><div class="tx"></div></div></section>
+<section class="fm" id="fm"><div><h2>خلف كلية العلوم</h2><p>طالب؟ ابعت صورة الروشتة واسأل عن الأسعار قبل ما تيجي، وعدّي علينا بين المحاضرات.</p></div><div><label>الفريم<select id="f"></select></label><label>محتاج<select id="w"><option>نظارة بروشتة جاهزة</option><option>كشف نظر</option><option>تغيير عدسات لفريم عندي</option><option>عدسات لاصقة</option></select></label><label>الاسم<input id="n" autocomplete="name"></label><a class="go" target="_blank" rel="noopener">ابعت على واتساب</a></div></section></main>
+<footer><span>المنطقة المركزية، خلف كلية العلوم، دمياط الجديدة</span><bdi dir="ltr">01091909003</bdi><span>نموذج مقترح من XZARE، وليس الموقع الرسمي. الصورة توضيحية</span></footer>
+<script>
+const $=s=>document.querySelector(s),F=[['معدن دهبي','خفيف وهادي، يمشي مع كل لبس.',.155],['أسيتات أسود','واضح وقوي للوش البيضاوي والطويل.',.333],['تايجر','دافي وكلاسيك، مش بيقدم.',.512],['شفاف','كأنك مش لابس نظارة.',.692],['تيتانيوم فضي','أخف فريم، لساعات المذاكرة الطويلة.',.862]];
+const T=$('.tx');T.innerHTML='<article><h1>نظارتك على المكتب</h1><p>خمس أشكال نبدأ بيهم. انزل وقرّب من كل واحد.</p></article>'+F.map((x,i)=>`<article><h2>${x[0]}</h2><p>${x[1]}</p><button type="button" data-i="${i}">اسأل عن الفريم ده</button></article>`).join('');$('#f').innerHTML=F.map(x=>`<option>${x[0]}</option>`).join('');
+T.addEventListener('click',e=>{const i=e.target.dataset.i;if(i){$('#f').selectedIndex=i;up();$('#fm').scrollIntoView()}});
+function up(){$('.go').href='https://wa.me/201091909003?text='+encodeURIComponent(`السلام عليكم الرشيدي للبصريات:\n- الفريم: ${$('#f').value}\n- محتاج: ${$('#w').value}\n- الاسم: ${$('#n').value||'—'}`)}document.addEventListener('input',up);up();
+const h=$('#h'),A=[...T.children];let c=0,rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const im=$('.cm img');function pos(s){const W=innerWidth,H=innerHeight,r=im.naturalWidth/im.naturalHeight||1.79,iw=Math.max(W,H*r),ih=iw/r,ox=(W-iw)/2,oy=(H-ih)/2,m=W<800;if(s<0)return[0,0,1];const z=m?1.3*W*.95/(iw*.235):2.5,x=ox+.5*iw,y=oy+F[s][2]*ih;return[Math.min(0,Math.max(W-W*z,W*(m?.5:.32)-x*z)),(m?H*.36:H*.5)-y*z,z]}
+(function f(){const k=Math.min(1,Math.max(0,scrollY/(h.offsetHeight-innerHeight))),t=k*5;c=rm?Math.round(t):c+(t-c)*.1;const i=Math.min(4,Math.floor(c)),q=c-i,e=q*q*(3-2*q),a=pos(i-1),b=pos(i),v=a.map((x,j)=>x+(b[j]-x)*e);const H=innerHeight;if(innerWidth>=800)v[1]=Math.min(0,Math.max(H-H*v[2],v[1]));$('.cm').style.transform=`translate(${v[0]}px,${v[1]}px) scale(${v[2]})`;const s=Math.round(t);A.forEach((x,j)=>x.classList.toggle('on',j===s));requestAnimationFrame(f)})();
+</script></body></html>

@@ -1,78 +1,17 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ماي جيم (MyGym) — لياقة وتدريب أطفال وعلاج رياضي بدمياط الجديدة</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet" />
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
-  <style>
-    :root { --bg:#111315; --surface:#1A1D21; --ink:#F4F6F8; --lime:#A3E635; --muted:#9AA3AF; --line:rgba(244,246,248,0.12); }
-    * { box-sizing:border-box; margin:0; padding:0; }
-    body { background:var(--bg); color:var(--ink); font-family:'IBM Plex Sans Arabic',sans-serif; line-height:1.8; overflow-x:hidden; }
-    h1,h2,h3 { font-family:'Alexandria',sans-serif; }
-    .num { font-variant-numeric:tabular-nums; direction:ltr; unicode-bidi:embed; }
-    a { color:inherit; text-decoration:none; }
-    .bar { background:#090A0C; color:var(--muted); font-size:12px; text-align:center; padding:8px 16px; border-bottom:1px solid var(--line); }
-    header { background:rgba(17,19,21,0.94); border-bottom:1px solid var(--line); position:sticky; top:0; z-index:40; }
-    .nav { max-width:1200px; margin:0 auto; padding:16px 24px; display:flex; align-items:center; justify-content:space-between; }
-    .brand { font-family:'Alexandria',sans-serif; font-weight:800; font-size:21px; }
-    .brand span { color:var(--lime); }
-    .btn { background:var(--lime); color:#111315; padding:10px 22px; font-size:14px; font-weight:700; border:none; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; }
-    .hero { max-width:1200px; margin:0 auto; padding:54px 24px 68px; display:grid; grid-template-columns:1.05fr 0.95fr; gap:44px; align-items:center; }
-    .eyebrow { color:var(--lime); font-size:13px; font-weight:700; margin-bottom:12px; }
-    .hero h1 { font-size:clamp(32px,4.2vw,50px); line-height:1.34; margin-bottom:18px; }
-    .hero p { color:var(--muted); margin-bottom:26px; }
-    .hero-img { border:1px solid var(--line); background:var(--surface); padding:8px; overflow:hidden; }
-    .hero-img img { width:100%; height:440px; object-fit:cover; display:block; }
-    .wrap { max-width:1200px; margin:0 auto; padding:70px 24px; border-top:1px solid var(--line); }
-    .goals { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin:24px 0 28px; }
-    .g-btn { border:1px solid var(--line); background:var(--surface); color:var(--ink); padding:20px; cursor:pointer; text-align:right; font-family:inherit; }
-    .g-btn.active { border-color:var(--lime); }
-    .g-btn strong { display:block; font-family:'Alexandria',sans-serif; font-size:17px; margin-bottom:4px; }
-    .g-btn span { font-size:13px; color:var(--muted); }
-    .cta { background:var(--surface); border:1px solid var(--line); padding:26px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:16px; }
-    footer { border-top:1px solid var(--line); padding:26px 24px; text-align:center; color:var(--muted); font-size:13px; }
-    @media (max-width:900px){ .hero,.goals{grid-template-columns:1fr;} }
-  </style>
-</head>
-<body>
-  <div class="bar">نموذج مقترح من Xzare — ليس الموقع الرسمي لمركز ماي جيم (MyGym — دمياط الجديدة)</div>
-  <header><div class="nav"><div class="brand">My<span>Gym</span> — دمياط الجديدة</div><a class="btn" href="#plan">احجز حصة تجريبية</a></div></header>
-  <section class="hero">
-    <div class="hero-copy">
-      <div class="eyebrow">الحي الثاني / المنطقة المركزية — دمياط الجديدة</div>
-      <h1>لياقة بدنية، تدريب أطفال، وعلاج رياضي ومساج في مركز واحد بدمياط الجديدة.</h1>
-      <p>أحدث أجهزة التدريب، برامج مخصصة لكل هدف، جلسات استشفاء ومساج رياضي، وأكاديمية تدريب للأطفال تحت إشراف مدربين متخصصين.</p>
-      <a href="#plan" class="btn">حدد هدفك التدريبي الآن</a>
-    </div>
-    <div class="hero-img"><img id="mImg" src="./hero.jpg" alt="مركز لياقة بدنية — ماي جيم دمياط الجديدة" /></div>
-  </section>
-  <section class="wrap" id="plan">
-    <h2 style="font-size:30px;">اختر برنامجك التدريبي للاستفسار عن الاشتراكات</h2>
-    <div class="goals">
-      <button class="g-btn active" data-val="بناء عضلات ولياقة بدنية"><strong>بناء عضلات ولياقة</strong><span>أجهزة حديثة ومتابعة كابتن</span></button>
-      <button class="g-btn" data-val="تخسيس وحرق دهون"><strong>تخسيس وتنسيق قوام</strong><span>كارديو وبرنامج متابعة مستمر</span></button>
-      <button class="g-btn" data-val="تدريب ولياقة للأطفال"><strong>تدريب أطفال</strong><span>تأسيس حركي ولياقة آمنة للصغار</span></button>
-      <button class="g-btn" data-val="مساج وعلاج رياضي واستشفاء"><strong>علاج رياضي ومساج</strong><span>تأهيل إصابات واستشفاء عضلي</span></button>
-    </div>
-    <div class="cta">
-      <div><div style="font-size:13px; color:var(--muted);">البرنامج المختار:</div><strong id="selG" style="font-size:19px;">بناء عضلات ولياقة بدنية</strong></div>
-      <a id="waG" href="#" target="_blank" rel="noopener" class="btn">اسأل عن عروض الاشتراك على واتساب</a>
-    </div>
-  </section>
-  <footer>ماي جيم (MyGym) — الحي الثاني / المنطقة المركزية، دمياط الجديدة · ت: <span class="num">01143200411</span> · نموذج مقترح من Xzare</footer>
-  <script>
-    function pick(v){
-      document.getElementById('selG').textContent=v;
-      document.getElementById('waG').href=`https://wa.me/201143200411?text=${encodeURIComponent(`مساء الخير ماي جيم بدمياط الجديدة، أرغب في معرفة مواعيد وعروض الاشتراك لبرنامج: ${v}`)}`;
-    }
-    document.querySelectorAll('.g-btn').forEach(b=>b.addEventListener('click',()=>{ document.querySelectorAll('.g-btn').forEach(x=>x.classList.remove('active')); b.classList.add('active'); pick(b.dataset.val); }));
-    pick('بناء عضلات ولياقة بدنية');
-    window.addEventListener('load',()=>{ if(window.gsap&&window.ScrollTrigger){ gsap.registerPlugin(ScrollTrigger); gsap.from('.hero-copy > *',{y:14,duration:0.65,stagger:0.08}); gsap.to('#mImg',{scale:1.05,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}}); } });
-  </script>
-</body>
-</html>
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><title>MyGym — دمياط الجديدة</title><link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;500;800&display=swap" rel="stylesheet"><style>*{box-sizing:border-box;margin:0}html{overflow-x:clip;scroll-behavior:smooth}body{overflow-x:clip;-webkit-font-smoothing:antialiased}a{color:inherit;text-decoration:none}button,input,select{font:inherit;color:inherit;border-radius:0}button{background:none;border:0;cursor:pointer}img{display:block;max-width:100%}:focus-visible{outline:2px solid currentColor;outline-offset:4px}:root{--px:clamp(20px,5vw,84px)}
+body{font:300 17px/1.9 Vazirmatn,sans-serif;background:#f7fafb;color:#123040}h1,h2{font-weight:800;line-height:1.3}
+.h{height:210svh}.pn{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;grid-template-columns:minmax(330px,31%) 1fr}.im{position:relative;overflow:hidden;order:2}.im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 50%;transform-origin:72% 50%;transform:scale(calc(1 + 1.5*var(--k,0)))}
+.sd{padding:28px var(--px) 34px;padding-inline-end:36px;display:flex;flex-direction:column}.sd>b{font-weight:800;font-size:24px;direction:ltr;text-align:right}.ws{position:relative;flex:1;margin-top:8vh}.ws article{position:absolute;inset:0;opacity:0;transition:opacity .5s}.ws article.on{opacity:1}.ws h1,.ws h2{font-size:clamp(34px,3.7vw,60px)}.ws p{margin-top:14px;max-width:32ch}.pg{display:flex;gap:8px}.pg i{flex:1;height:4px;background:#1230401f;position:relative}.pg i.on{background:#2b9fd0}
+.wk{background:#d5edf7;padding:clamp(64px,9vw,140px) var(--px)}.wk h2{font-size:clamp(30px,4vw,62px);margin-bottom:8px}.dy{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;margin:34px 0}.dy button{height:170px;background:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:16px;text-align:start;font-weight:500;position:relative;overflow:hidden;isolation:isolate;transition:color .3s}.dy button:before{content:"";position:absolute;inset:0;background:#0f6f9c;transform:translateY(100%);transition:transform .45s cubic-bezier(.6,0,.1,1);z-index:-1}.dy [aria-pressed=true]{color:#fff}.dy [aria-pressed=true]:before{transform:none}
+.fl{display:flex;gap:24px;flex-wrap:wrap;align-items:end}.fl label{flex:1 1 200px}.fl select,.fl input{display:block;width:100%;min-height:56px;border:0;background:#fff;padding:0 16px}.go{background:#123040;color:#fff;font-weight:500;padding:14px 44px;min-height:56px;transition:background .2s}.go:hover{background:#0f6f9c}
+footer{padding:28px var(--px);display:flex;flex-wrap:wrap;gap:4px 40px;justify-content:space-between;font-size:14px}
+@media(max-width:800px){.pn{grid-template-columns:1fr;grid-template-rows:52svh 1fr}.im{order:0}.sd{padding:20px var(--px) 24px}.ws{margin-top:12px}.ws p{margin-top:6px}.dy{grid-template-columns:repeat(4,1fr)}.dy button{height:92px;padding:10px}}
+</style></head><body><main><section class="h" id="h"><div class="pn"><div class="sd"><b>MyGym</b><div class="ws"><article><h1>جيم للعيلة كلها</h1><p>في الحي الثاني بالمنطقة المركزية، دمياط الجديدة.</p></article><article><h2>عضلات وتخسيس</h2><p>أجهزة وأوزان حرة، وبرنامج على حسب هدفك.</p></article><article><h2>تمارين أطفال</h2><p>حصص بسيطة وآمنة تحبب طفلك في الرياضة.</p></article><article><h2>علاج رياضي ومساج</h2><p>استشفاء ورجوع تدريجي للتمرين بعد الإصابة.</p></article></div><div class="pg" aria-hidden="true"><i></i><i></i><i></i><i></i></div></div><div class="im"><img src="hall.webp" alt="صالة جيم بضوء النهار وصف دمبلز، صورة توضيحية"></div></div></section>
+<section class="wk" id="wk"><h2>هتتمرن أنهي أيام؟</h2><p id="ct"></p><div class="dy"></div><div class="fl"><label>البرنامج<select id="p"><option>عضلات</option><option>تخسيس</option><option>أطفال</option><option>علاج رياضي ومساج</option></select></label><label>الاسم<input id="n" autocomplete="name"></label><a class="go" target="_blank" rel="noopener">اسأل عن الاشتراك</a></div></section></main>
+<footer><span>الحي الثاني، المنطقة المركزية، دمياط الجديدة</span><bdi dir="ltr">01143200411</bdi><span>نموذج مقترح من XZARE، وليس الموقع الرسمي. الصورة توضيحية</span></footer>
+<script>
+const $=s=>document.querySelector(s),Y=['السبت','الأحد','الاتنين','التلات','الأربع','الخميس','الجمعة'],on=new Set([0,2,4]);
+Y.forEach((x,i)=>{const b=document.createElement('button');b.type='button';b.textContent=x;b.onclick=()=>{on.has(i)?on.delete(i):on.add(i);up()};$('.dy').append(b)});
+function up(){[...$('.dy').children].forEach((b,i)=>b.setAttribute('aria-pressed',on.has(i)));const n=on.size;$('#ct').textContent=n?(n>5?'سيب يومين راحة على الأقل، الراحة جزء من التمرين.':'اخترت: '+[...on].sort().map(i=>Y[i]).join('، ')):'اختار يوم واحد على الأقل.';$('.go').href='https://wa.me/201143200411?text='+encodeURIComponent(`السلام عليكم MyGym، عايز أسأل عن الاشتراك:\n- البرنامج: ${$('#p').value}\n- الأيام: ${[...on].sort().map(i=>Y[i]).join('، ')||'—'}\n- الاسم: ${$('#n').value||'—'}`)}document.addEventListener('input',up);up();
+const h=$('#h'),A=[...document.querySelectorAll('.ws article')],I=[...document.querySelectorAll('.pg i')];let c=0;const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;(function f(){const k=Math.min(1,Math.max(0,scrollY/(h.offsetHeight-innerHeight)));c+=(k-c)*.12;if(!rm)h.style.setProperty('--k',c.toFixed(4));const s=Math.min(3,Math.floor(k*4));A.forEach((a,i)=>a.classList.toggle('on',i===s));I.forEach((a,i)=>a.classList.toggle('on',i<=s));requestAnimationFrame(f)})();
+</script></body></html>

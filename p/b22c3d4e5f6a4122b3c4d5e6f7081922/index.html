@@ -1,82 +1,18 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>مطعم أسماك الشامي — شارع 19، رأس البر</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet" />
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
-  <style>
-    :root { --bg:#FFFDF8; --paper:#FFFFFF; --ink:#102A43; --coral:#D64933; --sand:#F4EAD5; --muted:#566A7D; --line:#E7DEC8; }
-    * { box-sizing:border-box; margin:0; padding:0; }
-    body { background:var(--bg); color:var(--ink); font-family:'IBM Plex Sans Arabic',sans-serif; line-height:1.8; overflow-x:hidden; }
-    h1,h2,h3 { font-family:'Cairo',sans-serif; }
-    .num { font-variant-numeric:tabular-nums; direction:ltr; unicode-bidi:embed; }
-    a { color:inherit; text-decoration:none; }
-    .bar { background:var(--ink); color:#D1DFEC; font-size:12px; text-align:center; padding:8px 16px; }
-    header { background:#fff; border-bottom:1px solid var(--line); position:sticky; top:0; z-index:40; }
-    .nav { max-width:1200px; margin:0 auto; padding:15px 24px; display:flex; align-items:center; justify-content:space-between; }
-    .brand { font-family:'Cairo',sans-serif; font-weight:800; font-size:22px; }
-    .brand span { color:var(--coral); }
-    .btn { background:var(--coral); color:#fff; padding:10px 22px; font-size:14px; font-weight:600; border:none; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; }
-    .hero { max-width:1200px; margin:0 auto; padding:52px 24px 68px; display:grid; grid-template-columns:1fr 1.05fr; gap:40px; align-items:center; }
-    .eyebrow { color:var(--coral); font-size:13px; font-weight:700; margin-bottom:10px; }
-    .hero h1 { font-size:clamp(32px,4.2vw,50px); line-height:1.35; margin-bottom:18px; }
-    .hero p { color:var(--muted); margin-bottom:24px; }
-    .hero-img { background:var(--sand); padding:10px; border:1px solid var(--line); overflow:hidden; }
-    .hero-img img { width:100%; height:440px; object-fit:cover; display:block; }
-    .wrap { max-width:1200px; margin:0 auto; padding:68px 24px; border-top:1px solid var(--line); }
-    .grid { display:grid; grid-template-columns:1.25fr 0.75fr; gap:28px; margin-top:24px; }
-    .dishes { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
-    .dish { background:#fff; border:1px solid var(--line); padding:18px; display:flex; flex-direction:column; justify-content:space-between; gap:10px; }
-    .dish button { background:var(--sand); border:1px solid var(--line); color:var(--ink); padding:8px; cursor:pointer; font-family:inherit; font-weight:600; }
-    .dish button:hover { background:var(--coral); color:#fff; border-color:var(--coral); }
-    .tray { background:var(--ink); color:#E4EEF7; padding:24px; }
-    .tray ul { list-style:none; margin:14px 0 18px; font-size:14px; }
-    .tray li { display:flex; justify-content:space-between; padding:7px 0; border-bottom:1px solid rgba(255,255,255,0.14); }
-    footer { border-top:1px solid var(--line); padding:26px 24px; text-align:center; color:var(--muted); font-size:13px; background:#fff; }
-    @media (max-width:900px){ .hero,.grid,.dishes{grid-template-columns:1fr;} }
-  </style>
-</head>
-<body>
-  <div class="bar">نموذج مقترح من Xzare — ليس الموقع الرسمي لمطعم أسماك الشامي (رأس البر)</div>
-  <header><div class="nav"><div class="brand">أسماك <span>الشامي</span> — رأس البر</div><a class="btn" href="#menu">اطلب صينية السمك الآن</a></div></header>
-  <section class="hero">
-    <div class="hero-copy">
-      <div class="eyebrow">شارع رقم 19 — رأس البر، دمياط</div>
-      <h1>أسماك البحر الدمياطي الطازجة يومياً — مشوي ومقلي وطواجن في قلب رأس البر.</h1>
-      <p>جهّز طلبك أو صينية عائلتك من صيد اليوم (دنيس، بوري، جمبري، سبيط، وطواجن سي فود) واستلمها سخنة من فرع شارع 19 أو اطلب توصيل داخل رأس البر.</p>
-      <a href="#menu" class="btn">اختر أصنافك على واتساب</a>
-    </div>
-    <div class="hero-img"><img id="sImg" src="./hero.jpg" alt="أسماك ومأكولات بحرية دمياطية — أسماك الشامي رأس البر" /></div>
-  </section>
-  <section class="wrap" id="menu">
-    <h2 style="font-size:32px;">تشكيلة صيد اليوم — شارع 19</h2>
-    <div class="grid">
-      <div class="dishes" id="dishes"></div>
-      <aside class="tray">
-        <h3 style="color:#fff; font-size:20px;">طلبك من الشامي</h3>
-        <ul id="trayList"><li>اختر الأصناف من القائمة</li></ul>
-        <a id="waS" href="https://wa.me/201227665051" target="_blank" rel="noopener" class="btn" style="width:100%;">إرسال الطلب لفرع شارع 19 عبر واتساب</a>
-      </aside>
-    </div>
-  </section>
-  <footer>مطعم أسماك الشامي — شارع 19، رأس البر، دمياط · ت: <span class="num">01227665051</span> · نموذج مقترح من Xzare</footer>
-  <script>
-    const items=['بوري مشوي ردة / سنجاري','دنيس زيت وليمون','جمبري مشوي / مقلي','طاجن سبيط بالصوص الأبيض أو الأحمر','شوربة سي فود مخلي بالكريمة','أرز صيادية دمياطي + سلطات وطحينة'];
-    const cart={};
-    const el=document.getElementById('dishes');
-    function draw(){
-      const ul=document.getElementById('trayList'), ks=Object.keys(cart);
-      if(!ks.length){ ul.innerHTML='<li>اختر الأصناف من القائمة</li>'; return; }
-      ul.innerHTML=ks.map(k=>`<li><span>${k}</span><strong class="num">× ${cart[k]}</strong></li>`).join('');
-      document.getElementById('waS').href=`https://wa.me/201227665051?text=${encodeURIComponent('مساء الخير مطعم أسماك الشامي رأس البر، طلب جديد:\n'+ks.map(k=>`- ${k} (${cart[k]})`).join('\n'))}`;
-    }
-    items.forEach(n=>{ const d=document.createElement('div'); d.className='dish'; d.innerHTML=`<h3>${n}</h3><button>+ أضف للطلب</button>`; d.querySelector('button').onclick=()=>{ cart[n]=(cart[n]||0)+1; draw(); }; el.appendChild(d); });
-    window.addEventListener('load',()=>{ if(window.gsap&&window.ScrollTrigger){ gsap.registerPlugin(ScrollTrigger); gsap.from('.hero-copy > *',{y:14,duration:0.65,stagger:0.08}); gsap.to('#sImg',{scale:1.05,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}}); } });
-  </script>
-</body>
-</html>
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><title>أسماك الشامي — رأس البر</title><link href="https://fonts.googleapis.com/css2?family=Blaka&family=El+Messiri:wght@400;600;700&display=swap" rel="stylesheet"><style>*{box-sizing:border-box;margin:0}html{overflow-x:clip;scroll-behavior:smooth}body{overflow-x:clip;-webkit-font-smoothing:antialiased}a{color:inherit;text-decoration:none}button,input,select{font:inherit;color:inherit;border-radius:0}button{background:none;border:0;cursor:pointer}img{display:block;max-width:100%}:focus-visible{outline:2px solid currentColor;outline-offset:4px}:root{--px:clamp(20px,5vw,84px)}
+body{font:400 18px/1.85 "El Messiri",sans-serif;background:#3c3a36;color:#fff}h1,h2{font-weight:700;line-height:1.35}
+.h{height:175svh}.pn{position:sticky;top:0;height:100svh;overflow:hidden;background:#f4c531}.ph{position:absolute;inset:calc(var(--k,0)*11vh) calc(var(--k,0)*19vw) calc(var(--k,0)*26vh);overflow:hidden;border-radius:calc(var(--k,0)*400px)}.ph img{width:100%;height:100%;object-fit:cover;object-position:52% 60%;transform:scale(calc(1.18 - .1*var(--k,0)))}.ph:after{content:"";position:absolute;inset:0;background:linear-gradient(#1c1a1799,#1c1a1700 30%,#1c1a1700 50%,#1c1a17c9);opacity:calc(1 - var(--k,0))}
+.tp{position:absolute;z-index:3;top:22px;inset-inline:var(--px);display:flex;justify-content:space-between;align-items:center;font-weight:700}.tp b{font-size:25px}.tp a{background:#f4c531;color:#26241f;padding:9px 26px;border-radius:40px}.pn h1{position:absolute;z-index:2;bottom:7vh;inset-inline-start:var(--px);font-size:clamp(38px,6vw,104px);opacity:calc(1 - 2*var(--k,0))}.e2{position:absolute;z-index:2;inset-inline:0;bottom:6vh;text-align:center;color:#26241f;font-weight:700;font-size:clamp(25px,3.6vw,58px);opacity:calc((var(--k,0) - .6)*3)}
+.mn{background:#f4c531;color:#26241f;padding:clamp(40px,5vw,80px) var(--px) clamp(64px,8vw,130px);display:grid;grid-template-columns:1.5fr 1fr;gap:40px 7vw;align-items:start}.li{display:grid;grid-template-columns:1fr auto;align-items:center;gap:20px;border-bottom:2px solid #26241f;padding:16px 0}.li b{font-size:clamp(25px,2.7vw,44px);line-height:1.3}.li span{display:block;font-size:16px}.st{display:flex;align-items:center;gap:12px;font-weight:700;font-size:21px}.st button{width:46px;height:46px;border-radius:50%;border:2px solid;font-size:24px;line-height:1;transition:.2s}.st button:hover{background:#26241f;color:#f4c531}.st output{min-width:62px;text-align:center}
+.bl{background:#fffdf4;padding:34px 30px;position:sticky;top:30px;clip-path:polygon(0 0,100% 0,100% calc(100% - 12px),95% 100%,90% calc(100% - 12px),85% 100%,80% calc(100% - 12px),75% 100%,70% calc(100% - 12px),65% 100%,60% calc(100% - 12px),55% 100%,50% calc(100% - 12px),45% 100%,40% calc(100% - 12px),35% 100%,30% calc(100% - 12px),25% 100%,20% calc(100% - 12px),15% 100%,10% calc(100% - 12px),5% 100%,0 calc(100% - 12px))}.bl h2{font-size:28px}.bl ul{list-style:none;padding:0;margin:14px 0;min-height:110px}.bl li{display:flex;justify-content:space-between;border-bottom:1px dashed #26241f66;padding:6px 0;animation:a .35s}@keyframes a{from{opacity:0;transform:translateY(-10px)}}.bl select{width:100%;min-height:50px;border:2px solid #26241f;background:none;padding:0 12px;margin-bottom:14px}.go{display:block;background:#26241f;color:#f4c531;text-align:center;font-weight:700;padding:15px;margin-bottom:14px}.go:hover{background:#45423a}
+footer{background:#26241f;padding:28px var(--px);display:flex;flex-wrap:wrap;gap:4px 40px;justify-content:space-between;font-size:15px}
+@media(max-width:800px){.ph{inset:calc(var(--k,0)*12vh) calc(var(--k,0)*5vw) calc(var(--k,0)*26vh);border-radius:calc(var(--k,0)*200px)}.mn{grid-template-columns:1fr}.bl{position:static}}
+@media(prefers-reduced-motion:reduce){.h{height:100svh}}
+</style></head><body><main><section class="h" id="h"><div class="pn"><div class="ph"><img src="table.webp" alt="سمك مشوي وجمبري وشوربة، صورة توضيحية"></div><header class="tp"><b>أسماك الشامي</b><a href="#mn">اطلب</a></header><h1>سمك طازة في رأس البر</h1><p class="e2">اختار سمكتك، ونشويها لك</p></div></section>
+<section class="mn" id="mn"><div id="L"></div><aside class="bl"><h2>طلبك</h2><ul id="u" aria-live="polite"></ul><label>التسوية<select id="c"><option>مشوي</option><option>مقلي</option><option>سنجاري</option><option>زي ما يتعمل أحسن</option></select></label><a class="go" target="_blank" rel="noopener">ابعت الطلب على واتساب</a><small>السعر حسب سعر السمك اليوم، بيتأكد في المحادثة.</small></aside></section></main>
+<footer><span>شارع 19، رأس البر</span><bdi dir="ltr">01227665051</bdi><span>نموذج مقترح من XZARE، وليس الموقع الرسمي. الصورة توضيحية</span></footer>
+<script>
+const $=s=>document.querySelector(s),F=[['بوري','سمك بلدي، مشوي ردة أو سنجاري',.5,'كيلو'],['دنيس','مشوي بليمون وتوم',.5,'كيلو'],['جمبري','مشوي أو مقلي',.5,'كيلو'],['طاجن سبيط','من الفرن',1,'طاجن'],['شوربة سي فود','سخنة وكريمي',1,'طبق'],['رز صيادية','بالبصل المكرمل',1,'طبق']],q=[1,0,.5,0,1,1];
+F.forEach((x,i)=>{const e=document.createElement('div');e.className='li';e.innerHTML=`<div><b>${x[0]}</b><span>${x[1]}</span></div><div class="st"><button type="button" aria-label="زوّد ${x[0]}">+</button><output></output><button type="button" aria-label="قلل ${x[0]}">−</button></div>`;const[b,m]=e.querySelectorAll('button');b.onclick=()=>{q[i]+=x[2];up()};m.onclick=()=>{q[i]=Math.max(0,q[i]-x[2]);up()};$('#L').append(e)});
+const t=i=>q[i]===.5?'نص '+F[i][3]:q[i]+' '+F[i][3];function up(){document.querySelectorAll('output').forEach((o,i)=>o.textContent=q[i]||'0');const a=F.map((x,i)=>i).filter(i=>q[i]);$('#u').innerHTML=a.map(i=>`<li><span>${F[i][0]}</span><span>${t(i)}</span></li>`).join('')||'<li>زوّد صنف من القايمة</li>';$('.go').href='https://wa.me/201227665051?text='+encodeURIComponent('السلام عليكم أسماك الشامي، عايز أطلب:\n'+a.map(i=>`- ${F[i][0]}: ${t(i)}`).join('\n')+'\n- التسوية: '+$('#c').value)}document.addEventListener('input',up);up();
+const h=$('#h');let c=0;(function f(){const k=Math.min(1,Math.max(0,scrollY/Math.max(1,h.offsetHeight-innerHeight)));c+=(k-c)*.15;h.style.setProperty('--k',c.toFixed(4));requestAnimationFrame(f)})();
+</script></body></html>
