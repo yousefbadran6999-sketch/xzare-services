@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مصنع الألفي للمقاولات والرخام — شق الثعبان</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <style>
+    :root { --bg:#F5F2ED; --paper:#FFFFFF; --ink:#23201D; --muted:#635B53; --terra:#9E4B32; --terra-dark:#7D3824; --line:#E1DAD1; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { background:var(--bg); color:var(--ink); font-family:'IBM Plex Sans Arabic',sans-serif; line-height:1.8; overflow-x:hidden; }
+    h1,h2,h3 { font-family:'Alexandria',sans-serif; }
+    .num { font-variant-numeric:tabular-nums; direction:ltr; unicode-bidi:embed; }
+    a { color:inherit; text-decoration:none; }
+    .note { background:var(--ink); color:#D7CFC7; font-size:12px; text-align:center; padding:8px 16px; }
+    header { background:var(--paper); border-bottom:1px solid var(--line); position:sticky; top:0; z-index:40; }
+    .nav { max-width:1240px; margin:0 auto; padding:16px 24px; display:flex; align-items:center; justify-content:space-between; }
+    .brand { font-family:'Alexandria',sans-serif; font-weight:800; font-size:20px; }
+    .brand span { color:var(--terra); }
+    .btn { background:var(--terra); color:#fff; padding:10px 22px; font-size:14px; font-weight:600; border:none; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; }
+    .btn:hover { background:var(--terra-dark); }
+    .hero { max-width:1240px; margin:0 auto; padding:56px 24px 72px; display:grid; grid-template-columns:1.05fr 0.95fr; gap:44px; align-items:center; }
+    .eyebrow { color:var(--terra); font-size:13px; font-weight:600; margin-bottom:12px; }
+    .hero h1 { font-size:clamp(30px,4vw,48px); line-height:1.35; margin-bottom:18px; }
+    .hero p { color:var(--muted); margin-bottom:26px; }
+    .hero-img { background:var(--paper); border:1px solid var(--line); padding:10px; overflow:hidden; }
+    .hero-img img { width:100%; height:460px; object-fit:cover; display:block; }
+    .wrap { max-width:1240px; margin:0 auto; padding:72px 24px; border-top:1px solid var(--line); }
+    .sec-head { margin-bottom:32px; }
+    .sec-head h2 { font-size:clamp(24px,3vw,34px); line-height:1.38; margin-bottom:8px; }
+    .sec-head p { color:var(--muted); max-width:540px; }
+    .scopes { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+    .card { background:var(--paper); border:1px solid var(--line); padding:26px; }
+    .card h3 { font-size:19px; margin-bottom:10px; }
+    .card p { font-size:14px; color:var(--muted); }
+    .builder { background:var(--paper); border:1px solid var(--line); padding:36px; display:grid; grid-template-columns:1.15fr 0.85fr; gap:34px; }
+    .f-grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+    .field label { display:block; font-size:13px; font-weight:600; margin-bottom:6px; }
+    .field select,.field input { width:100%; padding:11px 13px; border:1px solid var(--line); background:var(--bg); font-family:inherit; font-size:14px; }
+    .full { grid-column:1 / -1; }
+    .out { background:var(--ink); color:#E3DCD4; padding:28px; display:flex; flex-direction:column; justify-content:space-between; gap:18px; }
+    .out h3 { color:#fff; font-size:19px; }
+    .row { display:flex; justify-content:space-between; padding:9px 0; border-bottom:1px solid rgba(255,255,255,0.12); font-size:14px; }
+    .row strong { color:#fff; }
+    footer { border-top:1px solid var(--line); padding:26px 24px; text-align:center; color:var(--muted); font-size:13px; background:var(--paper); }
+    @media (max-width:920px){ .hero,.scopes,.builder{grid-template-columns:1fr;} .f-grid{grid-template-columns:1fr;} }
+  </style>
+</head>
+<body>
+  <div class="note">نموذج مقترح من Xzare — ليس الموقع الرسمي لمصنع الألفي للمقاولات والرخام</div>
+  <header>
+    <div class="nav">
+      <div class="brand">الألفي <span>للمقاولات والرخام</span></div>
+      <a class="btn" href="#scope">اطلب مقايسة توريد وتركيب</a>
+    </div>
+  </header>
+  <section class="hero">
+    <div class="hero-copy">
+      <div class="eyebrow">شق الثعبان (طريق الأوتوستراد / طرة البلد)، المعادي — مصنع على مساحة 10,000 م²</div>
+      <h1>توريد وتصنيع وتركيب الرخام والجرانيت للمشروعات الكبرى تسليم مفتاح.</h1>
+      <p>مصنع متكامل بشق الثعبان على مساحة تصل إلى 10,000 متر مربع لتوريد الرخام المصري والمستورد (مثل البوتشينو) والجرانيت، الألواح والبلوكات، الدرج، الدفايات، أعمال النحت والفسيفساء، وبلدورات الجرانيت مع خدمات الجلي والتلميع والصيانة.</p>
+      <a href="#scope" class="btn">حدد نطاق تعاقد مشروعك</a>
+    </div>
+    <div class="hero-img"><img id="alfiImg" src="./alfi_hero.jpg" alt="مقاولات وتوريد رخام وجرانيت — الألفي شق الثعبان" /></div>
+  </section>
+  <section class="wrap">
+    <div class="sec-head"><h2>نطاقات التعاقد المتاحة</h2><p>سواء كنت مقاولاً تحتاج توريد خامات فقط أو مالك مشروع يطلب تنفيذاً كاملاً بالموقع.</p></div>
+    <div class="scopes">
+      <div class="card"><h3>توريد ألواح وبلوكات وبلاط</h3><p>رخام مصري ومستورد (بوتشينو وغيرها) وجرانيت بأحجام قياسية للأرضيات والحوائط وبلدورات الطرق.</p></div>
+      <div class="card"><h3>ديكورات ونحت ودفايات</h3><p>ترابيزات رخامية، دفايات (مواقد)، أعمال نحت وفسيفساء، ودرج سلالم ومداخل فندقية.</p></div>
+      <div class="card"><h3>مقاولات وتركيب وجلي وصيانة</h3><p>توريد وتركيب وتصدير للفنادق والمجمعات السكنية مع خدمات الجلي والتلميع والصيانة الدورية.</p></div>
+    </div>
+  </section>
+  <section class="wrap" id="scope">
+    <div class="sec-head"><h2>محدد نطاق التعاقد والمقايسة</h2><p>اختر تفاصيل مشروعك لإرسال رسالة منظمة مباشرة لمكتب المقاولات على واتساب.</p></div>
+    <div class="builder">
+      <div class="f-grid">
+        <div class="field"><label for="scSel">نطاق التعاقد</label><select id="scSel"><option value="توريد وتركيب بالموقع">توريد وتركيب بالموقع</option><option value="توريد وتقطيع فقط">توريد وتقطيع فقط</option><option value="واجهة ميكانيكية كاملة">واجهة ميكانيكية كاملة</option></select></div>
+        <div class="field"><label for="stSel">نوع الخامة</label><select id="stSel"><option value="جلالة / تريستا / صني">جلالة / تريستا / صني</option><option value="جرانيت مصري (جندولا/حلايب/أحمر)">جرانيت مصري (جندولا/حلايب/أحمر)</option><option value="رخام مستورد">رخام مستورد</option></select></div>
+        <div class="field"><label for="arIn">المساحة التقريبية (م²)</label><input type="number" id="arIn" value="300" /></div>
+        <div class="field"><label for="ciIn">موقع المشروع</label><input type="text" id="ciIn" value="القاهرة الجديدة / التجمع" /></div>
+      </div>
+      <div class="out">
+        <div>
+          <h3 style="margin-bottom:14px;">ملخص طلب المقايسة</h3>
+          <div class="row"><span>النطاق</span><strong id="oSc">—</strong></div>
+          <div class="row"><span>الخامة</span><strong id="oSt">—</strong></div>
+          <div class="row"><span>المساحة</span><strong id="oAr" class="num">—</strong></div>
+          <div class="row"><span>الموقع</span><strong id="oCi">—</strong></div>
+        </div>
+        <a id="waBtn" href="#" target="_blank" rel="noopener" class="btn" style="width:100%;">إرسال طلب المقايسة على واتساب</a>
+      </div>
+    </div>
+  </section>
+  <footer>مصنع الألفي للمقاولات والرخام — شق الثعبان، القاهرة · واتساب: <span class="num">01223938847</span> · نموذج مقترح من Xzare</footer>
+  <script>
+    function sync(){
+      const sc=document.getElementById('scSel').value, st=document.getElementById('stSel').value, ar=document.getElementById('arIn').value||'100', ci=document.getElementById('ciIn').value||'القاهرة';
+      document.getElementById('oSc').textContent=sc; document.getElementById('oSt').textContent=st; document.getElementById('oAr').textContent=ar+' م²'; document.getElementById('oCi').textContent=ci;
+      document.getElementById('waBtn').href=`https://wa.me/201223938847?text=${encodeURIComponent(`مساء الخير مصنع الألفي، طلب مقايسة:\n- النطاق: ${sc}\n- الخامة: ${st}\n- المساحة: ${ar} م²\n- الموقع: ${ci}`)}`;
+    }
+    ['scSel','stSel','arIn','ciIn'].forEach(id=>{ document.getElementById(id).addEventListener('input',sync); document.getElementById(id).addEventListener('change',sync); });
+    sync();
+    window.addEventListener('load',()=>{ if(window.gsap&&window.ScrollTrigger){ gsap.registerPlugin(ScrollTrigger); gsap.from('.hero-copy > *',{y:14,duration:0.65,stagger:0.08}); gsap.to('#alfiImg',{scale:1.05,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}}); } });
+  </script>
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>سيلفر ميتال لسحب ودهان القطاعات — مدينة بدر</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <style>
+    :root { --bg:#FAFAFA; --paper:#FFFFFF; --ink:#1F2429; --muted:#616A73; --orange:#D95D24; --line:#E4E7EB; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { background:var(--bg); color:var(--ink); font-family:'IBM Plex Sans Arabic',sans-serif; line-height:1.8; overflow-x:hidden; }
+    h1,h2,h3 { font-family:'Alexandria',sans-serif; }
+    .num { font-variant-numeric:tabular-nums; direction:ltr; unicode-bidi:embed; }
+    a { color:inherit; text-decoration:none; }
+    .note { background:var(--ink); color:#D5DCE2; font-size:12px; text-align:center; padding:8px 16px; }
+    header { background:var(--paper); border-bottom:1px solid var(--line); position:sticky; top:0; z-index:40; }
+    .nav { max-width:1240px; margin:0 auto; padding:16px 24px; display:flex; align-items:center; justify-content:space-between; }
+    .brand { font-family:'Alexandria',sans-serif; font-weight:800; font-size:20px; }
+    .brand span { color:var(--orange); }
+    .btn { background:var(--orange); color:#fff; padding:10px 22px; font-size:14px; font-weight:600; border:none; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; }
+    .hero { max-width:1240px; margin:0 auto; padding:54px 24px 68px; display:grid; grid-template-columns:1.05fr 0.95fr; gap:40px; align-items:center; }
+    .eyebrow { color:var(--orange); font-size:13px; font-weight:600; margin-bottom:12px; }
+    .hero h1 { font-size:clamp(30px,4vw,46px); line-height:1.36; margin-bottom:18px; }
+    .hero p { color:var(--muted); margin-bottom:26px; }
+    .hero-img { background:var(--paper); border:1px solid var(--line); padding:10px; overflow:hidden; }
+    .hero-img img { width:100%; height:440px; object-fit:cover; display:block; }
+    .wrap { max-width:1240px; margin:0 auto; padding:72px 24px; border-top:1px solid var(--line); }
+    .ral-grid { display:grid; grid-template-columns:repeat(6,1fr); gap:12px; margin-bottom:28px; }
+    .ral-btn { border:1px solid var(--line); background:var(--paper); padding:12px; cursor:pointer; text-align:center; font-family:inherit; font-size:12px; }
+    .ral-btn.active { border-color:var(--orange); box-shadow:inset 0 0 0 1px var(--orange); }
+    .swatch { height:46px; margin-bottom:8px; border:1px solid rgba(0,0,0,0.08); }
+    .panel { background:var(--paper); border:1px solid var(--line); padding:32px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:20px; }
+    footer { border-top:1px solid var(--line); padding:26px 24px; text-align:center; color:var(--muted); font-size:13px; background:var(--paper); }
+    @media (max-width:900px){ .hero{grid-template-columns:1fr;} .ral-grid{grid-template-columns:repeat(3,1fr);} }
+  </style>
+</head>
+<body>
+  <div class="note">نموذج مقترح من Xzare — ليس الموقع الرسمي لشركة سيلفر ميتال (مدينة بدر)</div>
+  <header>
+    <div class="nav">
+      <div class="brand">سيلفر ميتال <span>Silver Metal</span></div>
+      <a class="btn" href="#ral">اختر كود الدهان RAL</a>
+    </div>
+  </header>
+  <section class="hero">
+    <div class="hero-copy">
+      <div class="eyebrow">المنطقة الصناعية بمدينة بدر، القاهرة — سحب ودهان قطاعات PS و HP</div>
+      <h1>سحب ودهان قطاعات الألومنيوم (PS و HP) للأبواب والشبابيك والواجهات.</h1>
+      <p>مصنع سيلفر ميتال بالمنطقة الصناعية بمدينة بدر لتصنيع وسحب ودهان قطاعات الألومنيوم لأنظمة PS و HP بأفران إلكتروستاتيك عالية الثبات لخدمة الورش وشركات المقاولات.</p>
+      <a href="#ral" class="btn">اختر درجة اللون واطلب التسعير</a>
+    </div>
+    <div class="hero-img"><img id="smImg" src="./silver_hero.jpg" alt="سحب ودهان قطاعات ألومنيوم — سيلفر ميتال مدينة بدر" /></div>
+  </section>
+  <section class="wrap" id="ral">
+    <h2 style="font-size:30px; margin-bottom:10px;">منتقي ألوان الدهان الإلكتروستاتيك (RAL)</h2>
+    <p style="color:var(--muted); margin-bottom:28px;">اضغط على الدرجة المطلوبة لتجهيز طلب سحب أو دهان للغير مباشرة على واتساب المصنع.</p>
+    <div class="ral-grid" id="ralGrid"></div>
+    <div class="panel">
+      <div>
+        <div style="font-size:13px; color:var(--muted);">الدرجة المختارة لطلب السحب / الدهان:</div>
+        <strong id="selRal" style="font-size:20px;">RAL 7016 — رمادي أنثراسيت</strong>
+      </div>
+      <a id="waRal" href="#" target="_blank" rel="noopener" class="btn">إرسال طلب التسعير بكود اللون على واتساب</a>
+    </div>
+  </section>
+  <footer>شركة سيلفر ميتال لسحب ودهان القطاعات — المنطقة الصناعية، مدينة بدر · واتساب: <span class="num">01004408471</span> · نموذج مقترح من Xzare</footer>
+  <script>
+    const rals = [
+      { code:'RAL 7016', name:'رمادي أنثراسيت', hex:'#383E42' },
+      { code:'RAL 9005', name:'أسود مط', hex:'#141414' },
+      { code:'RAL 9016', name:'أبيض ترافيك', hex:'#F4F4F0' },
+      { code:'RAL 8019', name:'بني برونزي', hex:'#3D3635' },
+      { code:'RAL 7035', name:'رمادي فاتح', hex:'#CBD0CC' },
+      { code:'WOOD-04',  name:'خشابي جوزي', hex:'#7A5236' }
+    ];
+    const grid = document.getElementById('ralGrid');
+    function pick(item, btn){
+      document.querySelectorAll('.ral-btn').forEach(b=>b.classList.remove('active'));
+      if(btn) btn.classList.add('active');
+      document.getElementById('selRal').textContent = `${item.code} — ${item.name}`;
+      document.getElementById('waRal').href = `https://wa.me/201004408471?text=${encodeURIComponent(`مساء الخير شركة سيلفر ميتال بمدينة بدر، أرغب في الاستفسار عن سحب/دهان قطاعات PS/HP بدرجة اللون: ${item.code} (${item.name})`)}`;
+    }
+    rals.forEach((r,i)=>{
+      const b=document.createElement('button'); b.className='ral-btn'+(i===0?' active':'');
+      b.innerHTML=`<div class="swatch" style="background:${r.hex}"></div><div class="num" style="font-weight:700">${r.code}</div><div>${r.name}</div>`;
+      b.addEventListener('click',()=>pick(r,b));
+      grid.appendChild(b);
+    });
+    pick(rals[0], grid.firstChild);
+    window.addEventListener('load',()=>{ if(window.gsap&&window.ScrollTrigger){ gsap.registerPlugin(ScrollTrigger); gsap.from('.hero-copy > *',{y:14,duration:0.65,stagger:0.08}); gsap.to('#smImg',{scale:1.05,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}}); } });
+  </script>
+</body>
+</html>

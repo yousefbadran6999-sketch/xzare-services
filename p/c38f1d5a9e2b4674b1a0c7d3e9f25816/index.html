@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alumic — شركة أبناء حسن عالم للألومنيوم | العاشر من رمضان</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <style>
+    :root { --bg:#121519; --surface:#1A1E24; --ink:#F1F3F5; --muted:#9AA3AF; --champ:#C9B08A; --line:rgba(241,243,245,0.12); }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { background:var(--bg); color:var(--ink); font-family:'IBM Plex Sans Arabic',sans-serif; line-height:1.8; overflow-x:hidden; }
+    h1,h2,h3 { font-family:'Cairo',sans-serif; }
+    .num { font-variant-numeric:tabular-nums; direction:ltr; unicode-bidi:embed; }
+    a { color:inherit; text-decoration:none; }
+    .note { background:#0B0D10; color:var(--muted); font-size:12px; text-align:center; padding:8px 16px; border-bottom:1px solid var(--line); }
+    header { background:rgba(18,21,25,0.94); border-bottom:1px solid var(--line); position:sticky; top:0; z-index:40; }
+    .nav { max-width:1240px; margin:0 auto; padding:16px 24px; display:flex; align-items:center; justify-content:space-between; }
+    .brand { font-family:'Cairo',sans-serif; font-weight:800; font-size:21px; }
+    .brand span { color:var(--champ); }
+    .btn { background:var(--champ); color:#121519; padding:10px 22px; font-size:14px; font-weight:700; border:none; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; }
+    .hero { max-width:1240px; margin:0 auto; padding:56px 24px 72px; display:grid; grid-template-columns:1.05fr 0.95fr; gap:44px; align-items:center; }
+    .eyebrow { color:var(--champ); font-size:13px; font-weight:600; margin-bottom:12px; }
+    .hero h1 { font-size:clamp(30px,4vw,48px); line-height:1.35; margin-bottom:18px; }
+    .hero p { color:var(--muted); margin-bottom:26px; }
+    .hero-img { border:1px solid var(--line); padding:10px; background:var(--surface); overflow:hidden; }
+    .hero-img img { width:100%; height:460px; object-fit:cover; display:block; }
+    .wrap { max-width:1240px; margin:0 auto; padding:72px 24px; border-top:1px solid var(--line); }
+    .builder { background:var(--surface); border:1px solid var(--line); padding:36px; display:grid; grid-template-columns:1.1fr 0.9fr; gap:34px; }
+    .f-grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+    .field label { display:block; font-size:13px; color:var(--muted); margin-bottom:6px; }
+    .field select,.field input { width:100%; padding:11px 13px; border:1px solid var(--line); background:var(--bg); color:var(--ink); font-family:inherit; font-size:14px; }
+    .out { background:var(--bg); border:1px solid var(--line); padding:28px; display:flex; flex-direction:column; justify-content:space-between; gap:18px; }
+    .row { display:flex; justify-content:space-between; padding:9px 0; border-bottom:1px solid var(--line); font-size:14px; color:var(--muted); }
+    .row strong { color:var(--ink); }
+    footer { border-top:1px solid var(--line); padding:26px 24px; text-align:center; color:var(--muted); font-size:13px; }
+    @media (max-width:920px){ .hero,.builder{grid-template-columns:1fr;} .f-grid{grid-template-columns:1fr;} }
+  </style>
+</head>
+<body>
+  <div class="note">نموذج مقترح من Xzare — ليس الموقع الرسمي لشركة أبناء حسن عالم للألومنيوم (Alumic)</div>
+  <header>
+    <div class="nav">
+      <div class="brand">Alumic <span>أبناء حسن عالم</span></div>
+      <a class="btn" href="#rfq">طلب توريد وكلاء ومشروعات</a>
+    </div>
+  </header>
+  <section class="hero">
+    <div class="hero-copy">
+      <div class="eyebrow">العاشر من رمضان — أنظمة قطاعات Alumic المعمارية</div>
+      <h1>أنظمة ألومنيوم معمارية بقطاعات معتمدة للمشروعات والوكلاء في جميع المحافظات.</h1>
+      <p>توريد منتظم لقطاعات الألومنيوم المعمارية والواجهات بأنظمة عزل متطورة وألوان مؤكسدة وإلكتروستاتيك بجودة ثابتة من مصنع العاشر من رمضان.</p>
+      <a href="#rfq" class="btn">جهّز طلبية التوريد الآن</a>
+    </div>
+    <div class="hero-img"><img id="alImg" src="./alumic_hero.jpg" alt="أنظمة قطاعات ألومنيوم — Alumic أبناء حسن عالم" /></div>
+  </section>
+  <section class="wrap" id="rfq">
+    <h2 style="font-size:32px; margin-bottom:28px;">حاسبة طلبية التوريد للوكلاء والمقاولين</h2>
+    <div class="builder">
+      <div class="f-grid">
+        <div class="field"><label for="sys">نظام القطاع</label><select id="sys"><option value="قطاعات شبابيك وبلكونات">قطاعات شبابيك وبلكونات</option><option value="قطاعات واجهات Curtain Wall">قطاعات واجهات Curtain Wall</option><option value="قطاعات مطابخ وتجاليد">قطاعات مطابخ وتجاليد</option></select></div>
+        <div class="field"><label for="fin">التشطيب</label><select id="fin"><option value="أكسدة شامبين / فضي">أكسدة شامبين / فضي</option><option value="دهان إلكتروستاتيك RAL">دهان إلكتروستاتيك RAL</option><option value="خام بدون دهان">خام بدون دهان</option></select></div>
+        <div class="field"><label for="qty">الكمية التقديرية</label><select id="qty"><option value="1 – 3 طن">1 – 3 طن</option><option value="3 – 10 طن">3 – 10 طن</option><option value="أكثر من 10 طن">أكثر من 10 طن</option></select></div>
+        <div class="field"><label for="gov">المحافظة / الموقع</label><input type="text" id="gov" value="القاهرة / الدلتا" /></div>
+      </div>
+      <div class="out">
+        <div>
+          <h3 style="margin-bottom:12px;">ملخص الطلبية</h3>
+          <div class="row"><span>النظام</span><strong id="oSys">—</strong></div>
+          <div class="row"><span>التشطيب</span><strong id="oFin">—</strong></div>
+          <div class="row"><span>الكمية</span><strong id="oQty">—</strong></div>
+          <div class="row"><span>المحافظة</span><strong id="oGov">—</strong></div>
+        </div>
+        <a id="waBtn" href="#" target="_blank" rel="noopener" class="btn" style="width:100%;">إرسال الطلبية عبر واتساب</a>
+      </div>
+    </div>
+  </section>
+  <footer>شركة أبناء حسن عالم للألومنيوم (Alumic) — العاشر من رمضان · واتساب: <span class="num">01563788411</span> · نموذج مقترح من Xzare</footer>
+  <script>
+    function sync(){
+      const sys=document.getElementById('sys').value, fin=document.getElementById('fin').value, qty=document.getElementById('qty').value, gov=document.getElementById('gov').value||'القاهرة';
+      document.getElementById('oSys').textContent=sys; document.getElementById('oFin').textContent=fin; document.getElementById('oQty').textContent=qty; document.getElementById('oGov').textContent=gov;
+      document.getElementById('waBtn').href=`https://wa.me/201563788411?text=${encodeURIComponent(`مساء الخير شركة أبناء حسن عالم (Alumic)، طلب تسعير توريد:\n- النظام: ${sys}\n- التشطيب: ${fin}\n- الكمية: ${qty}\n- المحافظة: ${gov}`)}`;
+    }
+    ['sys','fin','qty','gov'].forEach(id=>{ document.getElementById(id).addEventListener('input',sync); document.getElementById(id).addEventListener('change',sync); });
+    sync();
+    window.addEventListener('load',()=>{ if(window.gsap&&window.ScrollTrigger){ gsap.registerPlugin(ScrollTrigger); gsap.from('.hero-copy > *',{y:14,duration:0.65,stagger:0.08}); gsap.to('#alImg',{scale:1.05,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}}); } });
+  </script>
+</body>
+</html>
